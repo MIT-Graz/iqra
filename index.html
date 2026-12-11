@@ -1,0 +1,914 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Arabisch lesen lernen</title>
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-180.png">
+<meta name="theme-color" content="#0b2f3f"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Arabisch"><meta name="robots" content="noindex">
+<script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Scheherazade+New:wght@400;700&family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday learning, calm and encouraging
+   IDEA a Qaida primer with a tiled cover, one letter per page
+   PICTURE the chosen letter drawn huge on a tile, with its four forms and an example word
+   COLOUR white ground, turquoise tile, saffron accent, deep ink
+   TYPE Scheherazade New for Arabic, Rubik for German
+   LAYOUT laptop: letter card left, letter grid right; phone: card first, then grid */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1618);--ink:light-dark(#13212a,#e9f0ef);--mute:light-dark(#566870,#9fb0b2);--tile:light-dark(#0e6f73,#0f5a5e);--tile2:light-dark(#0a5558,#0a4346);--sun:#f0a531;--panel:light-dark(#f1f7f6,#142224);--line:light-dark(#d4e2e1,#263b3d);--ok:light-dark(#1d7a46,#62d293);--bad:light-dark(#b8322a,#ff8a80)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Rubik,system-ui,sans-serif;overflow-x:clip}
+.ar{font-family:'Scheherazade New','Amiri','Traditional Arabic',serif;direction:rtl}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.top{background:var(--tile);color:#fff;position:relative;overflow:hidden}
+.pat{position:absolute;inset:0;width:100%;height:100%;opacity:.14;pointer-events:none}
+.in{position:relative;max-width:1240px;margin:0 auto;padding:28px max(5vw,16px) 0}
+.hd{display:flex;flex-wrap:wrap;gap:18px 32px;align-items:end;justify-content:space-between}
+h1{font:700 clamp(30px,4.4vw,46px)/1.05 Rubik,sans-serif;letter-spacing:-.02em;margin:0;text-wrap:balance}
+.hd p{margin:8px 0 0;opacity:.92;max-width:52ch}
+.stats{display:flex;gap:10px;flex-wrap:wrap}
+.stat{background:var(--tile2);border-radius:14px;padding:10px 16px;min-width:116px}
+.stat b{display:block;font-size:26px;line-height:1.1;white-space:nowrap}
+.stat span{font-size:13px;opacity:.88}
+.meter{height:6px;border-radius:3px;background:rgba(255,255,255,.2);margin-top:6px;overflow:hidden}
+.meter i{display:block;height:100%;background:var(--sun);border-radius:3px;transition:width .4s}
+nav{display:flex;gap:4px;overflow-x:auto;margin-top:22px;scrollbar-width:none}
+nav a{flex:none;color:#fff;text-decoration:none;padding:12px 18px;border-radius:14px 14px 0 0;font-weight:500;opacity:.86}
+nav a:hover{opacity:1;background:rgba(255,255,255,.08)}
+nav a[aria-current=page]{background:var(--bg);color:var(--ink);opacity:1}
+.wrap{max-width:1240px;margin:0 auto;padding:28px max(5vw,16px) 56px}
+.view{display:none}.view.on{display:block}
+h2{font-size:24px;line-height:1.15;margin:0 0 6px;letter-spacing:-.01em}
+.lead{color:var(--mute);margin:0 0 18px;max-width:70ch}
+.lw{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:28px;align-items:start}
+.card{background:var(--tile);color:#fff;border-radius:22px;padding:20px;position:relative;overflow:hidden}
+.card>*{position:relative}
+.ov{position:fixed;inset:0;z-index:8;background:rgba(5,12,14,.6);display:flex;align-items:flex-start;justify-content:center;padding:10px}
+.ov[hidden]{display:none}
+.ov .card{width:100%;max-width:460px;max-height:calc(100% - 20px);overflow-y:auto;padding-top:52px}
+.ov .card>.pat{position:absolute;height:140px}
+.x{position:absolute;top:10px;right:10px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.18);color:#fff;font-size:20px;z-index:2}
+.x:hover{background:rgba(255,255,255,.28)}
+.big{background:var(--bg);color:var(--ink);border-radius:16px;text-align:center;font-size:clamp(96px,13vw,150px);line-height:2;height:2.1em;overflow:hidden;padding:0;box-shadow:inset 0 -6px 0 var(--sun)}
+.pop{animation:pop .35s ease-out}
+@keyframes pop{from{transform:scale(.86);opacity:.3}to{transform:none;opacity:1}}
+@media(prefers-reduced-motion:reduce){.pop{animation:none}.meter i{transition:none}}
+.nm{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin:14px 0 4px;flex-wrap:wrap}
+.nm b{font-size:30px;line-height:1.1}
+.nm .ar{font-size:34px;line-height:1}
+.snd{margin:0 0 14px;opacity:.95}
+.syl{display:flex;width:100%;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;background:var(--sun);color:#1d1406;border:0;border-radius:12px;padding:4px 16px;margin:0 0 12px;text-align:left}
+.syl b{font-size:24px;white-space:nowrap}
+.syl .ar{font-size:40px;line-height:1.5}
+.fm{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;direction:rtl}
+.fm div{background:var(--tile2);border-radius:12px;text-align:center;padding:4px 4px 8px}
+.fm .ar{display:block;font-size:40px;line-height:1.9}
+.fm span{font-size:13px;opacity:.9;direction:ltr;display:block}
+.ex{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:12px;background:rgba(255,255,255,.1);border-radius:12px;padding:8px 14px;flex-wrap:wrap}
+.ex .ar{font-size:40px;line-height:1.4}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.b{min-height:44px;padding:0 16px;border-radius:12px;border:1px solid var(--line);background:var(--panel);font-weight:500}
+.card .b{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.25);color:#fff}
+.b:hover{filter:brightness(1.06)}
+.b.main,.card .b.main{background:var(--sun);border-color:var(--sun);color:#1d1406}
+.b.done,.card .b.done{background:#fff;color:#0e6f73;border-color:#fff}
+.lg{display:grid;grid-template-columns:repeat(auto-fill,minmax(70px,1fr));gap:8px;direction:rtl}
+.lb{position:relative;min-height:92px;border:1px solid var(--line);background:var(--panel);border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0;line-height:1}
+.lb .ar{font-size:34px;line-height:1.9;margin-bottom:2px}
+.lb small{font-size:13px;color:var(--mute);direction:ltr}
+.lb.got{border-color:var(--ok)}
+.lb.got::after{content:"";position:absolute;top:7px;left:7px;width:9px;height:9px;border-radius:50%;background:var(--sun)}
+.lb.sel{background:var(--tile);border-color:var(--tile);color:#fff}
+.lb.sel small{color:#fff}
+.note{margin-top:16px;border-top:1px solid var(--line);padding-top:14px;color:var(--mute);font-size:15px}
+.note p{margin:0 0 8px}
+.note p{margin:0 0 14px}
+.fam{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;direction:rtl;margin:-8px 0 14px}
+.note .fam .ar{margin:0;white-space:nowrap;padding:0 6px;text-align:center}
+.note .ar{display:block;text-align:right;font-size:28px;line-height:1.7;word-spacing:.35em;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:2px 12px;margin-top:4px}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--sun);margin-right:4px}
+.marks{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:22px}
+.mk{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:10px 14px}
+.mk .ar{font-size:44px;line-height:1.4;display:block;text-align:right}
+.mk b{display:block}
+.mk span{font-size:14px;color:var(--mute)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 18px}
+.chips.rtl{direction:rtl}
+.chip{min-height:44px;min-width:44px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--bg)}
+.chip.ar{font-size:26px;padding:0 10px;line-height:1}
+.chip.on{background:var(--tile);border-color:var(--tile);color:#fff}
+.sy{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.sc{border:1px solid var(--line);background:var(--panel);border-radius:14px;padding:6px 12px 12px;text-align:center}
+.sc:hover{border-color:var(--tile)}
+.sc .ar{display:block;font-size:58px;line-height:1.6}
+.sc b{display:block;font-size:20px}
+.sc span{font-size:13px;color:var(--mute)}
+.sura{border:1px solid var(--line);border-radius:22px;overflow:hidden}
+.shead{background:var(--tile);color:#fff;padding:14px 20px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;position:relative;overflow:hidden}
+.shead>*{position:relative}
+.shead .ar{font-size:36px;line-height:1.2}
+.shead b{font-size:20px}
+.vs{list-style:none;margin:0;padding:0}
+.vs li{padding:12px 20px;border-bottom:1px solid var(--line);cursor:pointer}
+.vs li:last-child{border-bottom:0}
+.vs li:hover{background:var(--panel)}
+.vs .ar{display:block;font-size:clamp(30px,4vw,40px);line-height:2;text-align:right}
+.vs .no{color:var(--tile);font-size:.8em;white-space:nowrap}
+.vs .tr{display:block;color:var(--mute);font-style:italic;visibility:hidden}
+.vs li.show .tr,.vs.all .tr{visibility:visible}
+.toggle{display:flex;gap:10px;align-items:center;min-height:44px;margin:0 0 12px}
+.toggle input{width:20px;height:20px;accent-color:var(--tile)}
+.small{font-size:14px;color:var(--mute);margin-top:14px;max-width:72ch}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:12px;max-width:min(560px,calc(100% - 32px));font-size:15px;display:none;z-index:9}
+.toast.on{display:block}
+.in,.wrap{max-width:480px;padding-left:16px;padding-right:16px}
+.lw,.qwrap{grid-template-columns:minmax(0,1fr)}
+.stat{min-width:0;flex:1}.fm .ar{font-size:34px}.opts{gap:8px}
+.lg{grid-template-columns:repeat(4,minmax(0,1fr))}.lb .ar{font-size:30px}.lb{min-height:84px}
+.big{font-size:120px}.qbig{font-size:120px}.qbig.long{font-size:70px}
+.bw{position:relative}
+.bw .nav{position:absolute;top:50%;margin-top:-30px;width:52px;height:60px;border:0;border-radius:14px;background:var(--tile);color:#fff;display:grid;place-items:center;padding:0;touch-action:manipulation}
+.bw .nav.l{left:10px}.bw .nav.r{right:10px}
+.bw .nav:hover{background:var(--tile2)}.bw .nav:active{background:var(--sun);color:#1d1406}
+.bw .nav svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+@media(max-width:600px){.stat{min-width:0;flex:1}.fm .ar{font-size:34px}.opts{gap:8px}.lg{grid-template-columns:repeat(4,minmax(0,1fr))}.lb .ar{font-size:30px}.lb{min-height:84px}}
+/* Quiz */
+.ink{display:inline-block;white-space:nowrap}
+nav a{padding:12px 11px}nav{justify-content:space-between}
+.isq .hd p,.isq .stats{display:none}.isq .in{padding-top:18px}.isq nav{margin-top:12px}.isq .wrap{padding-top:22px}
+.run .top{display:none}.run .wrap{padding-top:10px}
+#qz h2{margin:0 0 2px}#qz .lead{margin:0 0 14px}
+.zs{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;border-radius:14px;background:var(--panel);border:1px solid var(--line)}
+.zs button{min-height:44px;border:0;border-radius:10px;background:none;font-size:15px;font-weight:500;color:var(--mute)}
+.zs button[aria-pressed=true]{background:var(--tile);color:#fff}
+.zh{font-size:15px;font-weight:500;color:var(--mute);margin:12px 0 6px}
+.zl{border:1px solid var(--line);border-radius:18px;background:var(--panel);overflow:hidden}
+.zl>*+*{border-top:1px solid var(--line)!important}
+.zr{display:flex;align-items:center;gap:14px;width:100%;min-height:60px;padding:5px 14px 5px 6px;border:0;background:none;text-align:left;line-height:1.3}
+.zr:hover{background:color-mix(in srgb,var(--tile) 22%,transparent)}
+.zg{flex:none;width:60px;height:46px;border-radius:12px;background:var(--tile);color:#fff;font-size:25px;line-height:44px;text-align:center;overflow:hidden;white-space:nowrap}
+.zt{flex:1}.zt b{display:block;font-weight:500;font-size:17px}.zt>span{font-size:14px;color:var(--mute)}
+.zr>svg{flex:none;width:20px;height:20px;fill:none;stroke:var(--mute);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.ztop{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.zx{flex:none;width:44px;height:44px;margin-left:-10px;border:0;border-radius:50%;background:none;display:grid;place-items:center;padding:0}
+.zx:hover{background:var(--panel)}.zx svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round}
+.zbar{flex:1;height:10px;border-radius:5px;background:var(--line);overflow:hidden}.zbar i{display:block;height:100%;border-radius:5px;background:var(--sun);transition:width .3s}
+.zc{flex:none;font-weight:500;color:var(--mute);font-variant-numeric:tabular-nums}
+.zask{font-size:22px;font-weight:700;line-height:1.25;text-align:center;margin:0}
+.zsub{text-align:center;color:var(--mute);margin:4px 0 0;font-size:15px}
+.zsub .ar{font-size:22px;line-height:1}
+.zbig{margin:14px 0 12px;height:180px;border-radius:20px;background:var(--panel);box-shadow:inset 0 -5px 0 var(--sun);text-align:center;overflow:hidden;font-size:100px;line-height:170px}
+.zbig.mid{font-size:80px;line-height:195px}.zbig.long{font-size:60px;line-height:140px;height:140px}
+.zbig.word{height:120px;line-height:115px;font-size:52px;font-weight:700}
+.zos{display:grid;grid-template-columns:1fr 1fr;gap:10px}.zos.one{grid-template-columns:1fr;gap:8px}
+.zo{min-height:64px;border:2px solid var(--line);border-radius:16px;background:var(--bg);font-size:21px;font-weight:500;padding:4px 8px}
+.zos.one .zo{min-height:54px;font-size:19px}
+.zo.ar{font-size:42px;line-height:1.7;min-height:88px;font-weight:400}
+.zo:hover:enabled{border-color:var(--sun)}
+.zo:disabled{cursor:default;color:inherit;opacity:.45}
+.zo.ok,.zo.no{opacity:1!important}
+.zo.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 18%,var(--bg))}
+.zo.no{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 16%,var(--bg))}
+.zf{margin-top:12px;padding:14px 16px 16px;border-radius:18px;background:var(--panel)}
+.zv{font-size:18px}.zf.ok .zv{color:var(--ok)}.zf.no .zv{color:var(--bad)}.zv .ar{font-size:30px;line-height:1}
+.zf p{margin:4px 0 12px;font-size:15px}.zf p .ar{font-size:26px;line-height:1.2}
+.zn{white-space:nowrap;margin-right:6px}
+.zgo,.zalt{width:100%;min-height:54px;border-radius:14px;border:0;background:var(--sun);color:#1d1406;font-weight:700;font-size:17px}
+.zalt{background:none;border:1px solid var(--line);color:inherit;font-weight:500}
+.zend{text-align:center}.zres{font-size:22px;margin-top:8px}.zres b{font-size:64px;line-height:1.1;margin-right:4px}
+.zdots{display:flex;justify-content:center;gap:6px;margin:10px 0}.zdots i{width:16px;height:16px;border-radius:50%;background:var(--line)}.zdots i.on{background:var(--ok)}
+.zmsg{margin:0;color:var(--mute)}
+.zw{display:flex;flex-direction:row-reverse;justify-content:space-between;align-items:center;gap:14px;padding:2px 16px}.zw .ar{font-size:32px;line-height:1.8}
+.zb{display:grid;gap:10px;margin-top:20px}
+/* Vokale */
+.ov .big{height:180px;font-size:104px}.ov .card{padding:48px 16px 14px}.ov .nm{margin:10px 0 2px}.ov .snd{margin-bottom:10px;font-size:15px;line-height:1.4}.ov .syl{margin-bottom:8px;padding:0 16px}.ov .ex{margin-top:8px;padding:4px 14px}.ov .btns{margin-top:10px}
+.fm .ink{font-size:inherit;opacity:1;direction:rtl;display:inline-block}
+.syl .ar,.ex .ar,.vc .ar,.zw .ar{display:block}.syl .ar{font-size:36px;line-height:68px;height:68px}.ex .ar{line-height:60px;height:60px}.fm .ar{line-height:64px;height:64px;margin:6px 0 4px}
+.vt{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.vt button{border:1px solid var(--line);border-radius:14px;background:var(--panel);padding:6px 0 7px;font-size:13px;font-weight:500;color:var(--mute)}
+.vt i{display:block;font-style:normal;font-weight:700;font-size:17px;line-height:1.2}
+.vt button[aria-pressed=true]{background:var(--tile);border-color:var(--tile);color:#fff}
+.vh{font-size:21px;text-align:center;margin:18px 0 14px!important;text-wrap:balance}.vh .ar{font-size:26px;line-height:1;word-spacing:.2em}
+.vl{display:grid;grid-template-columns:56px 1fr 56px;gap:8px;margin-bottom:12px}
+.va{border:0;border-radius:14px;background:var(--tile);color:#fff;display:grid;place-items:center;padding:0;min-height:60px;touch-action:manipulation}
+.va svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.va:active{background:var(--sun);color:#1d1406}
+.vc{display:flex;align-items:center;justify-content:center;gap:10px;border:1px solid var(--line);border-radius:14px;background:none;padding:0 8px}
+.vc .ar{font-size:32px;line-height:1.5}.vc b{font-size:18px}.vc small{font-size:13px;color:var(--mute);text-decoration:underline;text-underline-offset:3px}
+.vg{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;direction:rtl}
+.vg button{border:1px solid var(--line);border-radius:12px;background:var(--panel);font-size:28px;line-height:1.5;padding:0 0 4px;min-height:52px}
+.vg .on{background:var(--tile);border-color:var(--tile);color:#fff}
+.vr{display:grid;gap:8px;margin-bottom:14px}
+.vw{display:flex;align-items:stretch;width:100%;padding:0;border:1px solid var(--line);border-radius:18px;background:var(--panel);overflow:hidden;text-align:left;min-height:112px}
+.vx{flex:1;display:flex;flex-direction:column;justify-content:center;padding:8px 8px 8px 18px;line-height:1.35}
+.vx>b{font-size:34px;line-height:1.15}.vx>span{font-size:15px;color:var(--mute)}.vx>span b{color:var(--ink);font-weight:500}
+.vb{flex:none;width:150px;height:112px;background:var(--bg);font-size:62px;line-height:112px;text-align:center;overflow:hidden}
+.vb .ink{position:relative}.mk1{color:var(--sun)}.bs1{position:absolute;top:0;left:0;right:0;color:var(--ink)}
+.vn{text-align:center;color:var(--mute);padding:30px 10px}
+/* Buchstaben */
+.bl{display:flex;justify-content:space-between;align-items:baseline;color:var(--mute);font-size:15px}.bl b{font-size:24px;color:var(--ink);margin-right:2px;font-variant-numeric:tabular-nums}
+.bp .meter{height:10px;border-radius:5px;background:var(--line);margin-top:6px}
+.bn{margin-top:16px;padding:14px;border-radius:20px;background:var(--tile);color:#fff}
+.bn p{margin:0 0 10px;font-weight:500;font-size:17px}
+.bt{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));gap:10px;direction:rtl}
+.bt button{border:0;border-radius:16px;background:var(--bg);color:var(--ink);padding:0 0 10px;overflow:hidden}
+.bt .ar{display:block;height:92px;font-size:56px;line-height:92px}.bt b{display:block;direction:ltr;font-size:18px}.bt button:hover b{color:var(--sun)}
+.lg{gap:8px}.lb{min-height:80px}
+.lb.got::after{content:"✓";top:5px;left:7px;width:auto;height:auto;background:none;color:var(--ok);font-size:14px;font-weight:700;line-height:1}
+.lb.sel{background:var(--panel);border-color:var(--line);color:inherit}.lb.sel small{color:var(--mute)}.lb.got{border-color:var(--ok)}
+.lb:hover{border-color:var(--sun)}
+.bi summary{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:56px;padding:8px 16px;cursor:pointer;font-weight:500;list-style:none}
+.bi summary::-webkit-details-marker{display:none}
+.bi summary::after{content:"";flex:none;width:9px;height:9px;border:solid var(--mute);border-width:0 2.5px 2.5px 0;transform:rotate(45deg);margin-bottom:4px}
+.bi [open] summary::after{transform:rotate(225deg);margin-bottom:-4px}
+.bi details>div{padding:0 16px 16px}.bi p{margin:0 0 8px;color:var(--mute);font-size:15px}
+.bi .ar{display:block;text-align:center;font-size:28px;line-height:1.8;word-spacing:.3em;background:var(--bg);border-radius:12px;padding:0 8px 4px;margin-bottom:10px}
+.bi .fam{margin:0}.bi .fam .ar{margin:0;white-space:nowrap;font-size:24px;word-spacing:0;padding:0 2px 4px}
+.ov .card .btns #bGot{flex:1}
+/* Gruppen-Quiz */
+.gcard{display:flex;align-items:center;gap:14px;width:100%;padding:12px 16px;border:0;border-radius:18px;background:var(--tile);color:#fff;text-align:left;margin-bottom:14px;line-height:1.3}
+.gcard:hover{background:var(--tile2)}
+.gcard>svg{flex:none;width:34px;height:34px;fill:none;stroke:var(--sun);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.gcard b{display:block;font-size:18px}.gcard span{font-size:14px;opacity:.92}
+.rt{flex:1;font-size:20px}
+.gps{display:grid;gap:8px}
+.gp{display:flex;align-items:center;gap:8px}
+.gn{flex:none;width:36px;height:36px;border-radius:50%;background:var(--tile);color:#fff;font-weight:700;display:grid;place-items:center}
+.gp input,#gm{flex:1;width:100%;min-height:50px;border:1px solid var(--line);border-radius:14px;background:var(--panel);color:var(--ink);font:inherit;font-size:17px;padding:0 14px}
+.gp button{flex:none;width:44px;height:44px;border:0;border-radius:50%;background:none;display:grid;place-items:center;padding:0}
+.gp svg{width:20px;height:20px;fill:none;stroke:var(--mute);stroke-width:2.5;stroke-linecap:round}
+.gadd{min-height:48px;margin-top:8px}.zs.three{grid-template-columns:repeat(3,1fr)}.gstart{margin-top:18px}
+.gb{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-bottom:8px}
+.gb span{padding:4px 12px;border-radius:999px;background:var(--panel);border:1px solid var(--line);font-size:14px;color:var(--mute)}
+.gb .on{background:var(--tile);border-color:var(--tile);color:#fff}.gb b{font-variant-numeric:tabular-nums;margin-left:3px}
+.gturn{margin:0 0 6px;text-align:center;font-size:18px}.gturn b{color:light-dark(#0e6f73,#f0a531)}
+
+.gwin{font-size:32px;margin-top:18px}.grank{margin-top:18px}
+.gr{display:flex;align-items:center;gap:14px;padding:12px 16px;font-size:18px}.gr b{flex:1}.gs{color:var(--mute);font-variant-numeric:tabular-nums}
+.gr.first .gn{background:var(--sun);color:#1d1406}
+@media(min-width:900px) and (min-height:700px){.run.grp .wrap{max-width:760px}.run.grp .zbig{height:240px}.run.grp .zbig:not(.word):not(.long):not(.mid){font-size:130px}.run.grp .zbig.mid,.run.grp .zbig.long{font-size:104px}.run.grp .gturn{font-size:26px}.run.grp .zask{font-size:28px}.run.grp .zo{font-size:26px;min-height:76px}.run.grp .zo.ar{font-size:50px}}
+/* Ayah des Tages */
+.ay{margin-bottom:18px;padding:14px 16px 16px;border-radius:20px;background:var(--panel);border:1px solid var(--line);text-align:center}
+.ay h2{margin:0;font-size:15px;font-weight:500;color:var(--mute);line-height:1.4}
+.ay .ar{margin:4px 0 6px;font-size:32px;line-height:1.9;text-wrap:balance}.ay .ar.lang{font-size:26px}
+.ay p{margin:0;font-size:16px;line-height:1.45;text-wrap:balance}.ay small{display:block;margin-top:6px;font-size:14px;color:var(--mute)}
+/* Titel */
+.ti{width:100%;text-align:center}.ti h1 span{display:block;letter-spacing:0}
+.ti .ar{font-size:clamp(28px,9vw,38px);line-height:1.6;font-weight:400;white-space:nowrap;margin-bottom:8px}
+.ti .td{font-size:clamp(12px,3.8vw,16px);font-weight:500;line-height:1.35;white-space:nowrap}
+body:not(#x) .ti{padding:34px 0 32px}
+body:not(#x) .ti .ar{margin-bottom:16px}
+.isq .in{padding-top:16px}.isq nav{margin-top:14px}
+/* Menü: am Handy unten */
+@media all{
+#nav{position:fixed;left:0;right:0;bottom:max(12px,env(safe-area-inset-bottom));z-index:7;width:min(448px,calc(100% - 24px));margin:0 auto;padding:5px;gap:2px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));background:var(--tile);border-radius:30px;box-shadow:0 0 0 4px var(--bg);overflow:visible}
+#nav a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:58px;padding:4px 0;border-radius:25px;color:#fff;font-size:12.5px;letter-spacing:-.01em;line-height:1.2;opacity:1;white-space:nowrap}
+#nav a:hover{background:rgba(255,255,255,.1)}
+#nav .ni{display:grid;place-items:center;width:40px;height:30px;font-style:normal}
+#nav .ni.ar{font-size:27px;line-height:30px}
+#nav .ni svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#nav a[aria-current=page],#nav a[aria-current=page]:hover{background:none;color:#1d1406;font-weight:500}
+body:not(.run) .wrap{padding-bottom:110px}
+.isq .in{padding-bottom:16px}
+body:not(#x) .ti{padding-bottom:26px}
+.toast{bottom:92px}
+}
+/* Suren */
+#rd h2{margin:0 0 2px}#rd .lead{margin:0 0 14px}
+.zn1{flex:none;width:52px;height:46px;border-radius:12px;background:var(--tile);color:#fff;font-weight:700;display:grid;place-items:center;margin-left:2px}
+#rd .zr{min-height:68px}.rn{flex:none;font-size:28px;line-height:1.5}
+.rt{flex:1;font-size:18px}
+.rk{margin:14px 0 8px;text-align:center;color:var(--mute);font-weight:500}
+.rv{min-height:190px;display:flex;align-items:center;justify-content:center;text-align:center;padding:14px 16px 22px;border-radius:20px;background:var(--panel);box-shadow:inset 0 -5px 0 var(--sun);font-size:42px;line-height:2;word-spacing:.12em}
+.rtr{min-height:104px;display:grid;align-content:center;justify-items:center;text-align:center;padding:8px 0}
+.rtr p{margin:0;font-size:19px;font-style:italic}
+.rtr button{min-height:44px;padding:0 14px;border:0;background:none;color:var(--mute);text-decoration:underline;text-underline-offset:4px}
+.rnav{display:grid;grid-template-columns:1fr 2fr;gap:10px}.rnav button:disabled{opacity:.4;cursor:default}
+.rbig{font-size:60px;line-height:1.8;margin:8px 0 0}
+#rd .toggle{margin:10px 0}
+.vs .no{color:var(--mute);opacity:1}.vs li{cursor:default}.vs .tr{display:none}.vs.all .tr{display:block}.vs li:hover{background:none}
+/* Wort unter Wort */
+.ww{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 14px;direction:rtl}
+.w{display:inline-flex;flex-direction:column;align-items:center}
+.ww .wg{display:block;font:400 13px/1.25 Rubik,system-ui,sans-serif;color:var(--mute);text-align:center;max-width:104px;text-wrap:balance}
+.ov .syl{display:grid;grid-template-columns:repeat(3,1fr);direction:rtl;padding:0 8px 8px;gap:0}
+.sy{display:block;text-align:center}.sy b{display:block;direction:ltr;line-height:1.1}
+.rv .ww{gap:4px 18px}.rv .ww .ar{font-size:40px;line-height:1.6}.rv .wg{font-size:16px;max-width:none}
+.rtr{min-height:72px}
+.vs .ww{justify-content:flex-start}.vs .ww{gap:4px 9px}.vs .ww .ar{font-size:26px;line-height:1.85}.vs .wg{max-width:none;font-size:12.5px}
+.rl{display:inline-block;unicode-bidi:isolate}
+/* Sprache */
+.lng{display:none;position:absolute;top:10px;right:12px;z-index:3;background:rgba(0,0,0,.28);border-radius:999px;padding:3px}
+body:not(#x) .lng{display:flex}body.run .lng{display:none}
+.lng button{border:0;background:none;color:#fff;font:600 14px/1 Rubik,system-ui,sans-serif;min-width:44px;height:34px;border-radius:999px;cursor:pointer}
+.lng button[aria-pressed=true]{background:#f0a52f;color:#0d1618}
+header.top{position:relative}
+body:not(#x) .ti{padding-top:54px}
+.thm{display:none;position:absolute;top:10px;left:12px;z-index:3;align-items:center;gap:7px;height:40px;padding:0 14px 0 11px;border:0;border-radius:999px;background:rgba(0,0,0,.28);color:#fff;font:600 14px/1 Rubik,system-ui,sans-serif;cursor:pointer}
+body:not(#x) .thm{display:flex}body.run .thm{display:none}
+.thm svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.thm.d .moon,.thm:not(.d) .sun{display:none}
+/* Wischen */
+html,body{overscroll-behavior-x:none;overflow-anchor:none}body{touch-action:pan-y pinch-zoom}
+@media(prefers-reduced-motion:no-preference){.view.inr{animation:inr .24s ease-out}.view.inl{animation:inl .24s ease-out}}
+@keyframes inr{from{transform:translateX(40px);opacity:.4}}@keyframes inl{from{transform:translateX(-40px);opacity:.4}}
+/* Menü: Inhalt läuft dahinter sauber aus; beim Runterscrollen weg, beim Hochscrollen wieder da */
+body:not(.run)::after{content:'';position:fixed;left:0;right:0;bottom:0;height:calc(104px + max(12px,env(safe-area-inset-bottom)));background:linear-gradient(to top,var(--bg) 80%,transparent);z-index:6;pointer-events:none;transition:transform .22s ease-out}
+#nav{transition:transform .22s ease-out;box-shadow:none}
+body.navoff:not(.run) #nav,body.navoff:not(.run)::after{transform:translateY(calc(100% + 40px))}
+body.navoff:not(.run) #nav:has(:focus-visible){transform:none}
+@media(prefers-reduced-motion:reduce){#nav,body:not(.run)::after{transition:none}}
+#nav::before{content:'';position:absolute;z-index:-1;left:5px;top:5px;bottom:5px;width:calc((100% - 18px)/5);border-radius:25px;background:var(--sun);transform:translateX(calc(var(--i,0)*(100% + 2px)));transition:transform .26s cubic-bezier(.3,.7,.3,1)}
+
+@media(prefers-reduced-motion:reduce){#nav::before,#nav a{transition:none}}
+/* Menü über die ganze Breite, unten am Rand */
+#nav{--pad:max(6px,calc((100vw - 600px)/2));--sb:calc(6px + env(safe-area-inset-bottom));width:100%;bottom:0;margin:0;padding:6px var(--pad) var(--sb);border-radius:0}
+#nav::before{left:var(--pad);top:6px;bottom:var(--sb);width:calc((100% - 2*var(--pad) - 8px)/5);border-radius:16px}
+#nav a{border-radius:16px}
+body:not(.run)::after{display:none}
+#nav .pat{z-index:-2}
+/* Moschee oben auf der ersten Seite: hell = Morgenlicht, dunkel = Nacht */
+.scene{display:none;position:absolute;left:0;right:0;bottom:0;width:100%;height:134px;overflow:visible;pointer-events:none}
+body:not(#x) .scene{display:block}
+body:not(#x) .top{background:radial-gradient(ellipse 340px 150px at 50% 88%,light-dark(#fff3d6,#3f9c9499),transparent 72%),linear-gradient(light-dark(#b5dcdc,#05131f) 0%,light-dark(#dcefe9,#0b2f3f) 55%,light-dark(#f8e6c4,#1f6b70) 100%)}
+body:not(#x) .top>.pat{opacity:.05;-webkit-mask-image:linear-gradient(#000 40%,transparent 60%);mask-image:linear-gradient(#000 40%,transparent 60%)}
+body:not(#x) .ti{color:light-dark(#083d40,#fff);padding-top:50px;padding-bottom:112px}
+body:not(#x) .ti *{color:inherit}
+body:not(#x) :is(.lng,.thm){background:light-dark(#0e6f73,#03101ab3)}
+.s-st{fill:light-dark(transparent,#fff)}.s-mo{fill:light-dark(transparent,#f6e7c4)}
+.s-fa{fill:light-dark(#b9d6ce,#1b5a62)}.s-ne{fill:light-dark(#95c2bc,#134953)}.s-ba{fill:light-dark(#6ba9a6,#10424c)}
+.m1{stop-color:light-dark(#145c62,#061e2a)}.m2{stop-color:light-dark(#3f8f8d,#0d3d48)}
+.f1{stop-color:light-dark(#2a7a7c,#0a2d39)}.f2{stop-color:light-dark(#57a19d,#14505b)}
+.s-ri{fill:none;stroke:light-dark(#fff0cc,#8fd6cf);stroke-width:.9;stroke-linecap:round;opacity:.55}
+.s-rb{fill:none;stroke:light-dark(#fff,#8fd6cf);stroke-width:.5;opacity:.14}
+.s-wi{fill:light-dark(#ffeec8,#f5bd62);opacity:.85}
+/* Menü und Kopf der anderen Seiten im selben Himmel wie die Moschee */
+#nav{background:linear-gradient(light-dark(#f2faf7,#0b2f3f),light-dark(#d3eae5,#1a5c63));border-top:1px solid light-dark(#a9cfcb,#1b5a62)}
+.ncity{position:absolute;inset:0;width:100%;height:100%;z-index:-2;pointer-events:none;opacity:.5}
+#nav:not(.rdy)::before{transition:none}
+#nav a:not([aria-current=page]){color:light-dark(#083d40,#fff)}
+#nav a:not([aria-current=page]):hover{background:light-dark(#0e6f731f,#ffffff1a)}
+@keyframes scn{from{opacity:0}}.scene{animation:scn .3s ease-out}
+/* Beim Wischen darf die Seite nie breiter als der Bildschirm werden, sonst rutscht das Menü weg */
+html,body{overflow-x:hidden;overflow-x:clip}
+/* Gebet */
+.pr-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:4px 0 12px}
+.pr-top>div{display:flex;flex-direction:column;min-width:0}.pr-city{font-size:22px;line-height:1.2}.pr-top span{color:var(--mute);font-size:14px}
+.pr-loc{flex:none;width:46px;height:46px;border:1px solid var(--line);border-radius:14px;background:var(--panel);color:var(--ink);display:grid;place-items:center}
+.pr-loc svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8}
+.pr-next{display:flex;flex-direction:column;align-items:center;padding:16px;border-radius:20px;background:linear-gradient(light-dark(#0e6f73,#0b2f3f),light-dark(#145c62,#1a5c63));color:#fff;margin-bottom:12px;text-align:center}
+.pr-next{flex-direction:row;align-items:center;gap:4px;padding:14px 6px;min-height:132px}.pr-mid{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center}.pr-mid>span{font-size:14px;opacity:.8}.pr-mid>b{font-size:28px;line-height:1.3}.pr-mid>b .ar{font-size:26px;margin-left:8px}.pr-mid em{font-style:normal;font-size:17px;color:#ffd58a}.pr-ar{flex:none;width:44px;height:56px;border:0;border-radius:14px;background:#ffffff1f;color:#fff;display:grid;place-items:center}.pr-ar svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}.pr-today{margin-top:6px;border:0;background:none;color:#fff;font:inherit;font-size:14px;text-decoration:underline;padding:4px 8px}
+.pr-row{display:grid;grid-template-columns:1fr auto 64px;align-items:center;gap:12px;padding:11px 16px;border-top:1px solid var(--line)}.pr-row:first-child{border-top:0}
+.pr-row .ar{font-size:22px;color:var(--mute);line-height:1.3}.pr-row b{text-align:right;font-size:19px;font-variant-numeric:tabular-nums}
+.pr-row.sr{color:var(--mute)}.pr-row.sr b{font-weight:400}.pr-row.on{background:light-dark(#fff3dc,#2b2614);box-shadow:inset 4px 0 0 var(--sun)}
+.pr-qb{display:flex;flex-direction:column;align-items:center;padding:16px;border:1px solid var(--line);border-radius:20px;background:var(--panel)}
+.pr-dial{width:min(260px,72vw);aspect-ratio:1;border-radius:50%;background:var(--bg);box-shadow:0 0 0 1px var(--line);transition:box-shadow .3s}
+.pr-dial.ok{box-shadow:0 0 0 4px var(--ok)}.pr-dial svg{width:100%;height:100%;display:block}
+#prRose{transition:transform .12s linear}.pr-ring{fill:none;stroke:var(--line);stroke-width:1.5}#prRose line{stroke:var(--mute);stroke-width:1.2}
+#prRose text{fill:var(--mute);font:600 15px Rubik,system-ui,sans-serif;text-anchor:middle;dominant-baseline:central}#prRose text.n{fill:var(--bad)}
+.pr-ql{stroke:var(--sun)!important;stroke-width:3!important;stroke-linecap:round}.pr-kb{fill:#1b1b1b;stroke:var(--sun);stroke-width:1}.pr-kg{fill:var(--sun)}
+.pr-me{fill:var(--ink)}.pr-c{fill:var(--sun)}.pr-dial.ok .pr-me{fill:var(--ok)}
+.pr-qt{margin:12px 0 2px;font-size:16px;text-align:center}.pr-qt b{font-size:20px}.pr-hint{margin:0 0 10px;color:var(--mute);font-size:14px;text-align:center}
+.pr-qb .zgo{width:100%}
+.pr-set{margin-top:14px;border:1px solid var(--line);border-radius:18px;background:var(--panel)}.pr-set summary{padding:14px 16px;font-weight:500;cursor:pointer}
+.pr-set>div{padding:0 16px 16px;display:flex;flex-direction:column;gap:12px}.pr-set label{display:flex;flex-direction:column;gap:4px;font-size:14px;color:var(--mute)}
+.pr-set select{min-height:48px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);font:inherit;font-size:16px;padding:0 12px}
+.pr-small{color:var(--mute);font-size:14px;margin:12px 0 0}.pr-set .pr-small{margin:0}
+.pr-off{display:grid;gap:6px}.pr-off label{flex-direction:row;align-items:center;justify-content:space-between;color:var(--ink);font-size:16px}
+.pr-st{display:flex;align-items:center;gap:6px}.pr-st b{min-width:34px;text-align:center;font-variant-numeric:tabular-nums}
+.pr-st button{width:40px;height:40px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font-size:20px}
+#nav a{font-size:12px}
+.wk{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px;margin-top:12px}
+.wd{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:12px;min-width:0;white-space:nowrap;letter-spacing:-.02em;color:var(--mute);font-weight:500}
+.wd i{width:30px;height:30px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;box-sizing:border-box}
+.wd.on i{background:var(--sun);border-color:var(--sun)}.wd i svg{width:18px;height:18px;fill:none;stroke:#13212a;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.wd.td{color:var(--ink)}.wd.td:not(.on) i{border-color:var(--sun);border-style:dashed}.wd.fu{opacity:.45}
+:lang(sq) .wd{font-size:11px}
+/* Kleinere Moschee auf allen Seiten ausser der ersten, ohne Vers */
+body:not(#x):not([data-v=buchstaben]) header.top{height:71px;min-height:0;padding:0;margin:0;overflow:hidden;border-bottom:1px solid light-dark(#a9cfcb,#1b5a62)}
+body:not(#x):not([data-v=buchstaben]) .ti{padding:0;height:0;margin:0}
+body:not(#x):not([data-v=buchstaben]) .ti h1{display:none}
+body:not(#x):not([data-v=buchstaben]) :is(.thm,.lng){display:none}
+body:not(#x):not([data-v=buchstaben]) .scene{height:62px}
+body:not(#x):not([data-v=buchstaben]) header.top::after{position:absolute;left:18px;top:50%;transform:translateY(-50%);z-index:3;font:700 26px/1 Rubik,system-ui,sans-serif;color:light-dark(#083d40,#fff)}
+body[data-v=vokale] header.top::after{content:'Vokale'}body[data-v=quiz] header.top::after{content:'Quiz'}body[data-v=lesen] header.top::after{content:'Suren'}body[data-v=gebet] header.top::after{content:'Gebet'}
+:lang(sq) body[data-v=vokale] header.top::after{content:'Zanoret'}:lang(sq) body[data-v=quiz] header.top::after{content:'Kuizi'}:lang(sq) body[data-v=lesen] header.top::after{content:'Suret'}:lang(sq) body[data-v=gebet] header.top::after{content:'Namazi'}
+body:not(#x):not([data-v=buchstaben]) .scene{transform:translateX(26%)}
+</style>
+</head>
+<body>
+<header class="top">
+<svg class="scene" viewBox="0 0 480 152" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><defs><linearGradient id="gM" x1="0" y1="0" x2="0" y2="152" gradientUnits="userSpaceOnUse"><stop class="m1" offset=".1"/><stop class="m2" offset="1"/></linearGradient><linearGradient id="gF" x1="0" y1="0" x2="0" y2="152" gradientUnits="userSpaceOnUse"><stop class="f1" offset=".6"/><stop class="f2" offset="1"/></linearGradient></defs>
+<g class="s-st"><circle cx="-389.9" cy="1.7" r=".8" opacity=".55"/><circle cx="790.2" cy="27.7" r=".8" opacity=".35"/><circle cx="-694" cy="-68.4" r=".8" opacity=".55"/><circle cx="-569.8" cy="24.6" r=".5" opacity=".35"/><circle cx="604.6" cy="-53.9" r=".8" opacity=".55"/><circle cx="457.9" cy="-142.5" r=".6" opacity=".85"/><circle cx="235.4" cy="-124.5" r=".6" opacity=".35"/><circle cx="-409" cy="29.9" r=".5" opacity=".35"/><circle cx="-55.3" cy="-43.4" r=".5" opacity=".85"/><circle cx="-630.2" cy="40.5" r=".5" opacity=".35"/><circle cx="766.9" cy="-104.1" r=".8" opacity=".85"/><circle cx="1159" cy="-134.4" r=".8" opacity=".55"/><circle cx="-58.5" cy="-117.8" r=".8" opacity=".55"/><circle cx="-151.1" cy="60" r=".8" opacity=".55"/><circle cx="-102.3" cy="-43.4" r=".6" opacity=".35"/><circle cx="868.1" cy="-115" r=".8" opacity=".55"/><circle cx="-694.7" cy="-134.6" r=".8" opacity=".85"/><circle cx="-101" cy="65.6" r=".5" opacity=".35"/><circle cx="559" cy="-12.2" r=".6" opacity=".55"/><circle cx="732.3" cy="54.5" r=".5" opacity=".35"/><circle cx="-382.9" cy="53.1" r=".5" opacity=".55"/><circle cx="4.8" cy="0.3" r=".8" opacity=".85"/><circle cx="989.6" cy="60.8" r=".6" opacity=".35"/><circle cx="1107.5" cy="-20.1" r=".6" opacity=".55"/><circle cx="1060.2" cy="-95.9" r=".8" opacity=".35"/><circle cx="693.9" cy="-137.4" r=".6" opacity=".35"/><circle cx="904.2" cy="-5.1" r=".5" opacity=".55"/><circle cx="-232.6" cy="-63.2" r=".6" opacity=".85"/><circle cx="990.4" cy="66.4" r=".8" opacity=".85"/><circle cx="1102.7" cy="-34.4" r=".8" opacity=".55"/><circle cx="-646.8" cy="-103.3" r=".6" opacity=".35"/><circle cx="957.1" cy="-17.7" r=".6" opacity=".55"/><circle cx="392.5" cy="36.9" r=".6" opacity=".35"/><circle cx="744.3" cy="-147.7" r=".8" opacity=".35"/><circle cx="1093.5" cy="-144.8" r=".8" opacity=".55"/><circle cx="510.5" cy="37.4" r=".8" opacity=".55"/><circle cx="-216.5" cy="-60.8" r=".5" opacity=".35"/><circle cx="-433.1" cy="-62.7" r=".5" opacity=".35"/><circle cx="506.5" cy="23" r=".5" opacity=".35"/><circle cx="532" cy="-122.2" r=".8" opacity=".55"/><circle cx="45" cy="45.4" r=".8" opacity=".35"/><circle cx="-358.6" cy="38.6" r=".5" opacity=".85"/><circle cx="699.1" cy="16.6" r=".8" opacity=".85"/><circle cx="249.2" cy="14" r=".5" opacity=".35"/><circle cx="28.8" cy="40.2" r=".6" opacity=".85"/><circle cx="-370.4" cy="6.5" r=".6" opacity=".85"/><circle cx="437.8" cy="14.1" r=".5" opacity=".55"/><circle cx="-406.4" cy="9.8" r=".6" opacity=".85"/><circle cx="809.8" cy="-42.2" r=".8" opacity=".35"/><circle cx="325.4" cy="-136.8" r=".8" opacity=".85"/><circle cx="-91" cy="-36.3" r=".6" opacity=".85"/><circle cx="474.5" cy="16.7" r=".5" opacity=".35"/><circle cx="-321.5" cy="-135.6" r=".8" opacity=".55"/><circle cx="-497.7" cy="-133.3" r=".5" opacity=".85"/><circle cx="830.9" cy="17.2" r=".6" opacity=".85"/><circle cx="468.2" cy="-145.6" r=".8" opacity=".85"/><circle cx="-276.1" cy="-139.3" r=".6" opacity=".35"/><circle cx="-235.5" cy="4.9" r=".6" opacity=".85"/><circle cx="102.8" cy="25.5" r=".6" opacity=".55"/><circle cx="-84.3" cy="-99.9" r=".8" opacity=".35"/><circle cx="-629.6" cy="-112" r=".6" opacity=".85"/><circle cx="464.7" cy="10.8" r=".8" opacity=".85"/><circle cx="842.1" cy="-92.3" r=".6" opacity=".55"/><circle cx="850.7" cy="62" r=".5" opacity=".35"/><circle cx="-112.3" cy="-81.4" r=".6" opacity=".85"/><circle cx="-426.6" cy="-28.3" r=".5" opacity=".85"/><circle cx="-131.1" cy="57.6" r=".8" opacity=".85"/><circle cx="169.2" cy="-126.2" r=".5" opacity=".85"/><circle cx="-0.7" cy="-22" r=".5" opacity=".55"/><circle cx="-545.8" cy="-143.7" r=".8" opacity=".55"/><circle cx="1076.5" cy="62.8" r=".8" opacity=".85"/><circle cx="-324.2" cy="-18.4" r=".6" opacity=".85"/><circle cx="12.5" cy="57" r=".6" opacity=".55"/></g><path class="s-mo" d="M447 22a11 11 0 1 0 8.500 17.500a9 9 0 1 1-8.500-17.500z"/>
+<path id="pFa" class="s-fa" d="M-900 152L-900 120.2L-885.8 120.2L-885.8 119.8L-869.3 119.8L-869.3 123.5L-848.4 123.5L-848.4 118.1L-838 118.1L-838 122.4L-823.4 122.4L-823.4 120.7L-796.3 120.7L-796.3 120.7L-771.8 120.7L-771.8 122.9L-750.8 122.9L-750.8 117.9L-729.8 117.9L-729.8 118.8L-710.7 118.8L-710.7 123.6L-689.1 123.6L-689.1 119.9L-666 119.9L-666 123.8L-650.7 123.8L-650.7 120.7L-625.8 120.7L-625.8 117.8L-603.3 117.8L-603.3 117.6L-581 117.6L-581 118.4L-564.1 118.4L-564.1 117.5L-546.3 117.5L-546.3 123.3L-521.2 123.3L-521.2 122.5L-508.7 122.5L-508.7 120.9L-482.1 120.9L-482.1 121.9L-461.2 121.9L-461.2 121.3L-442.4 121.3L-442.4 119.9L-426.2 119.9L-426.2 117.7L-406.1 117.7L-406.1 117.5L-384.3 117.5L-384.3 117.1L-359.5 117.1L-359.5 122.9L-337.9 122.9L-337.9 117.2L-313.1 117.2L-313.1 120L-287.5 120L-287.5 122.5L-265.2 122.5L-265.2 120L-240.8 120L-240.8 123.6L-225.8 123.6L-225.8 117.1L-201.1 117.1L-201.1 118.4L-189.4 118.4L-189.4 122.9L-172.2 122.9L-172.2 118.6L-157 118.6L-157 123.7L-132 123.7L-132 123.7L-111.3 123.7L-111.3 121.7L-88.9 121.7L-88.9 117.1L-63.7 117.1L-63.7 117L-44.9 117L-44.9 123.5L-29.5 123.5L-29.5 123.8L-9.1 123.8L-9.1 121.1L4.5 121.1L4.5 122.9L25.1 122.9L25.1 117.9L36 117.9L36 117.3L51.5 117.3L51.5 121.4L77 121.4L77 120.4L95 120.4L95 119.8L116.1 119.8L116.1 119.7L135.8 119.7L135.8 120.5L162 120.5L162 119L179.6 119L179.6 121.9L193.8 121.9L193.8 120.4L220.6 120.4L220.6 123.9L240.1 123.9L240.1 119.9L257.4 119.9L257.4 119.7L267.9 119.7L267.9 123.6L288.9 123.6L288.9 120.7L309.8 120.7L309.8 121.5L331.5 121.5L331.5 118.8L353.7 118.8L353.7 123.6L364.3 123.6L364.3 117.3L386 117.3L386 120.8L400.5 120.8L400.5 121.8L420.7 121.8L420.7 121.8L437.1 121.8L437.1 119.8L453.6 119.8L453.6 121.4L468.9 121.4L468.9 123.8L492.2 123.8L492.2 118.9L512.1 118.9L512.1 122.4L527.6 122.4L527.6 122.3L551.4 122.3L551.4 121L564.8 121L564.8 123.3L586.9 123.3L586.9 121.7L602.6 121.7L602.6 120.9L626.9 120.9L626.9 122.8L651.7 122.8L651.7 119.4L667.6 119.4L667.6 120.8L692.9 120.8L692.9 123.2L706.9 123.2L706.9 122.7L726.1 122.7L726.1 118.1L750 118.1L750 122L763.3 122L763.3 119.5L787.2 119.5L787.2 121.6L811.2 121.6L811.2 122L823.6 122L823.6 122.1L847.3 122.1L847.3 121.1L863.3 121.1L863.3 121.1L880.7 121.1L880.7 122.9L906.5 122.9L906.5 117.4L916.8 117.4L916.8 117.1L942 117.1L942 117.3L959.5 117.3L959.5 122.4L985.5 122.4L985.5 118.1L1008.4 118.1L1008.4 120.4L1029.9 120.4L1029.9 121.6L1045 121.6L1045 123.5L1059 123.5L1059 122L1079.2 122L1079.2 123.7L1103.2 123.7L1103.2 119.1L1128.8 119.1L1128.8 117.7L1154.7 117.7L1154.7 120L1180.2 120L1180.2 118.8L1190.6 118.8L1190.6 121.9L1203.7 121.9L1203.7 120.3L1225.2 120.3L1225.2 117.4L1242.4 117.4L1242.4 121.6L1263 121.6L1263 118L1277.5 118L1277.5 118.5L1295.8 118.5L1295.8 122.6L1312 122.6L1312 118.3L1331.3 118.3L1331.3 118.5L1344.4 118.5L1344.4 118.4L1370.3 118.4L1370.3 123.9L1394.5 123.9L1380 152ZM-653 126C-653.3 117.9 -646 113.8 -640 112.2C-634 113.8 -626.7 117.9 -627 126ZM-655 125L-625 125L-625 155L-655 155ZM-640.4 109.5L-639.6 109.5L-639.6 113.5L-640.4 113.5ZM-641.3 106.1a2.2 2.2 0 1 0 2.600 0a1.900 1.900 0 1 1 -2.600 0zM-641 111L-639 111L-639 112.2L-641 112.2ZM-619 110L-617.8 100L-616.6 110ZM-619 110L-616.6 110L-616.6 150L-619 150ZM-343 126C-343.3 117.9 -336 113.8 -330 112.2C-324 113.8 -316.7 117.9 -317 126ZM-345 125L-315 125L-315 155L-345 155ZM-330.4 109.5L-329.6 109.5L-329.6 113.5L-330.4 113.5ZM-331.3 106.1a2.2 2.2 0 1 0 2.600 0a1.900 1.900 0 1 1 -2.600 0zM-331 111L-329 111L-329 112.2L-331 112.2ZM-309 110L-307.8 100L-306.6 110ZM-309 110L-306.6 110L-306.6 150L-309 150ZM-73 126C-73.3 117.9 -66 113.8 -60 112.2C-54 113.8 -46.7 117.9 -47 126ZM-75 125L-45 125L-45 155L-75 155ZM-60.4 109.5L-59.6 109.5L-59.6 113.5L-60.4 113.5ZM-61.3 106.1a2.2 2.2 0 1 0 2.600 0a1.900 1.900 0 1 1 -2.600 0zM-61 111L-59 111L-59 112.2L-61 112.2ZM-39 110L-37.8 100L-36.6 110ZM-39 110L-36.6 110L-36.6 150L-39 150ZM547 126C546.7 117.9 554 113.8 560 112.2C566 113.8 573.3 117.9 573 126ZM545 125L575 125L575 155L545 155ZM559.6 109.5L560.4 109.5L560.4 113.5L559.6 113.5ZM558.7 106.1a2.2 2.2 0 1 0 2.600 0a1.900 1.900 0 1 1 -2.600 0zM559 111L561 111L561 112.2L559 112.2ZM581 110L582.2 100L583.4 110ZM581 110L583.4 110L583.4 150L581 150ZM817 126C816.7 117.9 824 113.8 830 112.2C836 113.8 843.3 117.9 843 126ZM815 125L845 125L845 155L815 155ZM829.6 109.5L830.4 109.5L830.4 113.5L829.6 113.5ZM828.7 106.1a2.2 2.2 0 1 0 2.600 0a1.900 1.900 0 1 1 -2.600 0zM829 111L831 111L831 112.2L829 112.2ZM851 110L852.2 100L853.4 110ZM851 110L853.4 110L853.4 150L851 150ZM1137 126C1136.7 117.9 1144 113.8 1150 112.2C1156 113.8 1163.3 117.9 1163 126ZM1135 125L1165 125L1165 155L1135 155ZM1149.6 109.5L1150.4 109.5L1150.4 113.5L1149.6 113.5ZM1148.7 106.1a2.2 2.2 0 1 0 2.600 0a1.900 1.900 0 1 1 -2.600 0zM1149 111L1151 111L1151 112.2L1149 112.2ZM1171 110L1172.2 100L1173.4 110ZM1171 110L1173.4 110L1173.4 150L1171 150Z"/><path id="pNe" class="s-ne" d="M-900 152L-900 133.8L-886.2 133.8L-886.2 130.8L-876.6 130.8L-876.6 133L-868.7 133L-868.7 135.5L-849.2 135.5L-849.2 132.3L-834.2 132.3L-834.2 133.7L-825.9 133.7L-825.9 133.3L-808.9 133.3L-808.9 135.1L-791.7 135.1L-791.7 135.3L-780.8 135.3L-780.8 130.5L-766.4 130.5L-766.4 131.4L-751 131.4L-751 131.5L-738.2 131.5L-738.2 134.3L-729 134.3L-729 131.6L-712.5 131.6L-712.5 135.5L-699.2 135.5L-699.2 134.7L-687.9 134.7L-687.9 131.1L-676.5 131.1L-676.5 130.7L-666.1 130.7L-666.1 135.7L-646.9 135.7L-646.9 133L-634.1 133L-634.1 133.5L-626 133.5L-626 135.3L-606.4 135.3L-606.4 135.3L-590.9 135.3L-590.9 130.6L-575.6 130.6L-575.6 136L-565.1 136L-565.1 132.8L-556.2 132.8L-556.2 135.5L-548.2 135.5L-548.2 130.5L-533.9 130.5L-533.9 133.6L-520.7 133.6L-520.7 135.4L-504.6 135.4L-504.6 135L-489.2 135L-489.2 130.3L-473.5 130.3L-473.5 132.7L-465 132.7L-465 135.1L-449.3 135.1L-449.3 130L-438.1 130L-438.1 135.3L-417.3 135.3L-417.3 130.3L-400.3 130.3L-400.3 132.3L-389.4 132.3L-389.4 133.8L-381.1 133.8L-381.1 132.5L-364.5 132.5L-364.5 135.5L-346.6 135.5L-346.6 130.8L-334.3 130.8L-334.3 133.3L-318.9 133.3L-318.9 130.1L-305.9 130.1L-305.9 135.9L-290.6 135.9L-290.6 134L-272.4 134L-272.4 134.7L-259 134.7L-259 134.1L-245.4 134.1L-245.4 132.2L-236.5 132.2L-236.5 131.3L-227.3 131.3L-227.3 131.3L-219.2 131.3L-219.2 133L-200.9 133L-200.9 134.5L-183.9 134.5L-183.9 133.4L-166.5 133.4L-166.5 130.2L-155.7 130.2L-155.7 133.8L-142.7 133.8L-142.7 133.8L-123.7 133.8L-123.7 135L-107.2 135L-107.2 134.4L-88.5 134.4L-88.5 130.1L-80 130.1L-80 130.3L-70 130.3L-70 132.4L-49.3 132.4L-49.3 135.6L-41.4 135.6L-41.4 133.7L-30.9 133.7L-30.9 130.2L-15.1 130.2L-15.1 135.2L-2.7 135.2L-2.7 135.2L12.4 135.2L12.4 132.7L21.3 132.7L21.3 135.6L38.2 135.6L38.2 131.8L51.8 131.8L51.8 133.7L69.6 133.7L69.6 135L88.9 135L88.9 131.4L106 131.4L106 133L125.2 133L125.2 135.7L134.3 135.7L134.3 135L149 135L149 135.5L165 135.5L165 134.7L182.9 134.7L182.9 134.9L190.9 134.9L190.9 132.6L204.6 132.6L204.6 135L217.5 135L217.5 130.3L231.6 130.3L231.6 130.4L246.3 130.4L246.3 130L254.5 130L254.5 132.7L273.8 132.7L273.8 132.8L288.4 132.8L288.4 135.6L308.1 135.6L308.1 132.7L324.2 132.7L324.2 131.7L335.9 131.7L335.9 135.4L353.1 135.4L353.1 133.3L370 133.3L370 132.2L384.2 132.2L384.2 132.4L392.7 132.4L392.7 130.7L405.3 130.7L405.3 131.1L416.1 131.1L416.1 132.3L433.4 132.3L433.4 135.8L452.6 135.8L452.6 132.3L468.1 132.3L468.1 133.6L484.8 133.6L484.8 134.9L493.5 134.9L493.5 134.9L509.2 134.9L509.2 133.9L517.8 133.9L517.8 132.8L531.7 132.8L531.7 131.3L539.9 131.3L539.9 131.3L552 131.3L552 130.3L559.9 130.3L559.9 130.1L575.4 130.1L575.4 131L596 131L596 133.9L605.2 133.9L605.2 131.3L616 131.3L616 134.7L626.3 134.7L626.3 135.3L635.5 135.3L635.5 130.1L655.5 130.1L655.5 131.6L668.2 131.6L668.2 132.9L682 132.9L682 132.2L694.6 132.2L694.6 134.5L705.5 134.5L705.5 134.8L720 134.8L720 130.3L733.6 130.3L733.6 135.4L741.6 135.4L741.6 135.7L759.8 135.7L759.8 130.9L770.9 130.9L770.9 134.7L786.6 134.7L786.6 134.3L795.1 134.3L795.1 131.2L806.8 131.2L806.8 131.3L827.3 131.3L827.3 130.4L846.8 130.4L846.8 130.5L866 130.5L866 135.4L886.4 135.4L886.4 134.5L898.4 134.5L898.4 133L914 133L914 131L926.3 131L926.3 134.7L939.3 134.7L939.3 133.2L950.7 133.2L950.7 132.6L966.4 132.6L966.4 134.9L980 134.9L980 134L993 134L993 132.7L1003 132.7L1003 131.7L1013.2 131.7L1013.2 135.2L1029.6 135.2L1029.6 134L1045.5 134L1045.5 132.4L1059.2 132.4L1059.2 130.7L1076.9 130.7L1076.9 134.7L1094.2 134.7L1094.2 134L1109 134L1109 132.7L1117.1 132.7L1117.1 130.8L1131 130.8L1131 131L1143 131L1143 135.4L1157.5 135.4L1157.5 134.3L1174.6 134.3L1174.6 135.6L1189.3 135.6L1189.3 130.5L1197.3 130.5L1197.3 135.1L1205.6 135.1L1205.6 135.4L1215.6 135.4L1215.6 130L1234.1 130L1234.1 133.6L1250.3 133.6L1250.3 133L1269.7 133L1269.7 131.9L1279.2 131.9L1279.2 134.4L1291.7 134.4L1291.7 133.7L1303.6 133.7L1303.6 132.3L1313.8 132.3L1313.8 132.6L1332.9 132.6L1332.9 131.9L1340.8 131.9L1340.8 133.1L1348.9 133.1L1348.9 131.9L1367.9 131.9L1367.9 131.5L1387.6 131.5L1380 152ZM-493 138C-493.3 129.9 -486 125.8 -480 124.2C-474 125.8 -466.7 129.9 -467 138ZM-495 137L-465 137L-465 167L-495 167ZM-480.4 121.5L-479.6 121.5L-479.6 125.5L-480.4 125.5ZM-481.3 118.1a2.2 2.2 0 1 0 2.600 0a1.900 1.900 0 1 1 -2.600 0zM-481 123L-479 123L-479 124.2L-481 124.2ZM-459 122L-457.8 112L-456.6 122ZM-459 122L-456.6 122L-456.6 162L-459 162ZM-203 138C-203.3 129.9 -196 125.8 -190 124.2C-184 125.8 -176.7 129.9 -177 138ZM-205 137L-175 137L-175 167L-205 167ZM-190.4 121.5L-189.6 121.5L-189.6 125.5L-190.4 125.5ZM-191.3 118.1a2.2 2.2 0 1 0 2.600 0a1.900 1.900 0 1 1 -2.600 0zM-191 123L-189 123L-189 124.2L-191 124.2ZM-169 122L-167.8 112L-166.6 122ZM-169 122L-166.6 122L-166.6 162L-169 162ZM677 138C676.7 129.9 684 125.8 690 124.2C696 125.8 703.3 129.9 703 138ZM675 137L705 137L705 167L675 167ZM689.6 121.5L690.4 121.5L690.4 125.5L689.6 125.5ZM688.7 118.1a2.2 2.2 0 1 0 2.600 0a1.900 1.900 0 1 1 -2.600 0zM689 123L691 123L691 124.2L689 124.2ZM711 122L712.2 112L713.4 122ZM711 122L713.4 122L713.4 162L711 162ZM997 138C996.7 129.9 1004 125.8 1010 124.2C1016 125.8 1023.3 129.9 1023 138ZM995 137L1025 137L1025 167L995 167ZM1009.6 121.5L1010.4 121.5L1010.4 125.5L1009.6 125.5ZM1008.7 118.1a2.2 2.2 0 1 0 2.600 0a1.900 1.900 0 1 1 -2.600 0zM1009 123L1011 123L1011 124.2L1009 124.2ZM1031 122L1032.2 112L1033.4 122ZM1031 122L1033.4 122L1033.4 162L1031 162Z"/><path class="s-ba" d="M63.7 66L66 40L68.3 66ZM64.2 65L67.8 65L67.8 151L64.2 151ZM64.2 80L67.8 80L67.8 152L64.2 152ZM64.2 85L61.8 80L70.2 80L67.8 85ZM61.8 77.4L70.2 77.4L70.2 80.1L61.8 80.1ZM63.6 106L68.4 106L68.4 152L63.6 152ZM63.6 111L61.2 106L70.8 106L68.4 111ZM61.2 103.4L70.8 103.4L70.8 106.1L61.2 106.1ZM63.1 132L68.9 132L68.9 152L63.1 152ZM63.1 137L60.7 132L71.3 132L68.9 137ZM60.7 129.4L71.3 129.4L71.3 132.1L60.7 132.1ZM62.2 136L69.8 136L69.8 152L62.2 152ZM65.6 35L66.4 35L66.4 41L65.6 41ZM64.7 31.6a2.2 2.2 0 1 0 2.600 0a1.900 1.900 0 1 1 -2.600 0zM65 37.5L67 37.5L67 38.7L65 38.7ZM411.7 66L414 40L416.3 66ZM412.2 65L415.8 65L415.8 151L412.2 151ZM412.2 80L415.8 80L415.8 152L412.2 152ZM412.2 85L409.8 80L418.2 80L415.8 85ZM409.8 77.4L418.2 77.4L418.2 80.1L409.8 80.1ZM411.6 106L416.4 106L416.4 152L411.6 152ZM411.6 111L409.2 106L418.8 106L416.4 111ZM409.2 103.4L418.8 103.4L418.8 106.1L409.2 106.1ZM411.1 132L416.9 132L416.9 152L411.1 152ZM411.1 137L408.7 132L419.3 132L416.9 137ZM408.7 129.4L419.3 129.4L419.3 132.1L408.7 132.1ZM410.2 136L417.8 136L417.8 152L410.2 152ZM413.6 35L414.4 35L414.4 41L413.6 41ZM412.7 31.6a2.2 2.2 0 1 0 2.600 0a1.900 1.900 0 1 1 -2.600 0zM413 37.5L415 37.5L415 38.7L413 38.7Z"/><path fill="url(#gM)" d="M195 86C194.1 59.3 219.3 45.6 240 40.4C260.7 45.6 285.9 59.3 285 86ZM239.6 33L240.4 33L240.4 42L239.6 42ZM238.7 29.6a2.2 2.2 0 1 0 2.600 0a1.900 1.900 0 1 1 -2.600 0zM239 37L241 37L241 38.2L239 38.2ZM193 85L287 85L287 94L193 94ZM182 93L298 93L298 153L182 153ZM149 108C148.4 92.5 164.7 84.5 178 81.5C191.3 84.5 207.6 92.5 207 108ZM177.6 78L178.4 78L178.4 83L177.6 83ZM176.7 74.6a2.2 2.2 0 1 0 2.600 0a1.900 1.900 0 1 1 -2.600 0zM177 80L179 80L179 81.2L177 81.2ZM147 107L209 107L209 152L147 152ZM116 126C115.6 115.5 126.8 110 136 108C145.2 110 156.4 115.5 156 126ZM135.6 105.5L136.4 105.5L136.4 109.5L135.6 109.5ZM134.7 102.1a2.2 2.2 0 1 0 2.600 0a1.900 1.900 0 1 1 -2.600 0zM135 107L137 107L137 108.2L135 108.2ZM114 125L158 125L158 152L114 152ZM184.5 80L191.5 80L191.5 110L184.5 110ZM183.7 80C183.6 76.7 186 75.1 188 74.4C190 75.1 192.4 76.7 192.3 80ZM187.6 72.3L188.4 72.3L188.4 75.8L187.6 75.8ZM186.7 68.9a2.2 2.2 0 1 0 2.600 0a1.900 1.900 0 1 1 -2.600 0zM187 73.5L189 73.5L189 74.8L187 74.8ZM145.5 112L150.5 112L150.5 142L145.5 142ZM144.7 112C144.6 109.7 146.5 108.5 148 108C149.5 108.5 151.4 109.7 151.3 112ZM147.6 105.8L148.4 105.8L148.4 109.2L147.6 109.2ZM146.7 102.4a2.2 2.2 0 1 0 2.600 0a1.900 1.900 0 1 1 -2.600 0zM147 107L149 107L149 108.2L147 108.2ZM204 92L208 92L208 102L204 102ZM203.2 92C203.1 90.1 204.7 89.2 206 88.8C207.3 89.2 208.9 90.1 208.8 92ZM205.6 86.6L206.4 86.6L206.4 90L205.6 90ZM204.7 83.2a2.2 2.2 0 1 0 2.600 0a1.900 1.900 0 1 1 -2.600 0zM205 87.8L207 87.8L207 89L205 89ZM96.2 36L99 10L101.8 36ZM96.7 35L101.3 35L101.3 151L96.7 151ZM96.7 50L101.3 50L101.3 152L96.7 152ZM96.7 55L94.3 50L103.7 50L101.3 55ZM94.3 47.4L103.7 47.4L103.7 50.1L94.3 50.1ZM96.1 76L101.9 76L101.9 152L96.1 152ZM96.1 81L93.7 76L104.3 76L101.9 81ZM93.7 73.4L104.3 73.4L104.3 76.1L93.7 76.1ZM95.6 102L102.4 102L102.4 152L95.6 152ZM95.6 107L93.2 102L104.8 102L102.4 107ZM93.2 99.4L104.8 99.4L104.8 102.1L93.2 102.1ZM94.7 136L103.3 136L103.3 152L94.7 152ZM98.6 5L99.4 5L99.4 11L98.6 11ZM97.7 1.6a2.2 2.2 0 1 0 2.600 0a1.900 1.900 0 1 1 -2.600 0zM98 7.5L100 7.5L100 8.7L98 8.7ZM273 108C272.4 92.5 288.7 84.5 302 81.5C315.3 84.5 331.6 92.5 331 108ZM301.6 78L302.4 78L302.4 83L301.6 83ZM300.7 74.6a2.2 2.2 0 1 0 2.600 0a1.900 1.900 0 1 1 -2.600 0zM301 80L303 80L303 81.2L301 81.2ZM271 107L333 107L333 152L271 152ZM324 126C323.6 115.5 334.8 110 344 108C353.2 110 364.4 115.5 364 126ZM343.6 105.5L344.4 105.5L344.4 109.5L343.6 109.5ZM342.7 102.1a2.2 2.2 0 1 0 2.600 0a1.900 1.900 0 1 1 -2.600 0zM343 107L345 107L345 108.2L343 108.2ZM322 125L366 125L366 152L322 152ZM288.5 80L295.5 80L295.5 110L288.5 110ZM287.7 80C287.6 76.7 290 75.1 292 74.4C294 75.1 296.4 76.7 296.3 80ZM291.6 72.3L292.4 72.3L292.4 75.8L291.6 75.8ZM290.7 68.9a2.2 2.2 0 1 0 2.600 0a1.900 1.900 0 1 1 -2.600 0zM291 73.5L293 73.5L293 74.8L291 74.8ZM329.5 112L334.5 112L334.5 142L329.5 142ZM328.7 112C328.6 109.7 330.5 108.5 332 108C333.5 108.5 335.4 109.7 335.3 112ZM331.6 105.8L332.4 105.8L332.4 109.2L331.6 109.2ZM330.7 102.4a2.2 2.2 0 1 0 2.600 0a1.900 1.900 0 1 1 -2.600 0zM331 107L333 107L333 108.2L331 108.2ZM272 92L276 92L276 102L272 102ZM271.2 92C271.1 90.1 272.7 89.2 274 88.8C275.3 89.2 276.9 90.1 276.8 92ZM273.6 86.6L274.4 86.6L274.4 90L273.6 90ZM272.7 83.2a2.2 2.2 0 1 0 2.600 0a1.900 1.900 0 1 1 -2.600 0zM273 87.8L275 87.8L275 89L273 89ZM378.2 36L381 10L383.8 36ZM378.7 35L383.3 35L383.3 151L378.7 151ZM378.7 50L383.3 50L383.3 152L378.7 152ZM378.7 55L376.3 50L385.7 50L383.3 55ZM376.3 47.4L385.7 47.4L385.7 50.1L376.3 50.1ZM378.1 76L383.9 76L383.9 152L378.1 152ZM378.1 81L375.7 76L386.3 76L383.9 81ZM375.7 73.4L386.3 73.4L386.3 76.1L375.7 76.1ZM377.6 102L384.4 102L384.4 152L377.6 152ZM377.6 107L375.2 102L386.8 102L384.4 107ZM375.2 99.4L386.8 99.4L386.8 102.1L375.2 102.1ZM376.7 136L385.3 136L385.3 152L376.7 152ZM380.6 5L381.4 5L381.4 11L380.6 11ZM379.7 1.6a2.2 2.2 0 1 0 2.600 0a1.900 1.900 0 1 1 -2.600 0zM380 7.5L382 7.5L382 8.7L380 8.7ZM90 137L390 137L390 152L90 152Z"/><path class="s-rb" d="M212.1 85C212.1 62 224.5 48 240 41M226.5 85C226.5 62 232.5 48 240 41M253.5 85C253.5 62 247.5 48 240 41M267.9 85C267.9 62 255.5 48 240 41"/><path fill="url(#gF)" d="M207 116C206.3 103 224.8 96.3 240 93.7C255.2 96.3 273.7 103 273 116ZM205 115L275 115L275 152L205 152Z"/><path class="s-ri" d="M243 42C264 46 283.5 60 284.2 85M304 84C317 86 329.5 94 330.2 107"/><path class="s-wi" d="M198.7 92.5v-3.4c0 -0.9 0.8 -1.4 1.3 -2c0.5 0.5 1.3 1 1.3 2v3.4zM206.7 92.5v-3.4c0 -0.9 0.8 -1.4 1.3 -2c0.5 0.5 1.3 1 1.3 2v3.4zM214.7 92.5v-3.4c0 -0.9 0.8 -1.4 1.3 -2c0.5 0.5 1.3 1 1.3 2v3.4zM222.7 92.5v-3.4c0 -0.9 0.8 -1.4 1.3 -2c0.5 0.5 1.3 1 1.3 2v3.4zM230.7 92.5v-3.4c0 -0.9 0.8 -1.4 1.3 -2c0.5 0.5 1.3 1 1.3 2v3.4zM238.7 92.5v-3.4c0 -0.9 0.8 -1.4 1.3 -2c0.5 0.5 1.3 1 1.3 2v3.4zM246.7 92.5v-3.4c0 -0.9 0.8 -1.4 1.3 -2c0.5 0.5 1.3 1 1.3 2v3.4zM254.7 92.5v-3.4c0 -0.9 0.8 -1.4 1.3 -2c0.5 0.5 1.3 1 1.3 2v3.4zM262.7 92.5v-3.4c0 -0.9 0.8 -1.4 1.3 -2c0.5 0.5 1.3 1 1.3 2v3.4zM270.7 92.5v-3.4c0 -0.9 0.8 -1.4 1.3 -2c0.5 0.5 1.3 1 1.3 2v3.4zM278.7 92.5v-3.4c0 -0.9 0.8 -1.4 1.3 -2c0.5 0.5 1.3 1 1.3 2v3.4zM158.8 113.5v-3c0 -0.9 0.8 -1.4 1.2 -1.9c0.5 0.5 1.2 1 1.2 1.9v3zM167.8 113.5v-3c0 -0.9 0.8 -1.4 1.2 -1.9c0.5 0.5 1.2 1 1.2 1.9v3zM176.8 113.5v-3c0 -0.9 0.8 -1.4 1.2 -1.9c0.5 0.5 1.2 1 1.2 1.9v3zM185.8 113.5v-3c0 -0.9 0.8 -1.4 1.2 -1.9c0.5 0.5 1.2 1 1.2 1.9v3zM194.8 113.5v-3c0 -0.9 0.8 -1.4 1.2 -1.9c0.5 0.5 1.2 1 1.2 1.9v3zM282.8 113.5v-3c0 -0.9 0.8 -1.4 1.2 -1.9c0.5 0.5 1.2 1 1.2 1.9v3zM291.8 113.5v-3c0 -0.9 0.8 -1.4 1.2 -1.9c0.5 0.5 1.2 1 1.2 1.9v3zM300.8 113.5v-3c0 -0.9 0.8 -1.4 1.2 -1.9c0.5 0.5 1.2 1 1.2 1.9v3zM309.8 113.5v-3c0 -0.9 0.8 -1.4 1.2 -1.9c0.5 0.5 1.2 1 1.2 1.9v3zM318.8 113.5v-3c0 -0.9 0.8 -1.4 1.2 -1.9c0.5 0.5 1.2 1 1.2 1.9v3zM122.8 131.5v-2.8c0 -0.8 0.7 -1.3 1.1 -1.7c0.5 0.5 1.1 0.9 1.1 1.7v2.8zM130.8 131.5v-2.8c0 -0.8 0.7 -1.3 1.1 -1.7c0.5 0.5 1.1 0.9 1.1 1.7v2.8zM138.8 131.5v-2.8c0 -0.8 0.7 -1.3 1.1 -1.7c0.5 0.5 1.1 0.9 1.1 1.7v2.8zM146.8 131.5v-2.8c0 -0.8 0.7 -1.3 1.1 -1.7c0.5 0.5 1.1 0.9 1.1 1.7v2.8zM330.9 131.5v-2.8c0 -0.8 0.7 -1.3 1.1 -1.7c0.5 0.5 1.1 0.9 1.1 1.7v2.8zM338.9 131.5v-2.8c0 -0.8 0.7 -1.3 1.1 -1.7c0.5 0.5 1.1 0.9 1.1 1.7v2.8zM346.9 131.5v-2.8c0 -0.8 0.7 -1.3 1.1 -1.7c0.5 0.5 1.1 0.9 1.1 1.7v2.8zM354.9 131.5v-2.8c0 -0.8 0.7 -1.3 1.1 -1.7c0.5 0.5 1.1 0.9 1.1 1.7v2.8zM214.7 122v-3.2c0 -0.9 0.8 -1.4 1.3 -2c0.5 0.5 1.3 1 1.3 2v3.2zM222.7 122v-3.2c0 -0.9 0.8 -1.4 1.3 -2c0.5 0.5 1.3 1 1.3 2v3.2zM230.7 122v-3.2c0 -0.9 0.8 -1.4 1.3 -2c0.5 0.5 1.3 1 1.3 2v3.2zM238.7 122v-3.2c0 -0.9 0.8 -1.4 1.3 -2c0.5 0.5 1.3 1 1.3 2v3.2zM246.7 122v-3.2c0 -0.9 0.8 -1.4 1.3 -2c0.5 0.5 1.3 1 1.3 2v3.2zM254.7 122v-3.2c0 -0.9 0.8 -1.4 1.3 -2c0.5 0.5 1.3 1 1.3 2v3.2zM262.7 122v-3.2c0 -0.9 0.8 -1.4 1.3 -2c0.5 0.5 1.3 1 1.3 2v3.2zM211.5 150v-7.5c0 -1.8 1.5 -2.8 2.5 -3.8c1 1 2.5 2 2.5 3.8v7.5zM223.5 150v-7.5c0 -1.8 1.5 -2.8 2.5 -3.8c1 1 2.5 2 2.5 3.8v7.5zM236 150v-12.4c0 -2.8 2.4 -4.4 4 -6c1.6 1.6 4 3.2 4 6v12.4zM251.5 150v-7.5c0 -1.8 1.5 -2.8 2.5 -3.8c1 1 2.5 2 2.5 3.8v7.5zM263.5 150v-7.5c0 -1.8 1.5 -2.8 2.5 -3.8c1 1 2.5 2 2.5 3.8v7.5zM191.7 150v-5.4c0 -1.6 1.4 -2.5 2.3 -3.4c0.9 0.9 2.3 1.8 2.3 3.4v5.4zM180.7 150v-5.4c0 -1.6 1.4 -2.5 2.3 -3.4c0.9 0.9 2.3 1.8 2.3 3.4v5.4zM169.7 150v-5.4c0 -1.6 1.4 -2.5 2.3 -3.4c0.9 0.9 2.3 1.8 2.3 3.4v5.4zM158.7 150v-5.4c0 -1.6 1.4 -2.5 2.3 -3.4c0.9 0.9 2.3 1.8 2.3 3.4v5.4zM147.7 150v-5.4c0 -1.6 1.4 -2.5 2.3 -3.4c0.9 0.9 2.3 1.8 2.3 3.4v5.4zM136.7 150v-5.4c0 -1.6 1.4 -2.5 2.3 -3.4c0.9 0.9 2.3 1.8 2.3 3.4v5.4zM125.7 150v-5.4c0 -1.6 1.4 -2.5 2.3 -3.4c0.9 0.9 2.3 1.8 2.3 3.4v5.4zM114.7 150v-5.4c0 -1.6 1.4 -2.5 2.3 -3.4c0.9 0.9 2.3 1.8 2.3 3.4v5.4zM103.7 150v-5.4c0 -1.6 1.4 -2.5 2.3 -3.4c0.9 0.9 2.3 1.8 2.3 3.4v5.4zM283.7 150v-5.4c0 -1.6 1.4 -2.5 2.3 -3.4c0.9 0.9 2.3 1.8 2.3 3.4v5.4zM294.7 150v-5.4c0 -1.6 1.4 -2.5 2.3 -3.4c0.9 0.9 2.3 1.8 2.3 3.4v5.4zM305.7 150v-5.4c0 -1.6 1.4 -2.5 2.3 -3.4c0.9 0.9 2.3 1.8 2.3 3.4v5.4zM316.7 150v-5.4c0 -1.6 1.4 -2.5 2.3 -3.4c0.9 0.9 2.3 1.8 2.3 3.4v5.4zM327.7 150v-5.4c0 -1.6 1.4 -2.5 2.3 -3.4c0.9 0.9 2.3 1.8 2.3 3.4v5.4zM338.7 150v-5.4c0 -1.6 1.4 -2.5 2.3 -3.4c0.9 0.9 2.3 1.8 2.3 3.4v5.4zM349.7 150v-5.4c0 -1.6 1.4 -2.5 2.3 -3.4c0.9 0.9 2.3 1.8 2.3 3.4v5.4zM360.7 150v-5.4c0 -1.6 1.4 -2.5 2.3 -3.4c0.9 0.9 2.3 1.8 2.3 3.4v5.4zM371.7 150v-5.4c0 -1.6 1.4 -2.5 2.3 -3.4c0.9 0.9 2.3 1.8 2.3 3.4v5.4z"/></svg>
+<svg class="pat" aria-hidden="true"><defs><pattern id="star" width="64" height="64" patternUnits="userSpaceOnUse"><g fill="none" stroke="#fff" stroke-width="1.4"><rect x="16" y="16" width="32" height="32"/><rect x="16" y="16" width="32" height="32" transform="rotate(45 32 32)"/><circle cx="32" cy="32" r="7"/><path d="M0 0L16 16M64 0L48 16M0 64L16 48M64 64L48 48"/></g></pattern></defs><rect width="100%" height="100%" fill="url(#star)"/></svg>
+<div class="in">
+<button class="thm" type="button"><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.500M5.300 5.300l1.800 1.800M16.900 16.900l1.800 1.800M18.700 5.300l-1.800 1.800M7.100 16.900l-1.800 1.800"/></svg><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.500A8.500 8.500 0 019.500 4a8.500 8.500 0 1010.500 10.500z"/></svg><span></span></button>
+<div class="lng" role="group" aria-label="Sprache / Gjuha"><button data-l="de">DE</button><button data-l="al">AL</button></div>
+<div class="hd">
+<div class="ti"><h1><span class="ar" lang="ar" dir="rtl">اقْرَأْ بِاسْمِ رَبِّكَ الَّذِي خَلَقَ</span><span class="td" data-al="Lexo me emrin e Zotit tënd, i cili krijoi (çdo gjë)">Lies im Namen deines Herrn, der erschaffen hat.</span></h1></div>
+</div>
+<nav id="nav"><svg class="ncity" viewBox="0 98 480 54" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><use href="#pFa"/><use href="#pNe"/></svg>
+<a href="#buchstaben"><i class="ni ar" aria-hidden="true">ب</i><span data-al="Shkronjat">Buchstaben</span></a><a href="#vokale"><i class="ni ar" aria-hidden="true">بَ</i><span data-al="Zanoret">Vokale</span></a><a href="#quiz"><i class="ni" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12.2l2.8 2.8L16 9.5"/></svg></i><span data-al="Kuizi">Quiz</span></a><a href="#lesen"><i class="ni" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 6.5C10 5 7 4.5 3.5 5v13.5c3.5-.5 6.5 0 8.500 1.500 2-1.500 5-2 8.500-1.500V5C17 4.500 14 5 12 6.500zM12 6.500V20"/></svg></i><span data-al="Suret">Suren</span></a><a href="#gebet"><i class="ni" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 20.5h18M5.5 20.5v-6.5a6.500 6.500 0 0113 0v6.500M12 7.500V3.500M10 20.500v-3.500a2 2 0 014 0v3.500M12 3.500c1.200.1 2 .9 2 2"/></svg></i><span data-al="Namazi">Gebet</span></a>
+</nav>
+</div>
+</header>
+
+<main class="wrap">
+<section class="view" id="v-buchstaben">
+<div class="lw">
+<div class="ov" id="ov" hidden>
+<div class="card" id="lcard" role="dialog" aria-modal="true" aria-label="Buchstabe">
+<svg class="pat" aria-hidden="true"><rect width="100%" height="100%" fill="url(#star)"/></svg>
+<button class="x" id="bClose" aria-label="Schließen">✕</button>
+<div class="bw"><div class="big ar" id="lbig"></div><button class="nav l" id="bNext" aria-label="Nächster Buchstabe"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button class="nav r" id="bPrev" aria-label="Vorheriger Buchstabe"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
+<div class="nm"><b id="lname"></b><span class="ar" id="lan"></span></div>
+<p class="snd" id="lsnd"></p>
+<button class="syl" id="lsyl" aria-label="Silben anhören"></button>
+<div class="fm" id="lforms"></div>
+<div class="ex" id="lex"></div>
+<div class="btns">
+<button class="b main" id="bSay" data-al="Dëgjo emrin">Name anhören</button>
+<button class="b" id="bEx" data-al="Dëgjo shembullin">Beispiel anhören</button>
+<button class="b" id="bGot">Als gelernt markieren</button>
+</div>
+</div>
+</div>
+<div>
+<div class="ay" id="ay"></div>
+<div class="bp"><div class="bl"><span><b id="stL">0 / 28</b> <em style="font-style:normal" data-al="të mësuara">gelernt</em></span><span class="bs" id="stS"></span></div><div class="meter"><i id="stM" style="width:0"></i></div><div class="wk" id="wk"></div></div>
+<div id="bn"></div>
+<h3 class="zh" data-al="Të gjitha shkronjat">Alle Buchstaben</h3>
+<div class="lg" id="lgrid"></div>
+<h3 class="zh" style="margin-top:68px" data-al="Mirë ta dish">Gut zu wissen</h3>
+<div class="zl bi">
+<details><summary data-al="Kur lexohet a, kur e?">Wann liest man a, wann e?</summary><div><p data-al="Te këto Fatha lexohet <b>a</b>:">Bei diesen liest du Fatha als <b>a</b>:</p><span class="ar">ح خ ر ص ض ط ظ ع غ ق</span><p data-al="Te të gjitha të tjerat lexohet <b>e</b>.">Bei allen anderen als <b>e</b>.</p></div></details>
+<details><summary data-al="Cilat nuk lidhen majtas?">Welche verbinden sich nicht nach links?</summary><div><p data-al="Pas këtyre 6 shkronja tjetër fillon nga e para:">Nach diesen 6 fängt der nächste Buchstabe neu an:</p><span class="ar">ا د ذ ر ز و</span></div></details>
+<details><summary data-al="Cilat duken pothuajse njësoj?">Welche sehen fast gleich aus?</summary><div><p data-al="Këtu ndryshojnë vetëm pikat:">Hier sind nur die Punkte anders:</p><div class="fam"><span class="ar">ب ت ث</span><span class="ar">ج ح خ</span><span class="ar">س ش</span><span class="ar">ص ض</span><span class="ar">ط ظ</span><span class="ar">ع غ</span><span class="ar">د ذ</span><span class="ar">ر ز</span><span class="ar">ف ق</span></div></div></details>
+</div>
+</div>
+</div>
+</section>
+
+<section class="view" id="v-vokale">
+<div id="vo"></div>
+</section>
+
+<section class="view" id="v-quiz">
+<div id="qz"></div>
+</section>
+
+<section class="view" id="v-lesen">
+<div id="rd"></div>
+</section>
+
+<section class="view" id="v-gebet">
+<div id="gb"></div>
+</section>
+</main>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+// Sprache: de oder al (Albanisch)
+const _t=(de,al)=>S.lang==='al'?al:de;
+// [Buchstabe, Name, arabischer Name, Umschrift, Aussprache, Beispiel, Umschrift, Bedeutung, verbindet nach links]
+const L=[
+['ا','Alif','أَلِف','ʾ','Träger für das lange ā oder für die Hamza (kurzer Stimmansatz).','أَسَد','asad','Löwe',0],
+['ب','Bā','بَاء','b','Wie das deutsche b.','بَاب','bāb','Tür',1],
+['ت','Tā','تَاء','t','Wie das deutsche t, ohne Hauch.','تُفَّاح','tuffāḥ','Äpfel',1],
+['ث','Thā','ثَاء','th','Wie das englische „th“ in „think“.','ثَعْلَب','thaʿlab','Fuchs',1],
+['ج','Xhīm','جِيم','xh','Wie „dsch“ in „Dschungel“.','جَمَل','jamal','Kamel',1],
+['ح','Ḥā','حَاء','ḥ','Starkes, gehauchtes h aus der Mitte der Kehle.','حِصَان','ḥiṣān','Pferd',1],
+['خ','Khā','خَاء','kh','Wie „ch“ in „Bach“.','خُبْز','khubz','Brot',1],
+['د','Dāl','دَال','d','Wie das deutsche d.','دَار','dār','Haus',0],
+['ذ','Dhāl','ذَال','dh','Wie das englische „th“ in „this“.','ذَهَب','dhahab','Gold',0],
+['ر','Rā','رَاء','r','Gerolltes Zungen-r.','رُمَّان','rummān','Granatapfel',0],
+['ز','Zāy','زَاي','z','Stimmhaftes s wie in „Sonne“.','زَيْت','zayt','Öl',0],
+['س','Sīn','سِين','s','Scharfes s wie in „Hass“.','سَمَك','samak','Fisch',1],
+['ش','Shīn','شِين','sh','Wie „sch“ in „Schule“.','شَمْس','shams','Sonne',1],
+['ص','Ṣād','صَاد','ṣ','Dunkles, schweres s mit vollem Mund.','صَبْر','ṣabr','Geduld',1],
+['ض','Ḍād','ضَاد','ḍ','Dunkles, schweres d.','ضَوْء','ḍawʾ','Licht',1],
+['ط','Ṭā','طَاء','ṭ','Dunkles, schweres t.','طَائِر','ṭāʾir','Vogel',1],
+['ظ','Ẓā','ظَاء','ẓ','Dunkles, schweres „th“ wie in „this“.','ظِلّ','ẓill','Schatten',1],
+['ع','ʿAyn','عَيْن','ʿ','Gepresster Laut tief aus der Kehle. Gibt es im Deutschen nicht.','عَيْن','ʿayn','Auge',1],
+['غ','Ghayn','غَيْن','gh','Wie das Zäpfchen-r in „Rabe“.','غَيْم','ghaym','Wolken',1],
+['ف','Fā','فَاء','f','Wie das deutsche f.','فِيل','fīl','Elefant',1],
+['ق','Qāf','قَاف','q','Ein k ganz hinten im Rachen.','قَلَم','qalam','Stift',1],
+['ك','Kāf','كَاف','k','Wie das deutsche k.','كِتَاب','kitāb','Buch',1],
+['ل','Lām','لَام','l','Wie das deutsche l.','لَيْل','layl','Nacht',1],
+['م','Mīm','مِيم','m','Wie das deutsche m.','مَاء','māʾ','Wasser',1],
+['ن','Nūn','نُون','n','Wie das deutsche n.','نَجْم','najm','Stern',1],
+['ه','Hā','هَاء','h','Leichtes h wie in „Haus“.','هِلَال','hilāl','Mondsichel',1],
+['و','Wāw','وَاو','w','Wie das englische w, oder als langes ū.','وَرْد','ward','Rosen',0],
+['ي','Jā','يَاء','j','Wie das deutsche j, oder als langes ī.','يَد','yad','Hand',1]];
+['Elif','Be','Te','The','Xhe','Ha','Ḣa','De','Dhe','Ra','Ze','Se','She','Sa','Da','Ta','Dha','Ajn','Gha','Fe','Qa','Ke','Le','Me','Ne','He','We','Je'].forEach((n,i)=>L[i][1]=n);
+L[5][3]='h';L[6][3]='ḣ';L[16][3]='dh';
+// Beispielwörter in derselben Umschrift (Fatha e, bei schweren Buchstaben a; xh, j, h, ḣ)
+// [Wort mit Sukun am Ende, Umschrift, Bedeutung] – Wörter ohne zwei Sukun hintereinander
+[['أَسَدْ','esed','Löwe'],['بَابْ','bab','Tür'],['تُفَّاحْ','tuffah','Äpfel'],['ثَعْلَبْ','theʿleb','Fuchs'],['جَمَلْ','xhemel','Kamel'],['حِصَانْ','hiṣan','Pferd'],['خَشَبْ','ḣasheb','Holz'],['دَارْ','dar','Haus'],['ذَهَبْ','dheheb','Gold'],['رُمَّانْ','rumman','Granatapfel'],['زَمَنْ','zemen','Zeit'],['سَمَكْ','semek','Fisch'],['شَجَرْ','shexher','Bäume'],['صَبَاحْ','ṣabah','Morgen'],['ضِفْدَعْ','ḍifdeʿ','Frosch'],['طَائِرْ','ṭaʾir','Vogel'],['ظُفُرْ','dhufur','Fingernagel'],['عَسَلْ','ʿasel','Honig'],['غَنَمْ','ghanem','Schafe'],['فِيلْ','fil','Elefant'],['قَلَمْ','qalem','Stift'],['كِتَابْ','kitab','Buch'],['لَبَنْ','leben','Milch'],['مَسْجِدْ','mesxhid','Moschee'],['نَمِرْ','nemir','Tiger'],['هِلَالْ','hilal','Mondsichel'],['وَلَدْ','weled','Junge'],['يَدْ','jed','Hand']].forEach((w,i)=>{L[i][5]=w[0];L[i][6]=w[1];L[i][7]=w[2]});
+// schwere Buchstaben: Fatha wird als a gelesen, sonst e
+const HV=new Set([5,6,9,13,14,15,16,17,18,20]);const fa=i=>HV.has(i)?'a':'e';
+const T='ـ';
+const forms=l=>l[8]?[l[0],l[0]+T,T+l[0]+T,T+l[0]]:[l[0],l[0],T+l[0],T+l[0]];
+let FN;
+const MARKS=[['َ','Fatha','Strich oben: kurzes e (bei schweren Buchstaben a)'],['ِ','Kasra','Strich unten: kurzes i'],['ُ','Damma','kleines We oben: kurzes u'],['ْ','Sukun','Kreis: kein Vokal'],['ّ','Teshdid','auch Shadda: Buchstabe wird doppelt gelesen'],['ً','Tenvin','doppeltes Zeichen: en, in, un']];
+const groups=[[1,2,3],[4,5,6],[7,8],[9,10],[11,12],[13,14],[15,16],[17,18],[19,20]];
+const SUR=[
+{n:'Al-Fātiḥa',a:'الفَاتِحَة',nr:1,v:[['بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ','Bismi llāhi r-raḥmāni r-raḥīm'],['الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ','Al-ḥamdu li-llāhi rabbi l-ʿālamīn'],['الرَّحْمَٰنِ الرَّحِيمِ','Ar-raḥmāni r-raḥīm'],['مَالِكِ يَوْمِ الدِّينِ','Māliki yawmi d-dīn'],['إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ','Iyyāka naʿbudu wa-iyyāka nastaʿīn'],['اهْدِنَا الصِّرَاطَ الْمُسْتَقِيمَ','Ihdinā ṣ-ṣirāṭa l-mustaqīm'],['صِرَاطَ الَّذِينَ أَنْعَمْتَ عَلَيْهِمْ غَيْرِ الْمَغْضُوبِ عَلَيْهِمْ وَلَا الضَّالِّينَ','Ṣirāṭa lladhīna anʿamta ʿalayhim ghayri l-maghḍūbi ʿalayhim wa-lā ḍ-ḍāllīn']]},
+{n:"Al-Fīl",a:"الفِيل",nr:105,v:[["أَلَمْ تَرَ كَيْفَ فَعَلَ رَبُّكَ بِأَصْحَابِ الْفِيلِ", "A-lam tara kayfa faʿala rabbuka bi-aṣḥābi l-fīl"],["أَلَمْ يَجْعَلْ كَيْدَهُمْ فِي تَضْلِيلٍ", "A-lam yajʿal kaydahum fī taḍlīl"],["وَأَرْسَلَ عَلَيْهِمْ طَيْرًا أَبَابِيلَ", "Wa-arsala ʿalayhim ṭayran abābīl"],["تَرْمِيهِمْ بِحِجَارَةٍ مِنْ سِجِّيلٍ", "Tarmīhim bi-ḥijāratin min sijjīl"],["فَجَعَلَهُمْ كَعَصْفٍ مَأْكُولٍ", "Fa-jaʿalahum ka-ʿaṣfin maʾkūl"]]},
+{n:"Quraysh",a:"قُرَيْش",nr:106,v:[["لِإِيلَافِ قُرَيْشٍ", "Li-īlāfi quraysh"],["إِيلَافِهِمْ رِحْلَةَ الشِّتَاءِ وَالصَّيْفِ", "Īlāfihim riḥlata sh-shitāʾi wa-ṣ-ṣayf"],["فَلْيَعْبُدُوا رَبَّ هَٰذَا الْبَيْتِ", "Fa-l-yaʿbudū rabba hādhā l-bayt"],["الَّذِي أَطْعَمَهُمْ مِنْ جُوعٍ وَآمَنَهُمْ مِنْ خَوْفٍ", "Alladhī aṭʿamahum min jūʿin wa-āmanahum min khawf"]]},
+{n:"Al-Māʿūn",a:"المَاعُون",nr:107,v:[["أَرَأَيْتَ الَّذِي يُكَذِّبُ بِالدِّينِ", "A-raʾayta lladhī yukadhdhibu bi-d-dīn"],["فَذَٰلِكَ الَّذِي يَدُعُّ الْيَتِيمَ", "Fa-dhālika lladhī yaduʿʿu l-yatīm"],["وَلَا يَحُضُّ عَلَىٰ طَعَامِ الْمِسْكِينِ", "Wa-lā yaḥuḍḍu ʿalā ṭaʿāmi l-miskīn"],["فَوَيْلٌ لِلْمُصَلِّينَ", "Fa-waylun li-l-muṣallīn"],["الَّذِينَ هُمْ عَنْ صَلَاتِهِمْ سَاهُونَ", "Alladhīna hum ʿan ṣalātihim sāhūn"],["الَّذِينَ هُمْ يُرَاءُونَ", "Alladhīna hum yurāʾūn"],["وَيَمْنَعُونَ الْمَاعُونَ", "Wa-yamnaʿūna l-māʿūn"]]},
+{n:"Al-Kawthar",a:"الكَوْثَر",nr:108,v:[["إِنَّا أَعْطَيْنَاكَ الْكَوْثَرَ", "Innā aʿṭaynāka l-kawthar"],["فَصَلِّ لِرَبِّكَ وَانْحَرْ", "Fa-ṣalli li-rabbika wa-nḥar"],["إِنَّ شَانِئَكَ هُوَ الْأَبْتَرُ", "Inna shāniʾaka huwa l-abtar"]]},
+{n:"Al-Kāfirūn",a:"الكَافِرُون",nr:109,v:[["قُلْ يَا أَيُّهَا الْكَافِرُونَ", "Qul yā ayyuhā l-kāfirūn"],["لَا أَعْبُدُ مَا تَعْبُدُونَ", "Lā aʿbudu mā taʿbudūn"],["وَلَا أَنْتُمْ عَابِدُونَ مَا أَعْبُدُ", "Wa-lā antum ʿābidūna mā aʿbud"],["وَلَا أَنَا عَابِدٌ مَا عَبَدْتُمْ", "Wa-lā ana ʿābidun mā ʿabadtum"],["وَلَا أَنْتُمْ عَابِدُونَ مَا أَعْبُدُ", "Wa-lā antum ʿābidūna mā aʿbud"],["لَكُمْ دِينُكُمْ وَلِيَ دِينِ", "Lakum dīnukum wa-liya dīn"]]},
+{n:"An-Naṣr",a:"النَّصْر",nr:110,v:[["إِذَا جَاءَ نَصْرُ اللَّهِ وَالْفَتْحُ", "Idhā jāʾa naṣru llāhi wa-l-fatḥ"],["وَرَأَيْتَ النَّاسَ يَدْخُلُونَ فِي دِينِ اللَّهِ أَفْوَاجًا", "Wa-raʾayta n-nāsa yadkhulūna fī dīni llāhi afwājā"],["فَسَبِّحْ بِحَمْدِ رَبِّكَ وَاسْتَغْفِرْهُ إِنَّهُ كَانَ تَوَّابًا", "Fa-sabbiḥ bi-ḥamdi rabbika wa-staghfirh, innahū kāna tawwābā"]]},
+{n:"Al-Masad",a:"المَسَد",nr:111,v:[["تَبَّتْ يَدَا أَبِي لَهَبٍ وَتَبَّ", "Tabbat yadā abī lahabin wa-tabb"],["مَا أَغْنَىٰ عَنْهُ مَالُهُ وَمَا كَسَبَ", "Mā aghnā ʿanhu māluhū wa-mā kasab"],["سَيَصْلَىٰ نَارًا ذَاتَ لَهَبٍ", "Sa-yaṣlā nāran dhāta lahab"],["وَامْرَأَتُهُ حَمَّالَةَ الْحَطَبِ", "Wa-mraʾatuhū ḥammālata l-ḥaṭab"],["فِي جِيدِهَا حَبْلٌ مِنْ مَسَدٍ", "Fī jīdihā ḥablun min masad"]]},
+{n:'Al-Ikhlāṣ',a:'الإِخْلَاص',nr:112,v:[['قُلْ هُوَ اللَّهُ أَحَدٌ','Qul huwa llāhu aḥad'],['اللَّهُ الصَّمَدُ','Allāhu ṣ-ṣamad'],['لَمْ يَلِدْ وَلَمْ يُولَدْ','Lam yalid wa-lam yūlad'],['وَلَمْ يَكُن لَّهُ كُفُوًا أَحَدٌ','Wa-lam yakun lahū kufuwan aḥad']]},
+{n:'Al-Falaq',a:'الفَلَق',nr:113,v:[['قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ','Qul aʿūdhu bi-rabbi l-falaq'],['مِن شَرِّ مَا خَلَقَ','Min sharri mā khalaq'],['وَمِن شَرِّ غَاسِقٍ إِذَا وَقَبَ','Wa-min sharri ghāsiqin idhā waqab'],['وَمِن شَرِّ النَّفَّاثَاتِ فِي الْعُقَدِ','Wa-min sharri n-naffāthāti fi l-ʿuqad'],['وَمِن شَرِّ حَاسِدٍ إِذَا حَسَدَ','Wa-min sharri ḥāsidin idhā ḥasad']]},
+{n:'An-Nās',a:'النَّاس',nr:114,v:[['قُلْ أَعُوذُ بِرَبِّ النَّاسِ','Qul aʿūdhu bi-rabbi n-nās'],['مَلِكِ النَّاسِ','Maliki n-nās'],['إِلَٰهِ النَّاسِ','Ilāhi n-nās'],['مِن شَرِّ الْوَسْوَاسِ الْخَنَّاسِ','Min sharri l-waswāsi l-khannās'],['الَّذِي يُوَسْوِسُ فِي صُدُورِ النَّاسِ','Alladhī yuwaswisu fī ṣudūri n-nās'],['مِنَ الْجِنَّةِ وَالنَّاسِ','Mina l-jinnati wa-n-nās']]}];
+let MODES;
+const VW=[['َ','e'],['ِ','i'],['ُ','u'],['َا','ā'],['ِي','ī'],['ُو','ū']];
+
+let S={lang:'de',learned:[],best:{},days:[],sel:1,vsel:1,sura:0};
+try{Object.assign(S,JSON.parse(localStorage.getItem('arab-lernen')||'{}'))}catch(e){}
+const save=()=>{try{localStorage.setItem('arab-lernen',JSON.stringify(S))}catch(e){}};
+const fmt=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const markDay=()=>{const t=fmt(new Date());if(!S.days.includes(t)){S.days.push(t);save()}};
+// Diese Woche: ein Kreis pro Tag, orange wenn gelernt
+function drawWeek(){const now=new Date(),mo=new Date(now.getFullYear(),now.getMonth(),now.getDate()-((now.getDay()+6)%7)),N=S.lang==='al'?['Hënë','Martë','Mërkurë','Enjte','Premte','Shtunë','Diel']:['Mo','Di','Mi','Do','Fr','Sa','So'];let c=0;
+$('#wk').innerHTML=N.map((n,i)=>{const d=new Date(mo.getFullYear(),mo.getMonth(),mo.getDate()+i),f=fmt(d),on=S.days.includes(f),td=f===fmt(now),fu=d>now&&!td;if(on)c++;
+return`<span class="wd${on?' on':''}${td?' td':''}${fu?' fu':''}"><i>${on?'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12.500l4 4 8-9"/></svg>':''}</i>${n}</span>`}).join('');
+const s=streak();$('#stS').textContent=s>1?s+_t(' Tage in Folge 🔥',' ditë radhazi 🔥'):_t('Diese Woche: ','Këtë javë: ')+c+' / 7'}
+const streak=()=>{const d=new Date();if(!S.days.includes(fmt(d)))d.setDate(d.getDate()-1);let n=0;while(S.days.includes(fmt(d))){n++;d.setDate(d.getDate()-1)}return n};
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const rnd=a=>a[Math.random()*a.length|0];
+const ind=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
+
+let tt=0;const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),5200)};
+let voice=null;const pick=()=>{try{voice=speechSynthesis.getVoices().find(v=>/^ar/i.test(v.lang))||null}catch(e){}};
+if('speechSynthesis' in window){pick();speechSynthesis.onvoiceschanged=pick}
+const say=txt=>{try{if(!('speechSynthesis' in window))throw 0;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(txt);u.lang='ar-SA';if(voice)u.voice=voice;u.rate=.7;speechSynthesis.speak(u);if(!voice)toast(_t("Keine arabische Stimme gefunden. Unter Windows: Einstellungen › Zeit und Sprache › Sprache › Arabisch hinzufügen (mit Sprachausgabe).","Nuk u gjet zë arabisht. Në Windows: Cilësimet › Koha dhe gjuha › Gjuha › Shto arabishten (me zë)."))}catch(e){toast(_t("Die Sprachausgabe wird hier leider nicht unterstützt.","Leximi me zë nuk funksionon këtu."))}};
+
+function stats(){const nx=L.map((_,i)=>i).filter(i=>!S.learned.includes(i)).slice(0,2);$('#bn').innerHTML=nx.length?`<div class="bn"><p>${_t("Als Nächstes lernst du","Tani mëson")}</p><div class="bt">${nx.map(i=>`<button data-i="${i}"><span class="ar">${L[i][0]}</span><b>${L[i][1]}</b></button>`).join('')}</div></div>`:'<div class="bn"><p>'+_t("Geschafft! Du hast alle 28 Buchstaben gelernt.","Bravo! I mësove të 28 shkronjat.")+'</p></div>';const n=S.learned.length;$('#stL').textContent=n+' / 28';$('#stM').style.width=(n/28*100)+'%';drawWeek();centerInk()}
+
+// Zentriert die sichtbare Tinte der Buchstaben (nicht nur die Zeilenbox) in ihrem Kasten
+const inkCtx=document.createElement('canvas').getContext('2d');
+function centerInk(){document.querySelectorAll('.zbig.ar,.zo.ar,.zg,#lbig,.lb .ar,.vb,.fm .ar,.syl .ar,.ex .ar,.vc .ar,.vg button,.zw .ar,.bt .ar,.ni.ar').forEach(el=>{
+let s=el.querySelector('.ink');if(!s){s=document.createElement('span');s.className='ink';s.textContent=el.textContent;el.textContent='';el.append(s)}
+s.style.transform='none';const box=el.getBoundingClientRect();if(!box.width||!s.textContent)return;
+const cs=getComputedStyle(s);inkCtx.font=`${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;inkCtx.direction='rtl';inkCtx.textAlign='left';
+const m=inkCtx.measureText(s.dataset.t||s.textContent),up=m.actualBoundingBoxAscent,dn=m.actualBoundingBoxDescent,l=-m.actualBoundingBoxLeft,r=m.actualBoundingBoxRight;
+if(!(up+dn>0))return;
+const p=document.createElement('i');p.style.cssText='display:inline-block;width:0;height:0';s.append(p);const base=p.getBoundingClientRect().bottom;p.remove();
+const sr=s.getBoundingClientRect(),big=el.matches('.zbig,#lbig'),pad=big?22:6;
+const k=!el.matches('.zbig,#lbig,.zo,.zg,.vb')?1:Math.min(1,(box.height-2*pad)/(up+dn),(box.width-2*pad)/(r-l));
+const dx=box.left+box.width/2-(sr.left+(l+r)/2),dy=box.top+(box.height-(big?5:0))/2-(base+(dn-up)/2);
+// um die Mitte der Tinte skalieren
+s.style.transformOrigin=`${(l+r)/2}px ${base+(dn-up)/2-sr.top}px`;s.style.transform=`translate(${dx}px,${dy}px) scale(${k})`})}
+document.fonts?.ready.then(centerInk);document.fonts?.addEventListener?.('loadingdone',centerInk);addEventListener('resize',centerInk);
+
+// Silben von rechts nach links anzeigen (gespeichert bleibt: erste Silbe zuerst)
+const rl=s=>s&&s.includes(' – ')?`<span class="rl" dir="rtl">${s.split(' – ').map(x=>`<bdi dir="ltr">${x}</bdi>`).join(' – ')}</span>`:s;
+// Wort unter Wort, von rechts nach links
+const wbw=(a,g,c='')=>`<div class="ww ${c}" dir="rtl">${a.trim().split(/\s+/).map((w,i)=>`<span class="w"><span class="ar" lang="ar">${w}</span><span class="wg" dir="ltr">${(g[i]||'').replace(/,$/,'')}</span></span>`).join('')}</div>`;
+function drawLetter(){const l=L[S.sel];const big=$('#lbig');big.textContent=l[0];big.classList.remove('pop');
+$('#lname').textContent=(S.sel+1)+'. '+l[1];$('#lan').textContent=l[2];$('#lsnd').textContent=_t("Laut „","Tingulli „")+l[3]+'“: '+l[4]+(HV.has(S.sel)?_t(" Schwerer Buchstabe: Fatha wird a gelesen."," E rëndë: Fatha lexohet a."):_t(" Fatha wird e gelesen."," Fatha lexohet e."));
+const sc=S.sel===0?'أ':l[0],st=S.sel===0?'':l[3];
+$('#lsyl').innerHTML=[['َ',fa(S.sel)],['ِ','i'],['ُ','u']].map(x=>`<span class="sy"><span class="ar">${sc}${x[0]}</span><b>${st}${x[1]}</b></span>`).join('');
+$('#lforms').innerHTML=forms(l).map((f,i)=>`<div><span class="ar">${f}</span><span>${FN[i]}</span></div>`).join('');
+$('#lex').innerHTML=`<div><b>${l[6]}</b><br><span>${l[7]}</span></div><span class="ar">${l[5]}</span>`;
+const g=S.learned.includes(S.sel);const b=$('#bGot');b.textContent=g?_t("Gelernt ✓","E mësuar ✓"):_t("Als gelernt markieren","Shëno si të mësuar");b.classList.toggle('done',g);
+$('#lgrid').innerHTML=L.map((x,i)=>`<button class="lb${i===S.sel?' sel':''}${S.learned.includes(i)?' got':''}" data-i="${i}" aria-label="${x[1]}"><span class="ar">${x[0]}</span><small>${x[1]}</small></button>`).join('');centerInk();big.classList.add('pop')}
+const ov=$('#ov');
+const openCard=()=>{ov.hidden=false;$('#lbig').classList.remove('pop');centerInk();$('#lcard').scrollTop=0;document.body.style.overflow='hidden';$('#bClose').focus()};
+const closeCard=()=>{if(ov.hidden)return;ov.hidden=true;document.body.style.overflow='';const b=document.querySelector('#lgrid .lb.sel');if(b)b.focus()};
+$('#lgrid').addEventListener('click',e=>{const b=e.target.closest('.lb');if(!b)return;S.sel=+b.dataset.i;save();drawLetter();openCard()});
+$('#bn').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.sel=+b.dataset.i;save();drawLetter();openCard()});
+// Ayah des Tages. Arabischer Text: Tanzil (tanzil.net), Deutsch sinngemäß
+const AYAT=[["94:5", "فَإِنَّ مَعَ الْعُسْرِ يُسْرًا", "Denn mit dem Schweren kommt auch das Leichte.", "Me vështirësinë vjen edhe lehtësimi."],
+["96:3", "اقْرَأْ وَرَبُّكَ الْأَكْرَمُ", "Lies! Und dein Herr ist der Großzügigste.", "Lexo! Zoti yt është më Bujari."],
+["2:152", "فَاذْكُرُونِي أَذْكُرْكُمْ وَاشْكُرُوا لِي وَلَا تَكْفُرُونِ", "Denkt an Mich, dann denke Ich an euch. Dankt Mir und seid nicht undankbar.", "Më kujtoni Mua, që t’ju kujtoj edhe Unë. Më falënderoni dhe mos jini mosmirënjohës."],
+["93:3", "مَا وَدَّعَكَ رَبُّكَ وَمَا قَلَىٰ", "Dein Herr hat dich nicht verlassen und ist dir nicht böse.", "Zoti yt nuk të ka braktisur dhe nuk është zemëruar me ty."],
+["20:25", "قَالَ رَبِّ اشْرَحْ لِي صَدْرِي", "Er sagte: Mein Herr, weite mir meine Brust.", "Ai tha: Zoti im, ma zgjero gjoksin."],
+["99:7", "فَمَنْ يَعْمَلْ مِثْقَالَ ذَرَّةٍ خَيْرًا يَرَهُ", "Wer auch nur so viel wie ein Stäubchen Gutes tut, wird es sehen.", "Kush bën mirë, qoftë edhe sa një grimcë, do ta shohë."],
+["55:13", "فَبِأَيِّ آلَاءِ رَبِّكُمَا تُكَذِّبَانِ", "Welche der Gnaden eures Herrn wollt ihr beide denn leugnen?", "Cilën nga dhuntitë e Zotit tuaj po e mohoni ju të dy?"],
+["26:80", "وَإِذَا مَرِضْتُ فَهُوَ يَشْفِينِ", "Und wenn ich krank bin, dann heilt Er mich.", "Dhe kur sëmurem, Ai më shëron."],
+["54:17", "وَلَقَدْ يَسَّرْنَا الْقُرْآنَ لِلذِّكْرِ فَهَلْ مِنْ مُدَّكِرٍ", "Wir haben den Koran leicht gemacht, damit man sich erinnert. Gibt es jemanden, der sich erinnert?", "Ne e bëmë Kuranin të lehtë për t’u kujtuar. A ka ndonjë që merr mësim?"],
+["33:41", "يَا أَيُّهَا الَّذِينَ آمَنُوا اذْكُرُوا اللَّهَ ذِكْرًا كَثِيرًا", "Ihr, die ihr glaubt, denkt oft an Allah.", "O ju që besuat, përmendeni Allahun shpesh."],
+["1:2", "الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ", "Alles Lob gehört Allah, dem Herrn der Welten.", "I gjithë lavdërimi i takon Allahut, Zotit të botëve."],
+["93:5", "وَلَسَوْفَ يُعْطِيكَ رَبُّكَ فَتَرْضَىٰ", "Dein Herr wird dir gewiss geben, und du wirst zufrieden sein.", "Zoti yt me siguri do të të japë, dhe ti do të jesh i kënaqur."],
+["70:5", "فَاصْبِرْ صَبْرًا جَمِيلًا", "So sei geduldig, in schöner Geduld.", "Prandaj duro, me durim të bukur."],
+["21:107", "وَمَا أَرْسَلْنَاكَ إِلَّا رَحْمَةً لِلْعَالَمِينَ", "Wir haben dich nur als Barmherzigkeit für die Welten gesandt.", "Ne të dërguam ty vetëm si mëshirë për botët."],
+["53:39", "وَأَنْ لَيْسَ لِلْإِنْسَانِ إِلَّا مَا سَعَىٰ", "Und dem Menschen gehört nur das, wofür er sich bemüht.", "Dhe njeriut i takon vetëm ajo për të cilën përpiqet."],
+["112:2", "اللَّهُ الصَّمَدُ", "Allah, der Ewige, den alle brauchen.", "Allahu është i Përjetshmi, për të Cilin të gjithë kanë nevojë."],
+["55:60", "هَلْ جَزَاءُ الْإِحْسَانِ إِلَّا الْإِحْسَانُ", "Kann der Lohn für Gutes etwas anderes sein als Gutes?", "A mund të jetë shpërblimi i së mirës diçka tjetër përveç së mirës?"],
+["13:28", "الَّذِينَ آمَنُوا وَتَطْمَئِنُّ قُلُوبُهُمْ بِذِكْرِ اللَّهِ أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ", "Es sind die, die glauben und deren Herzen im Gedenken an Allah ruhig werden. Ja, im Gedenken an Allah werden die Herzen ruhig.", "Janë ata që besojnë dhe që zemrat u qetësohen me përmendjen e Allahut. Po, me përmendjen e Allahut qetësohen zemrat."],
+["20:26", "وَيَسِّرْ لِي أَمْرِي", "Und mach mir meine Aufgabe leicht.", "Dhe ma lehtëso detyrën time."],
+["85:14", "وَهُوَ الْغَفُورُ الْوَدُودُ", "Und Er ist der Vergebende, der Liebevolle.", "Dhe Ai është Falësi, Ai që do shumë."],
+["2:153", "يَا أَيُّهَا الَّذِينَ آمَنُوا اسْتَعِينُوا بِالصَّبْرِ وَالصَّلَاةِ إِنَّ اللَّهَ مَعَ الصَّابِرِينَ", "Ihr, die ihr glaubt, sucht Hilfe in Geduld und Gebet. Allah ist mit den Geduldigen.", "O ju që besuat, kërkoni ndihmë me durim dhe me namaz. Allahu është me durimtarët."],
+["96:5", "عَلَّمَ الْإِنْسَانَ مَا لَمْ يَعْلَمْ", "Er lehrte den Menschen, was er nicht wusste.", "Ai ia mësoi njeriut atë që nuk e dinte."],
+["15:49", " نَبِّئْ عِبَادِي أَنِّي أَنَا الْغَفُورُ الرَّحِيمُ", "Sag Meinen Dienern, dass Ich der Vergebende, der Barmherzige bin.", "Thuaju robërve të Mi se Unë jam Falësi, Mëshiruesi."],
+["94:8", "وَإِلَىٰ رَبِّكَ فَارْغَبْ", "Und wende dich mit ganzem Herzen deinem Herrn zu.", "Dhe drejtohu me gjithë zemër te Zoti yt."],
+["1:5", "إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ", "Dir allein dienen wir, und Dich allein bitten wir um Hilfe.", "Vetëm Ty të adhurojmë dhe vetëm prej Teje kërkojmë ndihmë."],
+["87:17", "وَالْآخِرَةُ خَيْرٌ وَأَبْقَىٰ", "Dabei ist das Jenseits besser und bleibt länger.", "Kurse bota tjetër është më e mirë dhe më e përhershme."],
+["95:4", "لَقَدْ خَلَقْنَا الْإِنْسَانَ فِي أَحْسَنِ تَقْوِيمٍ", "Wir haben den Menschen in schönster Gestalt erschaffen.", "Ne e krijuam njeriun në formën më të bukur."],
+["16:128", "إِنَّ اللَّهَ مَعَ الَّذِينَ اتَّقَوْا وَالَّذِينَ هُمْ مُحْسِنُونَ", "Allah ist mit denen, die Ihn fürchten, und mit denen, die Gutes tun.", "Allahu është me ata që i frikësohen Atij dhe me ata që bëjnë mirë."],
+["68:4", "وَإِنَّكَ لَعَلَىٰ خُلُقٍ عَظِيمٍ", "Und du hast wahrlich einen großartigen Charakter.", "Dhe ti vërtet ke një moral madhështor."],
+["20:46", "قَالَ لَا تَخَافَا إِنَّنِي مَعَكُمَا أَسْمَعُ وَأَرَىٰ", "Er sagte: Habt keine Angst, Ich bin mit euch beiden. Ich höre und sehe.", "Ai tha: Mos kini frikë, Unë jam me ju të dy. Dëgjoj dhe shoh."],
+["51:56", "وَمَا خَلَقْتُ الْجِنَّ وَالْإِنْسَ إِلَّا لِيَعْبُدُونِ", "Ich habe die Dschinn und die Menschen nur erschaffen, damit sie Mir dienen.", "I krijova xhindet dhe njerëzit vetëm që të Më adhurojnë."],
+["93:11", "وَأَمَّا بِنِعْمَةِ رَبِّكَ فَحَدِّثْ", "Und erzähle von der Gnade deines Herrn.", "Dhe trego për dhuntinë e Zotit tënd."],
+["1:6", "اهْدِنَا الصِّرَاطَ الْمُسْتَقِيمَ", "Führe uns den geraden Weg.", "Na udhëzo në rrugën e drejtë."],
+["89:27", "يَا أَيَّتُهَا النَّفْسُ الْمُطْمَئِنَّةُ", "O du Seele, die Ruhe gefunden hat!", "O ti shpirt i qetësuar!"],
+["89:28", "ارْجِعِي إِلَىٰ رَبِّكِ رَاضِيَةً مَرْضِيَّةً", "Kehre zurück zu deinem Herrn, zufrieden und von Ihm angenommen.", "Kthehu te Zoti yt, i kënaqur dhe i pranuar prej Tij."],
+["33:42", "وَسَبِّحُوهُ بُكْرَةً وَأَصِيلًا", "Und preist Ihn morgens und abends.", "Dhe lartësojeni Atë mëngjes e mbrëmje."],
+["14:41", "رَبَّنَا اغْفِرْ لِي وَلِوَالِدَيَّ وَلِلْمُؤْمِنِينَ يَوْمَ يَقُومُ الْحِسَابُ", "Unser Herr, vergib mir, meinen Eltern und den Gläubigen am Tag der Abrechnung.", "Zoti ynë, më fal mua, prindërit e mi dhe besimtarët në ditën e llogarisë."],
+["74:7", "وَلِرَبِّكَ فَاصْبِرْ", "Und sei geduldig für deinen Herrn.", "Dhe për Zotin tënd duro."],
+["15:9", "إِنَّا نَحْنُ نَزَّلْنَا الذِّكْرَ وَإِنَّا لَهُ لَحَافِظُونَ", "Wir selbst haben die Ermahnung herabgesandt, und Wir werden sie bewahren.", "Ne vetë e zbritëm këshillën dhe Ne do ta ruajmë atë."],
+["91:9", "قَدْ أَفْلَحَ مَنْ زَكَّاهَا", "Erfolgreich ist, wer seine Seele rein hält.", "Ka shpëtuar ai që e pastron shpirtin e vet."],
+["55:2", "عَلَّمَ الْقُرْآنَ", "Er hat den Koran gelehrt.", "Ai ua mësoi njerëzve Kuranin."],
+["49:10", "إِنَّمَا الْمُؤْمِنُونَ إِخْوَةٌ فَأَصْلِحُوا بَيْنَ أَخَوَيْكُمْ وَاتَّقُوا اللَّهَ لَعَلَّكُمْ تُرْحَمُونَ", "Die Gläubigen sind Brüder. Stiftet Frieden zwischen euren Brüdern und fürchtet Allah, damit ihr Erbarmen findet.", "Besimtarët janë vëllezër. Pajtoni vëllezërit tuaj dhe frikësojuni Allahut, që të mëshiroheni."],
+["99:8", "وَمَنْ يَعْمَلْ مِثْقَالَ ذَرَّةٍ شَرًّا يَرَهُ", "Und wer auch nur so viel wie ein Stäubchen Böses tut, wird es sehen.", "Dhe kush bën keq, qoftë edhe sa një grimcë, do ta shohë."],
+["51:22", "وَفِي السَّمَاءِ رِزْقُكُمْ وَمَا تُوعَدُونَ", "Im Himmel ist eure Versorgung und das, was euch versprochen wird.", "Në qiell është furnizimi juaj dhe ajo që ju premtohet."],
+["73:8", "وَاذْكُرِ اسْمَ رَبِّكَ وَتَبَتَّلْ إِلَيْهِ تَبْتِيلًا", "Denk an den Namen deines Herrn und widme dich Ihm ganz.", "Përmende emrin e Zotit tënd dhe kushtoju plotësisht Atij."],
+["82:13", "إِنَّ الْأَبْرَارَ لَفِي نَعِيمٍ", "Die Frommen werden im Glück sein.", "Të mirët do të jenë në lumturi."],
+["23:118", "وَقُلْ رَبِّ اغْفِرْ وَارْحَمْ وَأَنْتَ خَيْرُ الرَّاحِمِينَ", "Und sag: Mein Herr, vergib und erbarme Dich. Du bist der beste Erbarmer.", "Dhe thuaj: Zoti im, fal dhe mëshiro. Ti je Mëshiruesi më i mirë."],
+["108:2", "فَصَلِّ لِرَبِّكَ وَانْحَرْ", "So bete zu deinem Herrn und opfere.", "Prandaj falu për Zotin tënd dhe bëj kurban."],
+["51:55", "وَذَكِّرْ فَإِنَّ الذِّكْرَىٰ تَنْفَعُ الْمُؤْمِنِينَ", "Und ermahne, denn die Ermahnung nützt den Gläubigen.", "Dhe këshillo, sepse këshilla u bën dobi besimtarëve."],
+["47:7", "يَا أَيُّهَا الَّذِينَ آمَنُوا إِنْ تَنْصُرُوا اللَّهَ يَنْصُرْكُمْ وَيُثَبِّتْ أَقْدَامَكُمْ", "Ihr, die ihr glaubt, wenn ihr Allah helft, dann hilft Er euch und macht eure Schritte fest.", "O ju që besuat, nëse e ndihmoni Allahun, Ai do t’ju ndihmojë dhe do t’jua forcojë hapat."],
+["26:83", "رَبِّ هَبْ لِي حُكْمًا وَأَلْحِقْنِي بِالصَّالِحِينَ", "Mein Herr, gib mir Weisheit und lass mich zu den Rechtschaffenen gehören.", "Zoti im, më jep urtësi dhe më bashko me të mirët."],
+["42:19", "اللَّهُ لَطِيفٌ بِعِبَادِهِ يَرْزُقُ مَنْ يَشَاءُ وَهُوَ الْقَوِيُّ الْعَزِيزُ", "Allah ist gütig zu Seinen Dienern. Er versorgt, wen Er will. Er ist der Starke, der Mächtige.", "Allahu është i butë me robërit e Tij. Ai furnizon kë të dojë. Ai është i Forti, i Plotfuqishmi."],
+["56:74", "فَسَبِّحْ بِاسْمِ رَبِّكَ الْعَظِيمِ", "So preise den Namen deines gewaltigen Herrn.", "Prandaj lartësoje emrin e Zotit tënd madhështor."],
+["24:56", "وَأَقِيمُوا الصَّلَاةَ وَآتُوا الزَّكَاةَ وَأَطِيعُوا الرَّسُولَ لَعَلَّكُمْ تُرْحَمُونَ", "Verrichtet das Gebet, gebt die Zakat und gehorcht dem Gesandten, damit ihr Erbarmen findet.", "Faleni namazin, jepeni zekatin dhe bindjuni të Dërguarit, që të mëshiroheni."],
+["87:14", "قَدْ أَفْلَحَ مَنْ تَزَكَّىٰ", "Erfolgreich ist, wer sich reinigt.", "Ka shpëtuar ai që pastrohet."]];
+function drawAyah(){const n=new Date(),k=Math.floor(Date.UTC(n.getFullYear(),n.getMonth(),n.getDate())/864e5),[r,a,d,al]=AYAT[k%AYAT.length],[s,v]=r.split(':');$('#ay').innerHTML=`<h2>${_t("Ayah des Tages","Ajeti i ditës")}</h2><div class="ar${a.length>75?' lang':''}" lang="ar" dir="rtl">${a}</div><p>${_t(d,al)}</p><small>${_t("Sure","Sureja")} ${s}, ${_t("Vers","ajeti")} ${v}</small>`}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)drawAyah()});
+setInterval(drawAyah,60000);
+drawAyah();
+$('#bClose').onclick=closeCard;
+ov.addEventListener('click',e=>{if(e.target===ov)closeCard()});
+$('#bSay').onclick=()=>say(L[S.sel][2]);
+$('#lsyl').onclick=()=>{const c=S.sel===0?'أ':L[S.sel][0];say(c+'َ، '+c+'ِ، '+c+'ُ')};
+$('#bEx').onclick=()=>say(L[S.sel][5]);
+$('#bGot').onclick=()=>{const i=S.learned.indexOf(S.sel);if(i<0){S.learned.push(S.sel);markDay()}else S.learned.splice(i,1);save();drawLetter();stats()};
+const step=d=>{S.sel=(S.sel+d+28)%28;save();drawLetter()};
+$('#bNext').onclick=()=>step(1);$('#bPrev').onclick=()=>step(-1);
+document.addEventListener('keydown',e=>{if(ov.hidden)return;if(e.key==='Escape')closeCard();if(e.key==='ArrowLeft')step(1);if(e.key==='ArrowRight')step(-1)});
+
+// Vokale: 5 Schritte, pro Schritt eine Regel und drei Beispiele mit dem gewählten Buchstaben
+let VS;
+let vopen=false;
+const colMark=s=>`<span class="ink" data-t="${s}"><span class="mk1">${s}</span><span class="bs1" aria-hidden="true">${s.replace(/[ً-ْ]/g,'')}</span></span>`;
+function vStep(k,i){const c=L[i][0],t=i===0?'':L[i][3],f=fa(i),E=i===0;
+if(k===0)return{h:_t("Das Zeichen sagt dir den Vokal","Shenja tregon zanoren"),r:[[E?'أَ':c+'َ',t+f,_t("<b>Fatha:</b> Strich oben = ","<b>Fatha:</b> vijë sipër = ")+f],[E?'إِ':c+'ِ',t+'i',_t("<b>Kasra:</b> Strich unten = i","<b>Kasra:</b> vijë poshtë = i")],[E?'أُ':c+'ُ',t+'u',_t("<b>Damma:</b> kleines We oben = u","<b>Damma:</b> We e vogël sipër = u")]]};
+if(k===1)return{h:_t("Zeichen doppelt = n dazu","Shenja dyfish = shtohet n"),r:[[E?'أً':c+'ًا',t+f+'n',_t("2 Striche oben = ","2 vija sipër = ")+f+'n'+(E?'':_t("<br>(Elif am Ende nicht lesen)","<br>(Elifi në fund nuk lexohet)"))],[E?'إٍ':c+'ٍ',t+'in',_t("2 Striche unten = in","2 vija poshtë = in")],[E?'أٌ':c+'ٌ',t+'un',_t("We doppelt oben = un","We dyfish sipër = un")]]};
+if(k===4)return{h:_t("Danach kommt ا ي و = lang ziehen","Pas saj vjen ا ي و = zgjate zërin"),r:[[E?'آ':c+'َا',t+'ā',E?_t("Elif mit Welle = langes a","Elif me valë = a e gjatë"):_t("Elif danach = langes a","Pastaj Elif = a e gjatë")],[E?'إِي':c+'ِي',t+'ī',_t("Je danach = langes i","Pastaj Je = i e gjatë")],[E?'أُو':c+'ُو',t+'ū',_t("We danach = langes u","Pastaj We = u e gjatë")]]};
+if(E)return{h:k===2?_t("Kleiner Kreis = kein Vokal","Rreth i vogël = pa zanore"):_t("Kleines w = Buchstabe doppelt","Shenja w = shkronja dyfish"),r:null};
+if(k===2)return{h:_t("Kleiner Kreis = kein Vokal, hier stoppst du","Rreth i vogël = pa zanore, këtu ndalesh"),r:[['أَ'+c+'ْ','e'+t,_t("e, dann ","e, pastaj ")+t],['إِ'+c+'ْ','i'+t,_t("i, dann ","i, pastaj ")+t],['أُ'+c+'ْ','u'+t,_t("u, dann ","u, pastaj ")+t]]};
+return{h:_t("Kleines w = Buchstabe doppelt","Shenja w = shkronja dyfish"),r:[['أَ'+c+'َّ','e'+t+' – '+t+f,_t("Strich über dem w = ","Vijë mbi w = ")+f],['أَ'+c+'ِّ','e'+t+' – '+t+'i',_t("Strich unter dem w = i","Vijë nën w = i")],['أَ'+c+'ُّ','e'+t+' – '+t+'u',_t("We über dem w = u","We mbi w = u")]]}}
+function drawVowels(){const k=S.vstep||0,i=S.vsel,l=L[i],x=vStep(k,i),last=k===VS.length-1;
+$('#vo').innerHTML=`<div class="vt" role="group" aria-label="${_t("Schritt","Hapi")}">${VS.map((n,j)=>`<button data-k="${j}" aria-pressed="${j===k}"><i>${j+1}</i>${n}</button>`).join('')}</div>
+<h2 class="vh">${x.h.replace('ا ي و','<span class="ar">ا ي و</span>')}</h2>
+<div class="vl"><button class="va" data-d="1" aria-label="${_t("Nächster Buchstabe","Shkronja tjetër")}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button class="vc" data-open="1" aria-expanded="${vopen}"><span class="ar">${l[0]}</span><b>${l[1]}</b><small>${vopen?_t("Schließen","Mbyll"):_t("Buchstabe wählen","Zgjidh shkronjën")}</small></button><button class="va" data-d="-1" aria-label="${_t("Vorheriger Buchstabe","Shkronja e mëparshme")}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
+${vopen?`<div class="vg">${L.map((y,j)=>`<button class="ar${j===i?' on':''}" data-i="${j}" aria-label="${y[1]}">${y[0]}</button>`).join('')}</div>`:x.r?`<div class="vr">${x.r.map(r=>`<button class="vw" data-s="${r[0]}"><span class="vx"><b>${rl(r[1])}</b><span>${r[2]}</span></span><span class="vb ar">${colMark(r[0])}</span></button>`).join('')}</div>
+<button class="zgo" data-nx="1">${last?_t("Im Quiz üben","Ushtro në kuiz"):_t("Weiter: ","Vazhdo: ")+VS[k+1]}</button>`:`<p class="vn">${_t("Das gibt es bei Elif nicht. Nimm mit dem Pfeil den nächsten Buchstaben.","Kjo nuk ekziston te Elifi. Merr me shigjetë shkronjën tjetër.")}</p>`}`;centerInk()}
+$('#vo').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+if(d.s){say(d.s);return}
+if(d.k!==undefined){S.vstep=+d.k;vopen=false}else if(d.d){S.vsel=(S.vsel+ +d.d+28)%28;S.vstep=0;vopen=false}else if(d.i!==undefined){if(+d.i!==S.vsel)S.vstep=0;S.vsel=+d.i;vopen=false}else if(d.open)vopen=!vopen;
+else if(d.nx){if((S.vstep||0)===VS.length-1){location.hash='quiz';return}S.vstep=(S.vstep||0)+1}
+const y=scrollY;save();drawVowels();scrollTo(0,y)});
+
+let Q=null;
+const enough=()=>S.learned.length>=4,own=()=>S.only!==false&&enough();
+const pool=()=>own()?S.learned.slice():L.map((_,i)=>i);
+const distract=i=>{const g=groups.find(g=>g.includes(i))||[];const c=shuffle(g.filter(x=>x!==i));return c.concat(shuffle(L.map((_,k)=>k).filter(k=>k!==i&&!c.includes(k)))).slice(0,3)};
+const A=s=>`<span class="ar">${s}</span>`;
+// Erklärung nach der Antwort
+const whyL=i=>{const g=groups.find(x=>x.includes(i));return g?_t("Achte auf die Punkte: ","Shiko pikat: ")+g.map(k=>`<span class="zn">${A(L[k][0])} ${L[k][1]}</span>`).join(' '):`<span class="zn">${A(L[i][0])} ${L[i][1]}</span>`};
+const whyV=(i,k)=>[_t("Strich oben = ","Vijë sipër = ")+fa(i)+(HV.has(i)?_t(" (schwerer Buchstabe)"," (shkronjë e rëndë)"):''),_t("Strich unten = i","Vijë poshtë = i"),_t("Kleines We oben = u","We e vogël sipër = u"),_t("Strich oben und danach Elif = langes a","Vijë sipër dhe pastaj Elif = a e gjatë"),_t("Strich unten und danach Je = langes i","Vijë poshtë dhe pastaj Je = i e gjatë"),_t("Kleines We oben und danach We = langes u","We e vogël sipër dhe pastaj We = u e gjatë")][k]+'.';
+function makeChain(){let p=pool().filter(i=>i>0);if(p.length<3)p=L.map((_,i)=>i).filter(i=>i>0);const n=4+(Math.random()*2|0);
+// v: 0-2 kurzer Vokal, 3 Sukun, 4 Tanwin (Art in x[2])
+const V=['َ','ِ','ُ','ْ'],VT=['e','i','u'],TW=['ً','ٍ','ٌ'],TT=['en','in','un'];
+const ar=s=>s.map(x=>L[x[0]][0]+(x[1]===4?TW[x[2]]+(x[2]===0?'ا':''):V[x[1]])).join('');
+const rd=s=>{const o=[];s.forEach(x=>{const t=L[x[0]][3];if(x[1]===3&&o.length)o[o.length-1]+=t;else o.push(t+(x[1]===4?(x[2]===0?fa(x[0])+'n':TT[x[2]]):(x[1]===0?fa(x[0]):VT[x[1]])))});return o.join(' – ')};
+const right=[];for(let k=0;k<n;k++){const r=Math.random();let v=Math.random()*3|0;if(k===n-1&&r<.35)v=4;else if(k>0&&right[k-1][1]!==3&&r<.3)v=3;right.push([rnd(p),v,Math.random()*3|0])}
+const opts=new Set([rd(right)]);let g=0;
+while(opts.size<4&&g++<80){const c=right.map(x=>x.slice());const k=Math.random()*n|0;if(Math.random()<.55){if(c[k][1]===4)c[k][2]=(c[k][2]+1+(Math.random()*2|0))%3;else if(c[k][1]===3)c[k][1]=Math.random()*3|0;else c[k][1]=(c[k][1]+1+(Math.random()*2|0))%3}else{const gr=groups.find(x=>x.includes(c[k][0]));c[k][0]=gr?rnd(gr.filter(x=>x!==c[k][0])):rnd(p.filter(x=>x!==c[k][0]))}opts.add(rd(c))}
+const f=right[0];
+return{ask:_t("Wie liest man das?","Si lexohet kjo?"),sub:_t("Fang rechts an, Buchstabe für Buchstabe.","Fillo nga e djathta, shkronjë pas shkronje."),big:ar(right),cls:'long',one:1,opts:shuffle([...opts]),ans:rd(right),show:ar(right),why:`${_t("Ganz rechts steht zuerst","Krejt djathtas është e para")} ${A(L[f[0]][0]+V[f[1]])} = <b>${rd([f])}</b>. ${_t("Dann geht es nach links weiter.","Pastaj vazhdon majtas.")}`}}
+let WO;
+function makeQ(m){if(m==='mix')m=rnd(['letter','form','silbe','kette','tesh']);if(m==='kette')return makeChain();const i=rnd(pool()),l=L[i],li=i===0?1+(Math.random()*27|0):i,b=L[li];
+if(m==='tesh'){const k=Math.random()*3|0,vl=j=>j===0?fa(li):'eiu'[j];const tx=(j,d)=>'e'+(d?b[3]:'')+' – '+b[3]+vl(j),big='أَ'+b[0]+'ّ'+'َُِ'[k];
+return{ask:_t("Wie liest man das mit Teshdid?","Si lexohet kjo me Teshdid?"),sub:`${_t("Kleines w","Shenja w")} ${A('ـّ')} = ${_t("doppelt lesen","lexohet dyfish")}`,big,cls:'mid',opts:shuffle([tx(0,true),tx(1,true),tx(2,true),tx(k,false)]),ans:tx(k,true),show:big,why:_t("Teshdid: Buchstabe doppelt lesen. ","Teshdid: shkronja lexohet dyfish. ")+(k===1?_t("Strich direkt unter dem Teshdid = i.","Vijë menjëherë nën Teshdid = i."):whyV(li,k))}}
+if(m==='silbe'){const vt=(x,k)=>(x===0?'':L[x][3])+(k%3===0?fa(x):'eiu'[k%3])+(k>2?'n':''),v=Math.random()*6|0,big=i===0?['أَ','إِ','أُ','أً','إٍ','أٌ'][v]:l[0]+['َ','ِ','ُ','ًا','ٍ','ٌ'][v];
+// v: 0-2 e i u, 3-5 Tenvin en in un; v2 anderer Vokal, v3 mit/ohne n
+const sim=distract(i).filter(x=>x>0),o=new Set([vt(i,v)]),v2=(v>2?3:0)+(v%3+1+(Math.random()*2|0))%3,v3=(v+3)%6;
+[vt(i,v3),vt(i,v2),vt(sim[0],v),vt(sim[0],v2),...sim.slice(1).map(x=>vt(x,v))].forEach(x=>{if(o.size<4)o.add(x)});
+return{ask:_t("Wie liest man das?","Si lexohet kjo?"),sub:_t("Schau auf die Punkte und auf das Vokalzeichen.","Shiko pikat dhe shenjën e zanores."),big,cls:'mid',opts:shuffle([...o]),ans:vt(i,v),show:big,why:whyL(i)+'<br>'+(v<3?whyV(i,v):_t("Tenvin: Das Zeichen ist doppelt, darum kommt ein n dazu = ","Tenvin: shenja është dyfish, prandaj shtohet një n = ")+vt(0,v).replace(/^e/,fa(i))+'.')}}
+const o=shuffle([i,...distract(i)]);
+if(m==='letter')return{ask:_t("Welcher Buchstabe ist","Cila shkronjë është"),word:l[1],opts:o.map(k=>L[k][0]),ar:1,ans:l[0],show:l[0],name:l[1],why:whyL(i)};
+const k=rnd(l[8]?[1,2,3]:[2,3]),fm=forms(l)[k];return{ask:_t("Welcher Buchstabe ist das?","Cila shkronjë është kjo?"),sub:_t("So sieht er ","Kështu duket ")+WO[k]+_t(" eines Wortes aus."," të fjalës."),big:fm,opts:o.map(x=>L[x][0]),ar:1,ans:l[0],show:fm,name:l[1],why:`${A(fm)} ${_t("ist","është")} ${A(l[0])} <b>${l[1]}</b> ${WO[k]} ${_t("eines Wortes","të fjalës")}.`}}
+
+const qz=()=>$('#qz');
+const focusMode=()=>{document.body.classList.toggle('grp',!!Q&&!!Q.g);document.body.classList.toggle('run',(!!Q&&!Q.done&&location.hash==='#quiz')||(!!R&&location.hash==='#lesen'))};
+function startQuiz(m){gset=false;Q={m,n:10,i:0,score:0,wrong:[],q:makeQ(m),done:false,answered:false};drawQ();scrollTo(0,0)}
+function drawHome(){gread();Q=null;gset=false;focusMode();const row=id=>{const m=MODES.find(x=>x[0]===id);return`<button class="zr" data-m="${id}"><span class="zg ar" aria-hidden="true">${m[3]}</span><span class="zt"><b>${m[1]}</b><span>${m[2]}</span></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>`};
+const n=S.learned.length,o=own();
+qz().innerHTML=`<h2>${_t("Was möchtest du üben?","Çfarë do të ushtrosh?")}</h2><p class="lead">${_t("Jede Runde hat 10 Fragen.","Çdo raund ka 10 pyetje.")}</p><button class="gcard" data-a="group"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/><path d="M15.5 4.8a3.5 3.5 0 010 6.4M17.5 14.4c2.4.7 4 2.8 4 5.6"/></svg><span><b>${_t("Gruppen-Quiz","Kuiz në grup")}</b>${_t("Zusammen spielen, 2 bis 8 Personen","Luani bashkë, 2 deri 8 veta")}</span></button>
+<div class="zs" role="group" aria-label="${_t("Welche Buchstaben?","Cilat shkronja?")}"><button data-only="1" aria-pressed="${o}">${_t("Meine gelernten","Të mësuarat")} (${n})</button><button data-only="" aria-pressed="${!o}">${_t("Alle 28","Të 28-ta")}</button></div>
+<h3 class="zh">${_t("Buchstaben","Shkronjat")}</h3><div class="zl">${['silbe','letter','form'].map(row).join('')}</div>
+<h3 class="zh">${_t("Lesen","Leximi")}</h3><div class="zl">${['tesh','kette'].map(row).join('')}</div>
+<h3 class="zh">${_t("Wiederholen","Përsëritje")}</h3><div class="zl">${row('mix')}</div>`;centerInk()}
+function drawQ(){focusMode();const name=MODES.find(x=>x[0]===Q.m)[1];
+if(Q.done&&Q.g)return drawRank();if(Q.done){const p=Q.score;qz().innerHTML=`<div class="zend"><p class="zask">${name}</p><div class="zres"><b>${p}</b> ${_t("von 10 richtig","nga 10 të sakta")}</div><div class="zdots">${Array.from({length:10},(_,k)=>`<i${k<p?' class="on"':''}></i>`).join('')}</div><p class="zmsg">${p===10?_t("Perfekt! Alles richtig.","Shkëlqyeshëm! Të gjitha saktë."):p>=7?_t("Sehr gut, weiter so!","Shumë mirë, vazhdo kështu!"):_t("Übung macht den Meister. Versuch es gleich noch einmal.","Me ushtrim mësohet. Provo edhe një herë.")}</p></div><div class="zb"><button class="zgo" data-a="again">${_t("Noch eine Runde","Edhe një raund")}</button><button class="zalt" data-a="home">${_t("Andere Übung","Ushtrim tjetër")}</button></div>${Q.wrong.length?`<h3 class="zh">${_t("Das übst du am besten noch","Këto ushtroji edhe pak")}</h3><div class="zl">${Q.wrong.map(w=>`<div class="zw"><span class="ar">${w.show}</span><b>${w.name||rl(w.ans)}</b></div>`).join('')}</div>`:''}`;centerInk();return}
+const q=Q.q;qz().innerHTML=`<div class="ztop"><button class="zx" data-a="home" aria-label="${_t("Übung beenden","Mbyll ushtrimin")}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div class="zbar" role="progressbar" aria-valuemin="0" aria-valuemax="${Q.n}" aria-valuenow="${Q.i}"><i style="width:${Q.i/Q.n*100}%"></i></div><span class="zc">${Q.i+1} / ${Q.n}</span></div>${Q.g?gbar():""}
+<p class="zask">${q.ask}</p>${q.sub?`<p class="zsub">${q.sub}</p>`:''}
+<div class="zbig${q.word?' word':' ar'}${q.cls?' '+q.cls:''}">${q.word||q.big}</div>
+<div class="zos${q.one?' one':''}">${q.opts.map(o=>`<button class="zo${q.ar?' ar':''}" data-o="${o}">${q.ar?o:rl(o)}</button>`).join('')}</div>
+<div id="zf" aria-live="polite"></div>`;centerInk()}
+function answer(b){if(!Q||Q.done||Q.answered)return;Q.answered=true;const q=Q.q,ok=b.dataset.o===q.ans;
+if(ok){Q.score++;if(Q.g){Q.g.s[turn()]++;qz().querySelector('.gb .on b').textContent=Q.g.s[turn()]}}else{b.classList.add('no');Q.wrong.push(q)}
+qz().querySelectorAll('.zo').forEach(x=>{x.disabled=true;if(x.dataset.o===q.ans)x.classList.add('ok')});
+$('.zbar i').style.width=(Q.i+1)/Q.n*100+'%';
+const f=$('#zf');f.className='zf '+(ok?'ok':'no');
+f.innerHTML=`<b class="zv">${ok?_t("✓ Richtig!","✓ Saktë!"):_t("✕ Richtig ist: ","✕ Saktë është: ")+(q.ar?A(q.ans):rl(q.ans))}</b><p>${q.why}</p><button class="zgo" data-a="next">${Q.i===Q.n-1?_t("Ergebnis zeigen","Shfaq rezultatin"):Q.g?_t("Weiter, ","Vazhdo, ")+Q.g.n[turn(Q.i+1)]+_t(" ist dran"," e ka radhën"):_t("Weiter","Vazhdo")}</button>`;
+const n=f.querySelector('.zgo');n.focus({preventScroll:true});f.scrollIntoView({block:'nearest'})}
+function nextQ(){Q.i++;Q.answered=false;if(Q.i>=Q.n){Q.done=true;if(!Q.g&&(S.best[Q.m]==null||S.best[Q.m]<Q.score))S.best[Q.m]=Q.score;markDay();save();stats()}else Q.q=makeQ(Q.m);drawQ();scrollTo(0,0)}
+$('#qz').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+if(d.o!==undefined)answer(b);else if(d.m)startQuiz(d.m);else if(d.a==='next')nextQ();else if(d.a==='again')Q.g?startGroup():startQuiz(Q.m);else if(d.a==='group'){drawSetup();scrollTo(0,0)}else if(d.a==='gadd'){gread();gcfg().n.push('');drawSetup();const x=qz().querySelectorAll('.gp input');x[x.length-1].focus()}else if(d.a==='gstart'){gread();startGroup()}else if(d.del!==undefined){gread();gcfg().n.splice(+d.del,1);save();drawSetup()}else if(d.gq){gread();gcfg().q=+d.gq;save();drawSetup()}else if(d.a==='home'){drawHome();scrollTo(0,0)}
+else if(d.only!==undefined){if(d.only&&!enough()){toast(_t("Markiere zuerst mindestens 4 Buchstaben als gelernt.","Shëno së pari të paktën 4 shkronja si të mësuara."));return}gread();S.only=!!d.only;save();gset?drawSetup():drawHome()}});
+document.addEventListener('keydown',e=>{if(!document.body.classList.contains('run')||!/^[1-4]$/.test(e.key))return;const b=qz().querySelectorAll('.zo')[e.key-1];if(b)answer(b)});
+
+// Gruppen-Quiz: abwechselnd an einem Gerät. Q.g = {n: Namen, s: Punkte}
+let gset=false;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const gcfg=()=>{if(!S.grp||!Array.isArray(S.grp.n)||S.grp.n.length<2)S.grp={n:['',''],q:5,m:'mix'};return S.grp};
+const gname=(n,i)=>esc(String(n).trim()||_t("Spieler ","Lojtari ")+(i+1));
+function gread(){if(!gset)return;const g=gcfg();qz().querySelectorAll('.gp input').forEach((x,i)=>g.n[i]=x.value);const m=$('#gm');if(m)g.m=m.value;save()}
+function drawSetup(){Q=null;gset=true;focusMode();const g=gcfg(),o=own();
+qz().innerHTML=`<div class="ztop"><button class="zx" data-a="home" aria-label="${_t("Zurück","Kthehu")}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><b class="rt">${_t("Gruppen-Quiz","Kuiz në grup")}</b></div>
+<h3 class="zh">${_t("Wer spielt mit?","Kush luan?")}</h3><div class="gps">${g.n.map((n,i)=>`<div class="gp"><span class="gn">${i+1}</span><input type="text" maxlength="14" autocomplete="off" value="${esc(n)}" placeholder="${_t("Name","Emri")}" aria-label="${_t("Name Spieler","Emri i lojtarit")} ${i+1}">${g.n.length>2?`<button data-del="${i}" aria-label="${_t("Spieler entfernen","Hiq lojtarin")} ${i+1}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>`:''}</div>`).join('')}</div>${g.n.length<8?'<button class="zalt gadd" data-a="gadd">'+_t("+ Spieler dazu","+ Shto lojtar")+'</button>':''}
+<h3 class="zh">${_t("Fragen pro Person","Pyetje për person")}</h3><div class="zs three" role="group" aria-label="${_t("Fragen pro Person","Pyetje për person")}">${[3,5,10].map(k=>`<button data-gq="${k}" aria-pressed="${g.q===k}">${k}</button>`).join('')}</div>
+<h3 class="zh">${_t("Übung","Ushtrimi")}</h3><select id="gm" aria-label="${_t("Übung","Ushtrimi")}">${MODES.map(m=>`<option value="${m[0]}"${g.m===m[0]?' selected':''}>${m[1]}</option>`).join('')}</select>
+<div class="zs" role="group" aria-label="${_t("Welche Buchstaben?","Cilat shkronja?")}" style="margin-top:10px"><button data-only="1" aria-pressed="${o}">${_t("Meine gelernten","Të mësuarat")} (${S.learned.length})</button><button data-only="" aria-pressed="${!o}">${_t("Alle 28","Të 28-ta")}</button></div>
+<button class="zgo gstart" data-a="gstart">${_t("Spiel starten","Fillo lojën")}</button>`}
+function startGroup(){const g=gcfg(),m=MODES.some(x=>x[0]===g.m)?g.m:'mix';gset=false;Q={m,n:g.n.length*g.q,i:0,score:0,wrong:[],q:makeQ(m),done:false,answered:false,g:{n:g.n.map(gname),s:g.n.map(()=>0)}};drawQ();scrollTo(0,0)}
+const turn=k=>(k===undefined?Q.i:k)%Q.g.n.length;
+const gbar=()=>`<div class="gb">${Q.g.n.map((n,i)=>`<span class="${i===turn()?'on':''}">${n} <b>${Q.g.s[i]}</b></span>`).join('')}</div><p class="gturn"><b>${Q.g.n[turn()]}</b> ${_t("ist dran","e ka radhën")}</p>`;
+function drawRank(){const per=Q.n/Q.g.n.length,r=Q.g.n.map((n,i)=>({n,s:Q.g.s[i]})).sort((a,b)=>b.s-a.s),top=r.filter(x=>x.s===r[0].s);
+qz().innerHTML=`<div class="zend"><p class="zask gwin">${top.length>1?_t("Gleichstand!","Barazim!"):top[0].n+_t(" gewinnt!"," fitoi!")}</p><p class="zmsg">${top.length>1?top.map(x=>x.n).join(_t(" und "," dhe "))+_t(" haben gleich viele Punkte."," kanë pikë të barabarta."):_t("Glückwunsch!","Urime!")}</p></div><div class="zl grank">${r.map(x=>{const pl=r.findIndex(y=>y.s===x.s)+1;return`<div class="gr${pl===1?' first':''}"><span class="gn">${pl}</span><b>${x.n}</b><span class="gs">${x.s} ${_t("von","nga")} ${per}</span></div>`}).join('')}</div><div class="zb"><button class="zgo" data-a="again">${_t("Noch eine Runde","Edhe një raund")}</button><button class="zalt" data-a="group">${_t("Spieler ändern","Ndrysho lojtarët")}</button><button class="zalt" data-a="home">${_t("Zum Quiz","Te kuizi")}</button></div>`}
+
+// Suren: R = null (Auswahl) oder {s: Sure, v: Vers, all: ganze Sure, tr: Umschrift sichtbar, end}
+let R=null;
+function drawRead(){focusMode();const box=$('#rd');
+if(!R){box.innerHTML=`<h2>${_t("Welche Sure liest du?","Cilën sure do të lexosh?")}</h2><p class="lead">${_t("Lies zuerst selbst, dann schaust du nach.","Lexo së pari vetë, pastaj kontrollo.")}</p><div class="zl">${SUR.map((s,i)=>`<button class="zr" data-s="${i}"><span class="zn1">${s.nr}</span><span class="zt"><b>${s.n}</b><span>${s.v.length} ${_t("Verse","ajete")}</span></span><span class="ar rn">${s.a}</span></button>`).join('')}</div>`;return}
+const s=SUR[R.s],n=s.v.length;
+const seg=`<div class="zs" role="group" aria-label="${_t("Ansicht","Pamja")}"><button data-all="" aria-pressed="${!R.all}">${_t("Vers für Vers","Ajet për ajet")}</button><button data-all="1" aria-pressed="${!!R.all}">${_t("Ganze Sure","Krejt sureja")}</button></div>`;
+const top=(w,c)=>`<div class="ztop"><button class="zx" data-a="home" aria-label="${_t("Zurück zur Auswahl","Kthehu te lista")}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>${w===null?`<b class="rt">${s.n}</b>`:`<div class="zbar"><i style="width:${w}%"></i></div>`}<span class="zc">${c}</span></div>`;
+if(R.end){box.innerHTML=`${top(100,n+' / '+n)}<div class="zend"><p class="zask">${_t("Geschafft!","Bravo!")}</p><p class="zmsg">${_t("Du hast "+s.n+" zu Ende gelesen.","E lexove suren "+s.n+" deri në fund.")}</p><p class="ar rbig">${s.a}</p></div><div class="zb"><button class="zgo" data-a="again">${_t("Noch einmal lesen","Lexo edhe një herë")}</button><button class="zalt" data-a="home">${_t("Andere Sure","Sure tjetër")}</button></div>`;return}
+if(R.all){box.innerHTML=`${top(null,n+_t(" Verse"," ajete"))}${seg}<label class="toggle"><input type="checkbox" id="allTr"${R.tr?' checked':''}> ${_t("Umschrift zeigen","Trego shqiptimin")}</label><div class="sura"><ol class="vs${R.tr?' all':''}">${s.v.map((v,i)=>`<li>${R.tr?wbw(v[0]+' ﴿'+ind(i+1)+'﴾',v[1].split(' ')):`<span class="ar">${v[0]} <span class="no">﴿${ind(i+1)}﴾</span></span>`}</li>`).join('')}</ol></div>`;return}
+const v=s.v[R.v];
+box.innerHTML=`${top((R.v+1)/n*100,(R.v+1)+' / '+n)}${seg}<p class="rk">${s.n}, ${_t("Vers","ajeti")} ${R.v+1}</p><div class="rv ar${R.tr?' on':''}">${R.tr?wbw(v[0],v[1].split(' ')):v[0]}</div><div class="rtr">${R.tr?`<button data-a="tr">${_t("Umschrift ausblenden","Fshih shqiptimin")}</button>`:`<button data-a="tr">${_t("Umschrift zeigen","Trego shqiptimin")}</button>`}</div><div class="rnav"><button class="zalt" data-a="prev"${R.v===0?' disabled':''}>${_t("Zurück","Mbrapa")}</button><button class="zgo" data-a="next">${R.v===n-1?_t("Fertig","Mbaro"):_t("Nächster Vers","Ajeti tjetër")}</button></div>`}
+const vers=d=>{if(!R||R.all||R.end)return;const n=SUR[R.s].v.length;if(d<0&&R.v===0)return;if(R.v+d>=n){R.end=true;markDay();stats()}else R.v+=d;R.tr=false;drawRead();scrollTo(0,0)};
+$('#rd').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+if(d.s!==undefined){S.sura=+d.s;save();R={s:+d.s,v:0}}
+else if(d.all!==undefined){R.all=!!d.all;R.tr=false}
+else if(d.a==='home')R=null;else if(d.a==='again')R={s:R.s,v:0};
+else if(d.a==='tr')R.tr=!R.tr;else if(d.a==='next')return vers(1);else if(d.a==='prev')return vers(-1);else return;
+drawRead();if(d.a!=='tr')scrollTo(0,0)});
+$('#rd').addEventListener('change',e=>{if(e.target.id==='allTr'){R.tr=e.target.checked;drawRead()}});
+document.addEventListener('keydown',e=>{if(!R||location.hash!=='#lesen')return;if(e.key==='ArrowLeft')vers(1);if(e.key==='ArrowRight')vers(-1)});
+
+
+// Gebetszeiten (selbst berechnet, ohne Internet) und Qibla-Kompass
+const PN=[['imsak','الإمساك','Imsak','Imsaku'],['fajr','الصبح','Fajr','Sabahu'],['sunrise','الشروق','Sonnenaufgang','Lindja e diellit'],['dhuhr','الظهر','Dhuhr','Dreka'],['asr','العصر','Asr','Ikindia'],['maghrib','المغرب','Maghrib','Akshami'],['isha','العشاء','Isha','Jacia']];
+const PM={mwl:['Muslim World League',18,17],diyanet:['Diyanet',18,17],isna:['ISNA',15,15],egypt:['Ägypten / Egjipti',19.5,17.5],makkah:['Umm al-Qura',18.5,'90']};
+const CITY=[['Graz',47.0707,15.4395],['Wien',48.2082,16.3738],['Linz',48.3069,14.2858],['Salzburg',47.8095,13.055],['Innsbruck',47.2692,11.4041],['Klagenfurt',46.6247,14.3053],['Prishtina',42.6629,21.1655],['Tirana',41.3275,19.8187],['Shkup / Skopje',41.9981,21.4254],['Mekka',21.4225,39.8262],['Medina',24.4686,39.6142]];
+const KA=[21.4225,39.8262],rad=x=>x*Math.PI/180,deg=x=>x*180/Math.PI,fixA=a=>(a%360+360)%360,fixH=h=>(h%24+24)%24;
+function sunPos(jd){const D=jd-2451545,g=fixA(357.529+.98560028*D),q=fixA(280.459+.98564736*D),L=fixA(q+1.915*Math.sin(rad(g))+.02*Math.sin(rad(2*g))),e=23.439-3.6e-7*D;
+const RA=fixH(deg(Math.atan2(Math.cos(rad(e))*Math.sin(rad(L)),Math.cos(rad(L))))/15);return{dec:deg(Math.asin(Math.sin(rad(e))*Math.sin(rad(L)))),eqt:q/15-RA}}
+function prayTimes(day,lat,lng,m,hanafi){const y=day.getFullYear(),mo=day.getMonth()+1,d=day.getDate();
+const A=Math.floor((14-mo)/12),Y=y+4800-A,M=mo+12*A-3,jd=d+Math.floor((153*M+2)/5)+365*Y+Math.floor(Y/4)-Math.floor(Y/100)+Math.floor(Y/400)-32045.5-lng/360;
+const noon=t=>fixH(12-sunPos(jd+t).eqt),ang=(a,t,ccw)=>{const s=sunPos(jd+t),n=noon(t),c=(-Math.sin(rad(a))-Math.sin(rad(s.dec))*Math.sin(rad(lat)))/(Math.cos(rad(s.dec))*Math.cos(rad(lat)));if(c>1||c<-1)return NaN;const T=deg(Math.acos(c))/15;return n+(ccw?-T:T)};
+const asr=t=>{const s=sunPos(jd+t);return ang(-deg(Math.atan(1/((hanafi?2:1)+Math.tan(rad(Math.abs(lat-s.dec)))))),t)};
+const r={fajr:ang(m[1],5/24,true),sunrise:ang(.833,6/24,true),dhuhr:noon(.5),asr:asr(13/24),maghrib:ang(.833,18/24),isha:typeof m[2]==='string'?NaN:ang(m[2],18/24)};
+const night=24-(r.maghrib-r.sunrise);
+if(typeof m[2]==='string')r.isha=r.maghrib+(+m[2])/60;
+// hoher Norden: wenn es nicht dunkel genug wird, einen Teil der Nacht nehmen
+if(!(r.sunrise-r.fajr<=m[1]/60*night))r.fajr=r.sunrise-m[1]/60*night;
+if(typeof m[2]!=='string'&&!(r.isha-r.maghrib<=m[2]/60*night))r.isha=r.maghrib+m[2]/60*night;
+const base=Date.UTC(y,mo-1,d),o={};for(const k in r)o[k]=new Date(base+Math.round((r[k]-lng/15)*60)*60000);return o}
+const hhmm=d=>d.toLocaleTimeString(S.lang==='al'?'sq':'de-AT',{hour:'2-digit',minute:'2-digit',hour12:false});
+const qibla=(la,lo)=>fixA(deg(Math.atan2(Math.sin(rad(KA[1]-lo)),Math.cos(rad(la))*Math.tan(rad(KA[0]))-Math.sin(rad(la))*Math.cos(rad(KA[1]-lo)))));
+const kmTo=(la,lo)=>{const a=Math.sin(rad(KA[0]-la)/2)**2+Math.cos(rad(la))*Math.cos(rad(KA[0]))*Math.sin(rad(KA[1]-lo)/2)**2;return Math.round(12742*Math.asin(Math.sqrt(a)))};
+const dirName=b=>(S.lang==='al'?['veri','verilindje','lindje','juglindje','jug','jugperëndim','perëndim','veriperëndim']:['Norden','Nordosten','Osten','Südosten','Süden','Südwesten','Westen','Nordwesten'])[Math.round(b/45)%8];
+const ploc=()=>S.loc||{n:'Graz',lat:47.0707,lng:15.4395};
+// Wie der Takvimi: Imsak bei 18°, Isha bei 16°, dazu feste Sicherheitsminuten; Sabahu ist 30 Minuten vor Sonnenaufgang
+const TK={fajr:0,sunrise:-7,dhuhr:5,asr:4,maghrib:7,isha:0};
+function dayTimes(day){const l=ploc(),r=prayTimes(day,l.lat,l.lng,['Takvim',18,16],false),o={},m=60000;for(const k in r)o[k]=new Date(r[k].getTime()+TK[k]*m);o.imsak=o.fajr;o.fajr=new Date(o.sunrise.getTime()-30*m);return o}
+function nextPrayer(){const now=new Date(),t=dayTimes(now);for(const p of PN){if(p[0]!=='sunrise'&&p[0]!=='imsak'&&t[p[0]]>now)return{k:p[0],at:t[p[0]],cur:null}}
+const tm=new Date(now);tm.setDate(tm.getDate()+1);return{k:'fajr',at:dayTimes(tm).fajr}}
+const pname=k=>{const p=PN.find(x=>x[0]===k);return S.lang==='al'?p[3]:p[2]};
+const left=ms=>{const m=Math.max(0,Math.round(ms/60000)),h=Math.floor(m/60),r=m%60;return h?(S.lang==='al'?`${h} orë ${r} min`:`${h} Std ${r} Min`):`${r} Min`};
+let heading=null,compassOn=false,qOK=false;
+let pOff=0;
+function drawPray(){const box=$('#gb');if(!box)return;const now=new Date(),day=new Date(now.getFullYear(),now.getMonth(),now.getDate()+pOff,12),t=dayTimes(day),nx=nextPrayer(),l=ploc(),qb=qibla(l.lat,l.lng);
+const al=S.lang==='al',WD=al?['E Diel','E Hënë','E Martë','E Mërkurë','E Enjte','E Premte','E Shtunë']:['Sonntag','Montag','Dienstag','Mittwoch','Donnerstag','Freitag','Samstag'],
+MO=al?['Janar','Shkurt','Mars','Prill','Maj','Qershor','Korrik','Gusht','Shtator','Tetor','Nëntor','Dhjetor']:['Jänner','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember'],
+HM=al?['Muharrem','Safer','Rebiul-evvel','Rebiul-ahir','Xhumadel-ula','Xhumadel-ahire','Rexheb','Shaban','Ramazan','Sheval','Dhul-kade','Dhul-hixhe']:['Muharram','Safar','Rabi al-awwal','Rabi al-thani','Dschumada al-ula','Dschumada al-achira','Radschab','Schaban','Ramadan','Schawwal','Dhul-Qada','Dhul-Hiddscha'];
+let hij='';try{const q=Object.fromEntries(new Intl.DateTimeFormat('en-u-ca-islamic-umalqura-nu-latn',{day:'numeric',month:'numeric',year:'numeric'}).formatToParts(day).map(x=>[x.type,x.value]));const hy=parseInt(q.year);if(hy>1300&&hy<1600)hij=`${parseInt(q.day)}. ${HM[parseInt(q.month)-1]} ${hy}`}catch(e){}
+const dat=`${WD[day.getDay()]}, ${day.getDate()}. ${MO[day.getMonth()]}`;
+const cur=pOff?'':(()=>{let c=null;for(const p of PN)if(p[0]!=='sunrise'&&p[0]!=='imsak'&&t[p[0]]<=now)c=p[0];return c||'isha'})();
+const off=S.off||{};
+box.innerHTML=`<div class="pr-top"><div><b class="pr-city">${esc(l.n==='*'?_t('Mein Standort','Vendndodhja ime'):l.n)}</b><span>${dat}${hij?' · '+hij:''}</span></div><button class="pr-loc" data-a="gps" aria-label="${_t('Meinen Standort verwenden','Përdor vendndodhjen time')}"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.500"/><path d="M12 2.500v3M12 18.500v3M2.500 12h3M18.500 12h3"/><circle cx="12" cy="12" r="7.500"/></svg></button></div>
+<div class="pr-next"><button class="pr-ar" data-day="-1" aria-label="${_t('Tag zurück','Dita para')}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><div class="pr-mid">${pOff?`<span>${pOff===-1?_t('Gestern','Dje'):pOff===1?_t('Morgen','Nesër'):WD[day.getDay()]}</span><b>${day.getDate()}. ${MO[day.getMonth()]}</b><em>${hij}</em><button class="pr-today" data-day="0">${_t('Zurück zu heute','Kthehu në ditën e sotme')}</button>`:`<span>${_t('Nächstes Gebet','Namazi i radhës')}</span><b>${pname(nx.k)} <span class="ar">${PN.find(x=>x[0]===nx.k)[1]}</span></b><em>${hhmm(nx.at)} · ${_t('noch','edhe')} <span id="prLeft">${left(nx.at-now)}</span></em>`}</div><button class="pr-ar" data-day="1" aria-label="${_t('Tag weiter','Dita pas')}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
+<div class="zl pr-list">${PN.map(p=>`<div class="pr-row${p[0]===cur?' on':''}${p[0]==='sunrise'||p[0]==='imsak'?' sr':''}"><span class="pr-n">${S.lang==='al'?p[3]:p[2]}</span><span class="ar">${p[1]}</span><b>${hhmm(t[p[0]])}</b></div>`).join('')}</div>
+<h3 class="zh">${_t('Qibla-Richtung','Drejtimi i Kibles')}</h3>
+<div class="pr-qb"><div class="pr-dial${qOK?' ok':''}" id="prDial"><svg viewBox="-120 -120 240 240" aria-hidden="true"><g id="prRose"><circle r="108" class="pr-ring"/>${Array.from({length:72},(_,i)=>`<line y1="-108" y2="${i%18===0?-92:i%2?-102:-98}" transform="rotate(${i*5})"/>`).join('')}
+${['N','O','S','W'].map((c,i)=>`<text x="${[0,76,0,-76][i]}" y="${[-76,0,76,0][i]}" class="${i?'':'n'}">${S.lang==='al'&&c==='O'?'L':S.lang==='al'&&c==='W'?'P':S.lang==='al'&&c==='S'?'J':S.lang==='al'&&c==='N'?'V':c}</text>`).join('')}
+<g transform="rotate(${qb.toFixed(1)})"><line class="pr-ql" y1="0" y2="-80"/><g transform="translate(0 -92)"><rect x="-9" y="-9" width="18" height="18" rx="2" class="pr-kb"/><rect x="-9" y="-4" width="18" height="3" class="pr-kg"/></g></g></g>
+<path d="M0 -118L7 -104H-7Z" class="pr-me"/><circle r="5" class="pr-c"/></svg></div>
+<p class="pr-qt"><b>${Math.round(qb)}°</b> ${_t('Richtung','drejt')} ${dirName(qb)} · ${kmTo(l.lat,l.lng).toLocaleString('de-AT')} km ${_t('bis Mekka','deri në Mekë')}</p>
+<p class="pr-hint" id="prHint">${compassOn?(heading===null?_t('Bewege das Handy kurz in einer 8, damit der Kompass sich einstellt.','Lëvize telefonin në formë 8 që busulla të rregullohet.'):qOK?_t('Du schaust zur Qibla ✓','Je drejt Kibles ✓'):_t('Drehe dich, bis die Kaaba oben beim Pfeil ist.','Rrotullohu derisa Qabeja të jetë lart te shigjeta.')):_t('Ohne Kompass: Norden ist oben. Halte das Handy flach.','Pa busull: veriu është lart. Mbaje telefonin rrafsh.')}</p>
+${compassOn?'':`<button class="zgo" data-a="compass">${_t('Kompass starten','Nis busullën')}</button>`}</div>
+<p class="pr-small">${_t('Die Zeiten werden im Handy berechnet. Tippe oben auf ◎ für deinen Standort.','Kohët llogariten në telefon. Shtyp lart ◎ për vendndodhjen tënde.')}</p>`;
+turnRose()}
+function turnRose(){const r=$('#prRose'),d=$('#prDial');if(!r)return;const l=ploc(),qb=qibla(l.lat,l.lng);if(heading===null){r.style.transform='';return}
+r.style.transform=`rotate(${-heading}deg)`;r.querySelectorAll('text').forEach(x=>x.setAttribute('transform',`rotate(${heading.toFixed(1)} ${x.getAttribute('x')} ${x.getAttribute('y')})`));const diff=Math.abs(((qb-heading)%360+540)%360-180),ok=diff<6;
+if(ok!==qOK){qOK=ok;d.classList.toggle('ok',ok);if(ok&&navigator.vibrate)navigator.vibrate(40);const h=$('#prHint');if(h)h.textContent=ok?_t('Du schaust zur Qibla ✓','Je drejt Kibles ✓'):_t('Drehe dich, bis die Kaaba oben beim Pfeil ist.','Rrotullohu derisa Qabeja të jetë lart te shigjeta.')}}
+let hs=null;function onOri(e){let h=null;if(typeof e.webkitCompassHeading==='number')h=e.webkitCompassHeading;else if((e.absolute||e.type==='deviceorientationabsolute')&&e.alpha!==null)h=360-e.alpha;if(h===null)return;
+h=fixA(h+((screen.orientation&&screen.orientation.angle)||0));const first=heading===null;hs=hs===null?h:fixA(hs+((((h-hs)%360)+540)%360-180)*.25);heading=hs;if(first)drawPray();else turnRose()}
+async function startCompass(){let r='granted';try{if(typeof DeviceOrientationEvent!=='undefined'&&typeof DeviceOrientationEvent.requestPermission==='function')r=await DeviceOrientationEvent.requestPermission()}catch(e){}
+if(r==='denied'){toast(_t('Kompass nicht erlaubt.','Busulla nuk u lejua.'));return}
+compassOn=true;if('ondeviceorientationabsolute' in window)addEventListener('deviceorientationabsolute',onOri);else addEventListener('deviceorientation',onOri);drawPray();
+setTimeout(()=>{if(heading===null&&compassOn){compassOn=false;drawPray();toast(_t('Dieses Gerät hat keinen Kompass.','Kjo pajisje nuk ka busull.'))}},4000)}
+function useGPS(){if(!navigator.geolocation){toast(_t('Standort geht hier nicht.','Vendndodhja nuk punon këtu.'));return}toast(_t('Standort wird gesucht …','Po kërkohet vendndodhja …'));
+navigator.geolocation.getCurrentPosition(p=>{S.loc={n:'*',lat:+p.coords.latitude.toFixed(4),lng:+p.coords.longitude.toFixed(4)};save();drawPray();toast(_t('Zeiten für deinen Standort','Kohët për vendndodhjen tënde'))},
+()=>toast(_t('Standort nicht erlaubt. Es bleibt der letzte Ort.','Vendndodhja nuk u lejua. Mbetet vendi i fundit.')),{enableHighAccuracy:false,timeout:15000,maximumAge:6e5})}
+$('#gb').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+if(d.day!==undefined){pOff=d.day==='0'?0:Math.max(-365,Math.min(365,pOff+ +d.day));return drawPray()}if(d.a==='gps')return useGPS();if(d.a==='compass')return startCompass();
+});
+setInterval(()=>{if(!$('#v-gebet').classList.contains('on'))return;const nx=nextPrayer(),el=$('#prLeft');if(!pOff&&el&&nx.at-new Date()>0)drawPray()},30000);
+const VIEWS=['buchstaben','vokale','quiz','lesen','gebet'];
+function route(){closeCard();const h=location.hash.slice(1);const v=VIEWS.includes(h)?h:'buchstaben';document.body.dataset.v=v;
+document.body.classList.add('isq');focusMode();if(v==='quiz'&&!Q)drawHome();if(v==='gebet'){pOff=0;drawPray()}VIEWS.forEach(x=>$('#v-'+x).classList.toggle('on',x===v));
+$('#nav').style.setProperty('--i',VIEWS.indexOf(v));document.querySelectorAll('#nav a').forEach(a=>a.getAttribute('href')==='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));centerInk()}
+let done='';addEventListener('hashchange',()=>{if(done===location.hash){done='';return}done='';route();scrollTo(0,0);navShow()});
+
+// Menü beim Runterscrollen ausblenden
+let ny=0,lock=0;const navShow=()=>{document.body.classList.remove('navoff');ny=scrollY};
+addEventListener('scroll',()=>{const y=Math.max(0,scrollY),end=document.documentElement.scrollHeight-innerHeight-y<24;
+if(Date.now()<lock){ny=y;return}
+if(y<60||end)return navShow();
+if(y>ny+10){ny=y}else if(y<ny-10)navShow()},{passive:true});
+// Wischen wechselt die Seite. Nicht in der Übung, beim Lesen einer Sure oder auf der Buchstabenkarte
+// Die Seite folgt dem Finger; beim Loslassen gleitet sie weg und die neue herein
+const pg=$('main.wrap'),hdr=$('header.top');let g=null,busy=false;
+const pgMove=(x,tr)=>{pg.style.transition=tr||'none';pg.style.transform=x?`translateX(${x}px)`:''};
+const pgNow=()=>Math.max(0,VIEWS.findIndex(x=>$('#v-'+x).classList.contains('on')));
+document.addEventListener('touchstart',e=>{if(e.touches.length>1){if(g&&g.h)pgMove(0,'transform .18s ease-out');g=null;return}
+if(busy||document.body.classList.contains('run')||!ov.hidden||e.target.closest('input,select')){g=null;return}
+const p=e.touches[0];g={x:p.clientX,y:p.clientY,t:Date.now(),h:false,dx:0}},{passive:true});
+document.addEventListener('touchmove',e=>{if(!g)return;const p=e.touches[0],dx=p.clientX-g.x,dy=p.clientY-g.y;
+if(!g.h){if(Math.max(Math.abs(dx),Math.abs(dy))<8)return;if(Math.abs(dx)<Math.abs(dy)){g=null;return}g.h=true;navShow()}
+if(e.cancelable)e.preventDefault();lock=Date.now()+800;g.dx=dx;const n=pgNow()+(dx<0?1:-1);pgMove(n<0||n>=VIEWS.length?dx*.2:dx)},{passive:false});
+document.addEventListener('touchcancel',()=>{if(g&&g.h)pgMove(0,'transform .18s ease-out');g=null},{passive:true});
+document.addEventListener('touchend',()=>{const s=g;g=null;if(!s||!s.h)return;const dx=s.dx,v=Math.abs(dx)/Math.max(1,Date.now()-s.t),n=pgNow()+(dx<0?1:-1);
+if(n<0||n>=VIEWS.length||!(Math.abs(dx)>innerWidth*.18||(Math.abs(dx)>24&&v>.25))){pgMove(0,'transform .18s ease-out');return}
+const d=dx<0?-1:1,w=innerWidth;busy=true;$('#nav').style.setProperty('--i',n);pgMove(d*w,'transform .13s ease-in');
+setTimeout(()=>{const top=scrollY<2,h0=hdr.offsetHeight;done='#'+VIEWS[n];location.hash=VIEWS[n];lock=Date.now()+900;pgMove(-d*w*.5);route();scrollTo(0,0);navShow();
+const h1=hdr.offsetHeight;if(top&&h0!==h1&&hdr.animate)hdr.animate([{height:h0+'px'},{height:h1+'px'}],{duration:220,easing:'ease-out'});
+void pg.offsetWidth;pgMove(0,'transform .2s cubic-bezier(.2,.7,.2,1)');busy=false},130)},{passive:true});
+
+// Texte, die von der Sprache abhängen
+const ALS=["Mban zanoren e gjatë ā ose hemzen (ndalesë e shkurtër e zërit).", "Si b në shqip.", "Si t në shqip.", "Si th në „thikë“.", "Si xh në „xhami“.", "H e fortë, me frymë nga mesi i fytit.", "Si ch gjermane në „Bach“.", "Si d në shqip.", "Si dh në „dhomë“.", "R e dridhur me majën e gjuhës.", "Si z në „zog“.", "Si s në „sot“.", "Si sh në „shok“.", "S e rëndë dhe e errët, me gojë plot.", "D e rëndë dhe e errët.", "T e rëndë dhe e errët.", "Dh e rëndë dhe e errët.", "Tingull i thellë nga fyti, s’ekziston në shqip.", "Si r gjermane në „Rabe“.", "Si f në shqip.", "Një k shumë thellë në fyt. Jo si q shqipe.", "Si k në shqip.", "Si l në „lule“.", "Si m në shqip.", "Si n në shqip.", "H e lehtë, si në „hap“.", "Si w në anglisht, ose si ū e gjatë.", "Si j në „jam“, ose si ī e gjatë."],ALM=["Luan", "Derë", "Mollë", "Dhelpër", "Deve", "Kalë", "Dru", "Shtëpi", "Ar", "Shegë", "Kohë", "Peshk", "Pemë", "Mëngjes", "Bretkosë", "Zog", "Thua", "Mjaltë", "Dele", "Elefant", "Laps", "Libër", "Qumësht", "Xhami", "Tigër", "Hënë e re", "Djalë", "Dorë"],DES=L.map(l=>l[4]),DEM=L.map(l=>l[7]);
+function setLang(){const al=S.lang==='al';document.documentElement.lang=al?'sq':'de';
+L.forEach((l,i)=>{l[4]=al?ALS[i]:DES[i];l[7]=al?ALM[i]:DEM[i]});
+FN=al?['Vetëm','Fillim','Mes','Fund']:['Allein','Anfang','Mitte','Ende'];
+VS=al?['Zanore','Tenvin','Sukun','Teshdid','Gjatë']:['Vokale','Tenvin','Sukun','Teshdid','Lang'];
+WO=al?['','në fillim','në mes','në fund']:['','am Anfang','in der Mitte','am Ende'];
+MODES=[['letter',_t('Buchstaben finden','Gjej shkronjën'),_t('Wo ist der Buchstabe Be?','Ku është shkronja Be?'),'؟'],['form',_t('Formen erkennen','Njih format'),_t('So sehen Buchstaben im Wort aus','Kështu duken shkronjat në fjalë'),'ـبـ'],['silbe',_t('Buchstaben lesen','Lexo shkronjat'),_t('Mit Vokal und Tenvin: be, ben','Me zanore dhe Tenvin: be, ben'),'بَ'],['tesh','Teshdid',_t('Doppelte Buchstaben: be – eb','Shkronja të dyfishta: be – eb'),'بّ'],['kette',_t('Ketten lesen','Lexo vargje'),_t('4 bis 5 Buchstaben zusammen','4 deri 5 shkronja bashkë'),'بَتِثُ'],['mix',_t('Gemischt','Të përziera'),_t('Von allem etwas','Pak nga të gjitha'),'ا ب']];
+document.querySelectorAll('[data-al]').forEach(e=>{if(e.dataset.de===undefined)e.dataset.de=e.innerHTML;e.innerHTML=al?e.dataset.al:e.dataset.de});
+document.querySelectorAll('.lng button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===S.lang));
+setTimeout(()=>$('#nav').classList.add('rdy'),300);setTheme();drawLetter();drawVowels();drawHome();drawRead();drawPray();stats();drawAyah()}
+document.querySelector('.lng').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.lang=b.dataset.l;save();setLang()});
+// Hell/Dunkel: ohne Wahl gilt die Einstellung des Geräts. Der Knopf zeigt, wohin er wechselt.
+const root=document.documentElement,isDark=()=>S.theme?S.theme==='dark':root.dataset.theme?root.dataset.theme==='dark':matchMedia('(prefers-color-scheme:dark)').matches;
+// Die Wahl steht am body, damit die Einstellung der umgebenden Seite (data-theme am html) sie nicht überschreibt
+function setTheme(){if(S.theme)document.body.style.setProperty('color-scheme',S.theme,'important');const b=$('.thm');b.classList.toggle('d',isDark());b.querySelector('span').textContent=isDark()?_t('Hell','Ditë'):_t('Dunkel','Natë')}
+$('.thm').addEventListener('click',()=>{S.theme=isDark()?'light':'dark';save();setTheme()});
+new MutationObserver(setTheme).observe(root,{attributes:true,attributeFilter:['data-theme']});
+matchMedia('(prefers-color-scheme:dark)').addEventListener('change',setTheme);
+function start(d){if(d&&Array.isArray(d.learned))Object.assign(S,d);
+if(S.lang!=='al')S.lang='de';setLang();route()}
+window.claude?.hot?.snapshot?.(()=>S);
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
