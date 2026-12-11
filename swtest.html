@@ -1,0 +1,3 @@
+﻿<!doctype html><meta charset=utf-8><body>warte</body><script>
+navigator.serviceWorker.register('sw.js').then(r=>new Promise(ok=>{const w=r.installing||r.waiting||r.active;if(r.active)return ok('ACTIVE');w.addEventListener('statechange',()=>{document.body.textContent='state '+w.state;if(w.state==='activated')ok('ACTIVE');if(w.state==='redundant')ok('REDUNDANT')})})).then(s=>document.body.textContent='SW '+s).catch(e=>document.body.textContent='ERR '+e.message)
+</script>
