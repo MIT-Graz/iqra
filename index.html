@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Arabisch lesen lernen</title>
-<meta name="iqra-v" content="202612131156">
+<meta name="iqra-v" content="202612131208">
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-180.png">
 <meta name="theme-color" content="#0b2f3f"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Arabisch"><meta name="robots" content="noindex">
 <script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))</script>
@@ -696,7 +696,7 @@ const A=s=>`<span class="ar">${s}</span>`;
 // Erklärung nach der Antwort
 const whyL=i=>{const g=groups.find(x=>x.includes(i));return g?_t("Achte auf die Punkte: ","Shiko pikat: ")+g.map(k=>`<span class="zn">${A(L[k][0])} ${L[k][1]}</span>`).join(' '):`<span class="zn">${A(L[i][0])} ${L[i][1]}</span>`};
 const whyV=(i,k)=>[_t("Strich oben = ","Vijë sipër = ")+fa(i)+(HV.has(i)?_t(" (schwerer Buchstabe)"," (shkronjë e rëndë)"):''),_t("Strich unten = i","Vijë poshtë = i"),_t("Kleines We oben = u","We e vogël sipër = u"),_t("Strich oben und danach Elif = langes a","Vijë sipër dhe pastaj Elif = a e gjatë"),_t("Strich unten und danach Je = langes i","Vijë poshtë dhe pastaj Je = i e gjatë"),_t("Kleines We oben und danach We = langes u","We e vogël sipër dhe pastaj We = u e gjatë")][k]+'.';
-function makeChain(){let p=pool().filter(i=>i>0);if(p.length<3)p=L.map((_,i)=>i).filter(i=>i>0);const n=5+(Math.random()*3|0);
+function makeChain(){let p=pool().filter(i=>i>0);if(p.length<3)p=L.map((_,i)=>i).filter(i=>i>0);const n=5+(Math.random()*2|0);
 // v: 0-2 kurzer Vokal, 3 Sukun, 4 Tanwin (Art in x[2]), 5 Teshdid (Vokal in x[2])
 const V=['َ','ِ','ُ','ْ'],VT=['e','i','u'],TW=['ً','ٍ','ٌ'],TT=['en','in','un'];
 const ar=s=>s.map(x=>L[x[0]][0]+(x[1]===5?(x[2]===1?V[1]+'͏ّ':'ّ'+V[x[2]]):x[1]===4?TW[x[2]]+(x[2]===0?'ا':''):V[x[1]])).join('');
@@ -1241,7 +1241,7 @@ L.forEach((l,i)=>{l[4]=al?ALS[i]:DES[i];l[7]=al?ALM[i]:DEM[i]});
 FN=al?['Vetëm','Fillim','Mes','Fund']:['Allein','Anfang','Mitte','Ende'];
 VS=al?['Zanore','Tenvin','Sukun','Teshdid','Gjatë']:['Vokale','Tenvin','Sukun','Teshdid','Lang'];
 WO=al?['','në fillim','në mes','në fund']:['','am Anfang','in der Mitte','am Ende'];
-MODES=[['letter',_t('Buchstaben finden','Gjej shkronjën'),_t('Wo ist der Buchstabe Be?','Ku është shkronja Be?'),'؟'],['form',_t('Formen erkennen','Njih format'),_t('So sehen Buchstaben im Wort aus','Kështu duken shkronjat në fjalë'),'ـبـ'],['silbe',_t('Buchstaben lesen','Lexo shkronjat'),_t('Mit Vokal und Tenvin: be, ben','Me zanore dhe Tenvin: be, ben'),'بَ'],['tesh','Teshdid',_t('Doppelte Buchstaben: be – eb','Shkronja të dyfishta: be – eb'),'بّ'],['kette',_t('Ketten lesen','Lexo vargje'),_t('5 bis 7 Buchstaben zusammen','5 deri 7 shkronja bashkë'),'بَتِثُ'],['mix',_t('Gemischt','Të përziera'),_t('Von allem etwas','Pak nga të gjitha'),'ا ب']];
+MODES=[['letter',_t('Buchstaben finden','Gjej shkronjën'),_t('Wo ist der Buchstabe Be?','Ku është shkronja Be?'),'؟'],['form',_t('Formen erkennen','Njih format'),_t('So sehen Buchstaben im Wort aus','Kështu duken shkronjat në fjalë'),'ـبـ'],['silbe',_t('Buchstaben lesen','Lexo shkronjat'),_t('Mit Vokal und Tenvin: be, ben','Me zanore dhe Tenvin: be, ben'),'بَ'],['tesh','Teshdid',_t('Doppelte Buchstaben: be – eb','Shkronja të dyfishta: be – eb'),'بّ'],['kette',_t('Ketten lesen','Lexo vargje'),_t('5 bis 6 Buchstaben zusammen','5 deri 6 shkronja bashkë'),'بَتِثُ'],['mix',_t('Gemischt','Të përziera'),_t('Von allem etwas','Pak nga të gjitha'),'ا ب']];
 document.querySelectorAll('[data-al]').forEach(e=>{if(e.dataset.de===undefined)e.dataset.de=e.innerHTML;e.innerHTML=al?e.dataset.al:e.dataset.de});
 document.querySelectorAll('.lng button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===S.lang));
 setTimeout(()=>$('#nav').classList.add('rdy'),300);setTheme();drawLetter();drawVowels();drawHome();drawRead();drawPray();stats();drawAyah()}
