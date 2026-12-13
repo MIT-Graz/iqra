@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Arabisch lesen lernen</title>
-<meta name="iqra-v" content="202612131101">
+<meta name="iqra-v" content="202612131115">
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-180.png">
 <meta name="theme-color" content="#0b2f3f"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Arabisch"><meta name="robots" content="noindex">
 <script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))</script>
@@ -702,8 +702,247 @@ const opts=new Set([rd(right)]);let g=0;
 while(opts.size<4&&g++<80){const c=right.map(x=>x.slice());const k=Math.random()*n|0;if(Math.random()<.55){if(c[k][1]===5){if(Math.random()<.5)c[k][1]=c[k][2];else c[k][2]=(c[k][2]+1+(Math.random()*2|0))%3}else if(c[k][1]===4)c[k][2]=(c[k][2]+1+(Math.random()*2|0))%3;else if(c[k][1]===3)c[k][1]=Math.random()*3|0;else c[k][1]=(c[k][1]+1+(Math.random()*2|0))%3}else{const gr=groups.find(x=>x.includes(c[k][0]));c[k][0]=gr?rnd(gr.filter(x=>x!==c[k][0])):rnd(p.filter(x=>x!==c[k][0]))}opts.add(rd(c))}
 const f=right[0];
 return{ask:_t("Wie liest man das?","Si lexohet kjo?"),sub:_t("Fang rechts an, Buchstabe für Buchstabe.","Fillo nga e djathta, shkronjë pas shkronje."),big:ar(right),cls:'long',one:1,opts:shuffle([...opts]),ans:rd(right),show:ar(right),why:`${_t("Ganz rechts steht zuerst","Krejt djathtas është e para")} ${A(L[f[0]][0]+V[f[1]])} = <b>${rd([f])}</b>. ${_t("Dann geht es nach links weiter.","Pastaj vazhdon majtas.")}`}}
+const WD=`
+أَحَدٌ|einer|një
+رَبٌّ|Herr|Zot
+بَحْرٌ|Meer|det
+خُبْزٌ|Brot|bukë
+بَابٌ|Tür|derë
+دَرَجَاتٌ|Stufen|shkallë
+أَبَدًا|für immer|përgjithmonë
+جَرَادٌ|Heuschrecken|karkaleca
+حَجَرٌ|Stein|gur
+بَرْدٌ|Kälte|ftohtësi
+حَرٌّ|Hitze|vapë
+دَارٌ|Haus|shtëpi
+خَرَجَ|er ging hinaus|ai doli
+بَدْرٌ|Vollmond|hëna e plotë
+أَخٌ|Bruder|vëlla
+أَبٌ|Vater|baba
+أُخْتٌ|Schwester|motër
+تَاجٌ|Krone|kurorë
+بُرْجٌ|Turm|kullë
+حَجٌّ|Pilgerfahrt|haxh
+حَبٌّ|Körner|kokrra
+حُبٌّ|Liebe|dashuri
+أَجْرٌ|Lohn|shpërblim
+بَرٌّ|Festland|stere
+بِرٌّ|Güte|mirësi
+جَدٌّ|Großvater|gjysh
+خَبَرٌ|Nachricht|lajm
+أَثَرٌ|Spur|gjurmë
+ثَبَتَ|er stand fest|ai qëndroi i patundur
+زَادٌ|Reiseproviant|furnizim
+أَحْزَابٌ|Parteien|grupe
+أَبْرَارٌ|die Frommen|të mirët
+أَخْبَارٌ|Nachrichten|lajme
+أَحْجَارٌ|Steine|gurë
+آثَارٌ|Spuren|gjurmët
+حِجَابٌ|Vorhang|perde
+حَدَثَ|es geschah|ndodhi
+تَحْتَ|unter|nën
+بَحَثَ|er suchte|ai kërkoi
+حَرَّرَ|er befreite|ai çliroi
+جَدَّدَ|er erneuerte|ai përtëriti
+أَخَّرَ|er schob auf|ai shtyu
+أَدْبَرَ|er wandte sich ab|ai u kthye mbrapa
+أَخْرَجَ|er brachte hervor|ai nxori
+تَخْرُجُ|du gehst hinaus|ti del
+أَخْرُجُ|ich gehe hinaus|unë dal
+خَرَجْتُ|ich ging hinaus|unë dola
+خَرَجْتَ|du gingst hinaus|ti dole
+ذَبَحَ|er schlachtete|ai theri
+تَذْبَحُ|du schlachtest|ti ther
+حَارَبَ|er kämpfte|ai luftoi
+جَارٌ|Nachbar|fqinj
+حَارٌّ|heiß|i nxehtë
+بَارِدٌ|kalt|i ftohtë
+تَاجِرٌ|Händler|tregtar
+حَاجِزٌ|Trennwand|pengesë
+حَاجٌّ|Pilger|haxhi
+زَارَ|er besuchte|ai vizitoi
+دَارَ|er drehte sich|ai u rrotullua
+ثَابِتٌ|fest|i patundur
+ذِبْحٌ|Opfertier|kurban
+جِدَارٌ|Mauer|mur
+حَرْثٌ|Saatfeld|arë
+حَدَّثَ|er erzählte|ai tregoi
+تُحَدِّثُ|sie erzählt|ajo tregon
+أَحَبَّ|er liebte|ai deshi
+تُحِبُّ|du liebst|ti do
+أُحِبُّ|ich liebe|unë dua
+أَجَابَ|er antwortete|ai u përgjigj
+زُبُرٌ|Schriften|shkrime
+أَثَارَ|er wirbelte auf|ai ngriti
+حِذْرٌ|Vorsicht|kujdes
+أَخَذَ|er nahm|ai mori
+حَجَّ|er pilgerte|ai bëri haxhin
+بَرَزَ|er trat hervor|ai doli në shesh
+تَدَبَّرَ|er dachte nach|ai u thellua
+ثَبَّتَ|er festigte|ai forcoi
+جَبَّارٌ|Tyrann|tiran
+زَبَدٌ|Schaum|shkumë
+أَجْدَاثٌ|Gräber|varre
+أَبْحُرٌ|Meere|dete
+أَتْرَابٌ|Gleichaltrige|moshatare
+تُرَابٌ|Erde, Staub|dhé
+ثَجَّاجًا|in Strömen|me rrëke
+أَبٌّ|Weidegras|bar
+دُبُرٌ|Rücken|shpinë
+أَدْبَارٌ|Rücken (Mehrzahl)|shpinat
+بَرَدٌ|Hagel|breshër
+كِتَابٌ|Buch|libër
+قَلَمٌ|Schreibrohr|laps
+رَسُولٌ|Gesandter|i dërguar
+نَبِيٌّ|Prophet|pejgamber
+رَحْمَةٌ|Barmherzigkeit|mëshirë
+رَحِيمٌ|barmherzig|mëshirues
+عَلِيمٌ|allwissend|i gjithëdijshëm
+حَكِيمٌ|weise|i urtë
+غَفُورٌ|vergebend|falës
+كَرِيمٌ|großzügig|bujar
+عَظِيمٌ|gewaltig|madhështor
+قَدِيرٌ|allmächtig|i plotfuqishëm
+سَمِيعٌ|allhörend|dëgjues
+بَصِيرٌ|allsehend|shikues
+خَلَقَ|er erschuf|ai krijoi
+عَلَّمَ|er lehrte|ai mësoi
+كَتَبَ|er schrieb|ai shkroi
+نَصَرَ|er half|ai ndihmoi
+صَبَرَ|er war geduldig|ai duroi
+شَكَرَ|er dankte|ai falënderoi
+سَجَدَ|er warf sich nieder|ai bëri sexhde
+عَبَدَ|er betete an|ai adhuroi
+نَعْبُدُ|wir beten an|ne adhurojmë
+نَسْتَعِينُ|wir bitten um Hilfe|kërkojmë ndihmë
+صِرَاطٌ|Weg|rrugë
+مُسْتَقِيمٌ|gerade|i drejtë
+يَوْمٌ|Tag|ditë
+دِينٌ|Religion|fe
+مَالِكٌ|Herrscher|sundues
+عَالَمِينَ|Welten|botët
+كُفُوًا|ebenbürtig|i barabartë
+يَلِدْ|er zeugt|lind
+يُولَدْ|er wird gezeugt|lindet
+فَلَقٌ|Morgendämmerung|agim
+شَرٌّ|Übel|e keqe
+حَاسِدٌ|Neider|ziliqar
+غَاسِقٌ|Dunkelheit|errësirë
+وَسْوَاسٌ|Einflüsterer|pëshpëritës
+خَنَّاسٌ|der sich Versteckende|ai që fshihet
+صُدُورٌ|Brüste (Herzen)|gjokset
+نَاسٌ|Menschen|njerëz
+جِنَّةٌ|Dschinn|xhinët
+مَلِكٌ|König|mbret
+كَوْثَرٌ|Fülle (Kauthar)|bollëk
+صَلِّ|bete!|fal namaz!
+أَبْتَرُ|ohne Nachkommen|pa pasardhës
+نَصْرٌ|Hilfe|ndihmë
+فَتْحٌ|Sieg|çlirim
+أَفْوَاجًا|in Scharen|grupe-grupe
+تَوَّابًا|Reue annehmend|pranues i pendimit
+كَافِرُونَ|Ungläubige|jobesimtarë
+عَابِدٌ|Anbetender|adhurues
+نَارٌ|Feuer|zjarr
+جَنَّةٌ|Paradies|xhenet
+أَرْضٌ|Erde|tokë
+شَمْسٌ|Sonne|diell
+قَمَرٌ|Mond|hënë
+نَجْمٌ|Stern|yll
+لَيْلٌ|Nacht|natë
+نَهَارٌ|Tag (hell)|ditë
+فَجْرٌ|Morgengrauen|agim
+عَصْرٌ|Zeit|kohë
+إِنْسَانٌ|Mensch|njeri
+خُسْرٌ|Verlust|humbje
+حَقٌّ|Wahrheit|e vërtetë
+صَبْرٌ|Geduld|durim
+عَمَلٌ|Tat|vepër
+قَلْبٌ|Herz|zemër
+عَيْنٌ|Auge|sy
+يَدٌ|Hand|dorë
+عِلْمٌ|Wissen|dije
+سَلَامٌ|Frieden|paqe
+مَسْجِدٌ|Moschee|xhami
+صَلَاةٌ|Gebet|namaz
+زَكَاةٌ|Zakat|zeqat
+صَوْمٌ|Fasten|agjërim
+شَهْرٌ|Monat|muaj
+قُرْآنٌ|Qur'an|Kuran
+فِيلٌ|Elefant|elefant
+سَمَكٌ|Fisch|peshk
+طَيْرٌ|Vögel|zogj
+ظِلٌّ|Schatten|hije
+غَيْبٌ|das Verborgene|e fshehta
+ذِكْرٌ|Gedenken|përmendje
+تَقْوَى|Gottesfurcht|devotshmëri
+هُدًى|Rechtleitung|udhëzim
+مُتَّقِينَ|Gottesfürchtige|të devotshëm
+أَكْبَرُ|größer|më i madh
+سُبْحَانَ|gepriesen sei|i lartësuar
+حَمْدٌ|Lob|falënderim
+شُكْرٌ|Dank|mirënjohje
+تَوْبَةٌ|Reue|pendim
+مُسْلِمٌ|Muslim|musliman
+إِسْلَامٌ|Islam|Islam
+إِيمَانٌ|Glaube|besim
+إِحْسَانٌ|Gutes tun|bamirësi
+يَتِيمٌ|Waise|jetim
+مِسْكِينٌ|Armer|i varfër
+أُمٌّ|Mutter|nënë
+وَلَدٌ|Kind|fëmijë
+زَوْجٌ|Ehepartner|bashkëshort
+بَيْتٌ|Haus|shtëpi
+طَعَامٌ|Essen|ushqim
+لَبَنٌ|Milch|qumësht
+عَسَلٌ|Honig|mjaltë
+تِينٌ|Feigen|fiq
+زَيْتُونٌ|Oliven|ullinj
+عِنَبٌ|Trauben|rrush
+نَخْلٌ|Palmen|hurma
+رُمَّانٌ|Granatäpfel|shegë
+فَاكِهَةٌ|Obst|fruta
+جَمَلٌ|Kamel|deve
+بَقَرَةٌ|Kuh|lopë
+غَنَمٌ|Schafe|dele
+كَلْبٌ|Hund|qen
+نَمْلٌ|Ameisen|milingona
+نَحْلٌ|Bienen|bletë
+عَنْكَبُوتٌ|Spinne|merimangë
+هُدْهُدٌ|Wiedehopf|pupëz
+غُرَابٌ|Rabe|korb
+`;
+const LI={};L.forEach((l,i)=>LI[l[0]]=i);Object.assign(LI,{'أ':0,'إ':0,'آ':0,'ة':2,'ى':27});
+function parseW(w){const t=[];for(const ch of w){const c=ch.charCodeAt(0);
+if(c>=0x64B&&c<=0x652){const x=t[t.length-1];if(!x)return null;if(c===0x651)x.sh=1;else if(c===0x652)x.v=3;else if(c<=0x64D){x.v=[0,2,1][c-0x64B];x.tw=1}else x.v=[0,2,1][c-0x64E];continue}
+const i=LI[ch];if(i===undefined)return null;t.push({ch,i,v:-1})}
+for(let k=0;k<t.length;k++){const x=t[k],p=t[k-1];if(x.ch==='آ'){x.v=0;x.md=1;continue}if(x.sh&&x.v<0)return null;if(x.v>=0)continue;
+if(!p)return null;if((x.ch==='ا'||x.ch==='ى')&&p.tw&&p.v===0)x.si=1;else if(((x.ch==='ا'||x.ch==='ى')&&p.v===0&&!p.tw)||(x.ch==='ي'&&p.v===1&&!p.tw)||(x.ch==='و'&&p.v===2&&!p.tw))x.lg=1;else return null}
+return t}
+const LG={e:'ā',a:'ā',i:'ī',u:'ū'};
+function rdW(t){const o=[];for(const x of t){if(x.si||x.dr)continue;const tr=x.i===0?'':x.ch==='ة'?'t':L[x.i][3];
+if(x.lg){const s=o[o.length-1];o[o.length-1]=s.slice(0,-1)+(LG[s.slice(-1)]||s.slice(-1));continue}
+if(x.md){o.push('ā');continue}
+if(x.v===3){if(o.length)o[o.length-1]+=tr;else o.push(tr);continue}
+if(x.sh&&o.length)o[o.length-1]+=tr;o.push(tr+(x.v===0?fa(x.i):x.v===1?'i':'u')+(x.tw?'n':''))}
+return o.join(' – ')}
+const WL=WD.trim().split('\n').map(r=>{const [a,de,al]=r.split('|'),t=parseW(a);return t&&{a,de,al,t,ix:[...new Set(t.map(x=>x.i))]}}).filter(Boolean);
+let WREC=[];
+function wrongW(t){const c=t.map(x=>({...x})),n=c.length;for(let g=0;g<20;g++){const k=Math.random()*n|0,x=c[k],r=Math.random();
+if(x.si||x.md)continue;
+if(x.lg){if(r<.6){x.lg=0;x.dr=1;return c}continue}
+if(x.sh&&r<.5){x.sh=0;return c}
+if(x.v===3){x.v=Math.random()*3|0;return c}
+if(r<.6){x.v=(x.v+1+(Math.random()*2|0))%3;return c}
+if(r<.8&&k>0&&!x.sh&&c[k-1].v>=0&&c[k-1].v<3&&!c[k-1].lg){x.sh=1;return c}
+const gr=groups.find(y=>y.includes(x.i));if(gr&&x.ch!=='ة'){x.i=rnd(gr.filter(y=>y!==x.i));return c}}
+return c}
+function makeWord(){const P=new Set(pool());const av=WL.filter(w=>w.ix.every(i=>P.has(i))&&!WREC.includes(w.a));if(!av.length)return makeChain();
+const w=rnd(av);WREC.push(w.a);if(WREC.length>12)WREC.shift();
+const ans=rdW(w.t),opts=new Set([ans]);let g=0;while(opts.size<4&&g++<120)opts.add(rdW(wrongW(w.t)));
+return{ask:_t("Wie liest man dieses Wort?","Si lexohet kjo fjalë?"),sub:_t("Ein echtes Wort. Fang rechts an.","Një fjalë e vërtetë. Fillo nga e djathta."),big:w.a,cls:'long',one:1,opts:shuffle([...opts]),ans,show:w.a,why:`${A(w.a)} = <b>${rl(ans)}</b><br>${_t("Bedeutung","Kuptimi")}: <b>${_t(w.de,w.al)}</b>`}}
 let WO;
-function makeQ(m){if(m==='mix')m=rnd(['letter','form','silbe','kette','tesh']);if(m==='kette')return makeChain();const i=rnd(pool()),l=L[i],li=i===0?1+(Math.random()*27|0):i,b=L[li];
+function makeQ(m){if(m==='mix')m=rnd(['letter','form','silbe','kette','tesh']);if(m==='kette')return makeWord();const i=rnd(pool()),l=L[i],li=i===0?1+(Math.random()*27|0):i,b=L[li];
 if(m==='tesh'){const k=Math.random()*3|0,vl=j=>j===0?fa(li):'eiu'[j];const tx=(j,d)=>'e'+(d?b[3]:'')+' – '+b[3]+vl(j),big='أَ'+b[0]+'ّ'+'َُِ'[k];
 return{ask:_t("Wie liest man das mit Teshdid?","Si lexohet kjo me Teshdid?"),sub:`${_t("Kleines w","Shenja w")} ${A('ـّ')} = ${_t("doppelt lesen","lexohet dyfish")}`,big,cls:'mid',opts:shuffle([tx(0,true),tx(1,true),tx(2,true),tx(k,false)]),ans:tx(k,true),show:big,why:_t("Teshdid: Buchstabe doppelt lesen. ","Teshdid: shkronja lexohet dyfish. ")+(k===1?_t("Strich direkt unter dem Teshdid = i.","Vijë menjëherë nën Teshdid = i."):whyV(li,k))}}
 if(m==='silbe'){const vt=(x,k)=>(x===0?'':L[x][3])+(k%3===0?fa(x):'eiu'[k%3])+(k>2?'n':''),v=Math.random()*6|0,big=i===0?['أَ','إِ','أُ','أً','إٍ','أٌ'][v]:l[0]+['َ','ِ','ُ','ًا','ٍ','ٌ'][v];
@@ -893,7 +1132,7 @@ L.forEach((l,i)=>{l[4]=al?ALS[i]:DES[i];l[7]=al?ALM[i]:DEM[i]});
 FN=al?['Vetëm','Fillim','Mes','Fund']:['Allein','Anfang','Mitte','Ende'];
 VS=al?['Zanore','Tenvin','Sukun','Teshdid','Gjatë']:['Vokale','Tenvin','Sukun','Teshdid','Lang'];
 WO=al?['','në fillim','në mes','në fund']:['','am Anfang','in der Mitte','am Ende'];
-MODES=[['letter',_t('Buchstaben finden','Gjej shkronjën'),_t('Wo ist der Buchstabe Be?','Ku është shkronja Be?'),'؟'],['form',_t('Formen erkennen','Njih format'),_t('So sehen Buchstaben im Wort aus','Kështu duken shkronjat në fjalë'),'ـبـ'],['silbe',_t('Buchstaben lesen','Lexo shkronjat'),_t('Mit Vokal und Tenvin: be, ben','Me zanore dhe Tenvin: be, ben'),'بَ'],['tesh','Teshdid',_t('Doppelte Buchstaben: be – eb','Shkronja të dyfishta: be – eb'),'بّ'],['kette',_t('Ketten lesen','Lexo vargje'),_t('4 bis 5 Buchstaben zusammen','4 deri 5 shkronja bashkë'),'بَتِثُ'],['mix',_t('Gemischt','Të përziera'),_t('Von allem etwas','Pak nga të gjitha'),'ا ب']];
+MODES=[['letter',_t('Buchstaben finden','Gjej shkronjën'),_t('Wo ist der Buchstabe Be?','Ku është shkronja Be?'),'؟'],['form',_t('Formen erkennen','Njih format'),_t('So sehen Buchstaben im Wort aus','Kështu duken shkronjat në fjalë'),'ـبـ'],['silbe',_t('Buchstaben lesen','Lexo shkronjat'),_t('Mit Vokal und Tenvin: be, ben','Me zanore dhe Tenvin: be, ben'),'بَ'],['tesh','Teshdid',_t('Doppelte Buchstaben: be – eb','Shkronja të dyfishta: be – eb'),'بّ'],['kette',_t('Wörter lesen','Lexo fjalë'),_t('Echte Wörter mit Bedeutung','Fjalë të vërteta me kuptim'),'خُبْزٌ'],['mix',_t('Gemischt','Të përziera'),_t('Von allem etwas','Pak nga të gjitha'),'ا ب']];
 document.querySelectorAll('[data-al]').forEach(e=>{if(e.dataset.de===undefined)e.dataset.de=e.innerHTML;e.innerHTML=al?e.dataset.al:e.dataset.de});
 document.querySelectorAll('.lng button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===S.lang));
 setTimeout(()=>$('#nav').classList.add('rdy'),300);setTheme();drawLetter();drawVowels();drawHome();drawRead();drawPray();stats();drawAyah()}
