@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Arabisch lesen lernen</title>
-<meta name="iqra-v" content="202612131154">
+<meta name="iqra-v" content="202612131155">
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-180.png">
 <meta name="theme-color" content="#0b2f3f"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Arabisch"><meta name="robots" content="noindex">
 <script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))</script>
@@ -1051,7 +1051,7 @@ let s=0;const ws=av.map(w=>{const n=rdW(w.t).split(' – ').length;s+=n*n*n;retu
 const ans=rdW(w.t),opts=new Set([ans]);let g=0;while(opts.size<4&&g++<120)opts.add(rdW(wrongW(w.t)));
 return{ask:_t("Wie liest man dieses Wort?","Si lexohet kjo fjalë?"),sub:_t("Ein echtes Wort. Fang rechts an.","Një fjalë e vërtetë. Fillo nga e djathta."),big:w.a,cls:'long',one:1,opts:shuffle([...opts]),ans,show:w.a,why:`${A(w.a)} = <b>${rl(ans)}</b><br>${_t("Bedeutung","Kuptimi")}: <b>${_t(w.de,w.al)}</b>`}}
 let WO;
-function makeQ(m){if(m==='mix')m=rnd(['letter','form','silbe','kette','tesh']);if(m==='kette')return makeWord();const i=rnd(pool()),l=L[i],li=i===0?1+(Math.random()*27|0):i,b=L[li];
+function makeQ(m){if(m==='mix')m=rnd(['letter','form','silbe','kette','tesh']);if(m==='kette')return makeChain();/* echte Wörter später wieder: makeWord() */const i=rnd(pool()),l=L[i],li=i===0?1+(Math.random()*27|0):i,b=L[li];
 if(m==='tesh'){const k=Math.random()*3|0,vl=j=>j===0?fa(li):'eiu'[j];const tx=(j,d)=>'e'+(d?b[3]:'')+' – '+b[3]+vl(j),big='أَ'+b[0]+(k===1?'ِ͏ّ':'ّ'+'َُِ'[k]);
 return{ask:_t("Wie liest man das mit Teshdid?","Si lexohet kjo me Teshdid?"),sub:`${_t("Kleines w","Shenja w")} ${A('ـّ')} = ${_t("doppelt lesen","lexohet dyfish")}`,big,cls:'mid',opts:shuffle([tx(0,true),tx(1,true),tx(2,true),tx(k,false)]),ans:tx(k,true),show:big,why:_t("Teshdid: Buchstabe doppelt lesen. ","Teshdid: shkronja lexohet dyfish. ")+(k===1?_t("Strich direkt unter dem Teshdid = i.","Vijë menjëherë nën Teshdid = i."):whyV(li,k))}}
 if(m==='silbe'){const vt=(x,k)=>(x===0?'':L[x][3])+(k%3===0?fa(x):'eiu'[k%3])+(k>2?'n':''),v=Math.random()*6|0,big=i===0?['أَ','إِ','أُ','أً','إٍ','أٌ'][v]:l[0]+['َ','ِ','ُ','ًا','ٍ','ٌ'][v];
@@ -1241,7 +1241,7 @@ L.forEach((l,i)=>{l[4]=al?ALS[i]:DES[i];l[7]=al?ALM[i]:DEM[i]});
 FN=al?['Vetëm','Fillim','Mes','Fund']:['Allein','Anfang','Mitte','Ende'];
 VS=al?['Zanore','Tenvin','Sukun','Teshdid','Gjatë']:['Vokale','Tenvin','Sukun','Teshdid','Lang'];
 WO=al?['','në fillim','në mes','në fund']:['','am Anfang','in der Mitte','am Ende'];
-MODES=[['letter',_t('Buchstaben finden','Gjej shkronjën'),_t('Wo ist der Buchstabe Be?','Ku është shkronja Be?'),'؟'],['form',_t('Formen erkennen','Njih format'),_t('So sehen Buchstaben im Wort aus','Kështu duken shkronjat në fjalë'),'ـبـ'],['silbe',_t('Buchstaben lesen','Lexo shkronjat'),_t('Mit Vokal und Tenvin: be, ben','Me zanore dhe Tenvin: be, ben'),'بَ'],['tesh','Teshdid',_t('Doppelte Buchstaben: be – eb','Shkronja të dyfishta: be – eb'),'بّ'],['kette',_t('Wörter lesen','Lexo fjalë'),_t('Echte Wörter mit Bedeutung','Fjalë të vërteta me kuptim'),'خُبْزٌ'],['mix',_t('Gemischt','Të përziera'),_t('Von allem etwas','Pak nga të gjitha'),'ا ب']];
+MODES=[['letter',_t('Buchstaben finden','Gjej shkronjën'),_t('Wo ist der Buchstabe Be?','Ku është shkronja Be?'),'؟'],['form',_t('Formen erkennen','Njih format'),_t('So sehen Buchstaben im Wort aus','Kështu duken shkronjat në fjalë'),'ـبـ'],['silbe',_t('Buchstaben lesen','Lexo shkronjat'),_t('Mit Vokal und Tenvin: be, ben','Me zanore dhe Tenvin: be, ben'),'بَ'],['tesh','Teshdid',_t('Doppelte Buchstaben: be – eb','Shkronja të dyfishta: be – eb'),'بّ'],['kette',_t('Ketten lesen','Lexo vargje'),_t('4 bis 5 Buchstaben zusammen','4 deri 5 shkronja bashkë'),'بَتِثُ'],['mix',_t('Gemischt','Të përziera'),_t('Von allem etwas','Pak nga të gjitha'),'ا ب']];
 document.querySelectorAll('[data-al]').forEach(e=>{if(e.dataset.de===undefined)e.dataset.de=e.innerHTML;e.innerHTML=al?e.dataset.al:e.dataset.de});
 document.querySelectorAll('.lng button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===S.lang));
 setTimeout(()=>$('#nav').classList.add('rdy'),300);setTheme();drawLetter();drawVowels();drawHome();drawRead();drawPray();stats();drawAyah()}
