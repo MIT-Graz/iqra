@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Arabisch lesen lernen</title>
-<meta name="iqra-v" content="202612131208">
+<meta name="iqra-v" content="202612131210">
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-180.png">
 <meta name="theme-color" content="#0b2f3f"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Arabisch"><meta name="robots" content="noindex">
 <script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))</script>
@@ -404,6 +404,10 @@ body:not(#x):not([data-v=buchstaben]) .scene{transform:translateX(26%)}
 /* Gelernt: Gold mit Stern */
 .lb.got{background:light-dark(#fff3d6,#3a2f12);border-color:var(--sun)}
 .lb.got::after{content:"★";color:var(--sun);font-size:16px}
+
+/* Anhören-Knöpfe ausgeblendet (13.12.2026) */
+#bSay,#bEx{display:none!important}
+#bGot{flex:1 1 100%;width:100%}
 </style>
 </head>
 <body>
@@ -558,7 +562,8 @@ const ind=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
 let tt=0;const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),5200)};
 let voice=null;const pick=()=>{try{voice=speechSynthesis.getVoices().find(v=>/^ar/i.test(v.lang))||null}catch(e){}};
 if('speechSynthesis' in window){pick();speechSynthesis.onvoiceschanged=pick}
-const say=txt=>{try{if(!('speechSynthesis' in window))throw 0;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(txt);u.lang='ar-SA';if(voice)u.voice=voice;u.rate=.7;speechSynthesis.speak(u);if(!voice)toast(_t("Keine arabische Stimme gefunden. Unter Windows: Einstellungen › Zeit und Sprache › Sprache › Arabisch hinzufügen (mit Sprachausgabe).","Nuk u gjet zë arabisht. Në Windows: Cilësimet › Koha dhe gjuha › Gjuha › Shto arabishten (me zë)."))}catch(e){toast(_t("Die Sprachausgabe wird hier leider nicht unterstützt.","Leximi me zë nuk funksionon këtu."))}};
+const noVoice=()=>{if(window.__nv)return;window.__nv=1;const ua=navigator.userAgent,A=/Android/i.test(ua),I=/iPhone|iPad|Mac OS/i.test(ua)&&'ontouchend' in document;toast(A?_t("Keine arabische Stimme am Handy. Einstellungen öffnen › oben „Text-in-Sprache“ suchen › Google-Sprachausgabe › Sprache: Arabisch installieren.","Nuk ka zë arabisht në telefon. Hap Cilësimet › kërko lart „Text-to-speech“ › Google › instalo gjuhën arabe."):I?_t("Keine arabische Stimme. Einstellungen › Bedienungshilfen › Gesprochene Inhalte › Stimmen › Arabisch laden.","Nuk ka zë arabisht. Cilësimet › Qasshmëria › Përmbajtja e folur › Zërat › shkarko arabishten."):_t("Keine arabische Stimme gefunden. Unter Windows: Einstellungen › Zeit und Sprache › Sprache › Arabisch hinzufügen (mit Sprachausgabe).","Nuk u gjet zë arabisht. Në Windows: Cilësimet › Koha dhe gjuha › Gjuha › Shto arabishten (me zë)."))};
+const say=txt=>{try{if(!('speechSynthesis' in window))throw 0;speechSynthesis.cancel();if(!voice)pick();const u=new SpeechSynthesisUtterance(txt);u.lang='ar-SA';if(voice)u.voice=voice;u.rate=.7;let st=0;u.onstart=()=>st=1;u.onerror=e=>{if(e.error!=='interrupted'&&e.error!=='canceled')noVoice()};speechSynthesis.speak(u);if(!voice)setTimeout(()=>{if(!st&&!speechSynthesis.speaking)noVoice()},1800)}catch(e){toast(_t("Die Sprachausgabe wird hier leider nicht unterstützt.","Leximi me zë nuk funksionon këtu."))}};
 
 function stats(){const nx=L.map((_,i)=>i).filter(i=>!S.learned.includes(i)).slice(0,2);$('#bn').innerHTML=nx.length?`<div class="bn"><p>${_t("Als Nächstes lernst du","Tani mëson")}</p><div class="bt">${nx.map(i=>`<button data-i="${i}"><span class="ar">${L[i][0]}</span><b>${L[i][1]}</b></button>`).join('')}</div></div>`:'<div class="bn"><p>'+_t("Geschafft! Du hast alle 28 Buchstaben gelernt.","Bravo! I mësove të 28 shkronjat.")+'</p></div>';const n=S.learned.length;$('#stL').textContent=n+' / 28';$('#stM').style.width=(n/28*100)+'%';drawWeek();centerInk()}
 
