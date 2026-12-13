@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Arabisch lesen lernen</title>
-<meta name="iqra-v" content="202612120030">
+<meta name="iqra-v" content="202612131101">
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-180.png">
 <meta name="theme-color" content="#0b2f3f"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Arabisch"><meta name="robots" content="noindex">
 <script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))</script>
@@ -693,13 +693,13 @@ const A=s=>`<span class="ar">${s}</span>`;
 const whyL=i=>{const g=groups.find(x=>x.includes(i));return g?_t("Achte auf die Punkte: ","Shiko pikat: ")+g.map(k=>`<span class="zn">${A(L[k][0])} ${L[k][1]}</span>`).join(' '):`<span class="zn">${A(L[i][0])} ${L[i][1]}</span>`};
 const whyV=(i,k)=>[_t("Strich oben = ","Vijë sipër = ")+fa(i)+(HV.has(i)?_t(" (schwerer Buchstabe)"," (shkronjë e rëndë)"):''),_t("Strich unten = i","Vijë poshtë = i"),_t("Kleines We oben = u","We e vogël sipër = u"),_t("Strich oben und danach Elif = langes a","Vijë sipër dhe pastaj Elif = a e gjatë"),_t("Strich unten und danach Je = langes i","Vijë poshtë dhe pastaj Je = i e gjatë"),_t("Kleines We oben und danach We = langes u","We e vogël sipër dhe pastaj We = u e gjatë")][k]+'.';
 function makeChain(){let p=pool().filter(i=>i>0);if(p.length<3)p=L.map((_,i)=>i).filter(i=>i>0);const n=4+(Math.random()*2|0);
-// v: 0-2 kurzer Vokal, 3 Sukun, 4 Tanwin (Art in x[2])
+// v: 0-2 kurzer Vokal, 3 Sukun, 4 Tanwin (Art in x[2]), 5 Teshdid (Vokal in x[2])
 const V=['َ','ِ','ُ','ْ'],VT=['e','i','u'],TW=['ً','ٍ','ٌ'],TT=['en','in','un'];
-const ar=s=>s.map(x=>L[x[0]][0]+(x[1]===4?TW[x[2]]+(x[2]===0?'ا':''):V[x[1]])).join('');
-const rd=s=>{const o=[];s.forEach(x=>{const t=L[x[0]][3];if(x[1]===3&&o.length)o[o.length-1]+=t;else o.push(t+(x[1]===4?(x[2]===0?fa(x[0])+'n':TT[x[2]]):(x[1]===0?fa(x[0]):VT[x[1]])))});return o.join(' – ')};
-const right=[];for(let k=0;k<n;k++){const r=Math.random();let v=Math.random()*3|0;if(k===n-1&&r<.35)v=4;else if(k>0&&right[k-1][1]!==3&&r<.3)v=3;right.push([rnd(p),v,Math.random()*3|0])}
+const ar=s=>s.map(x=>L[x[0]][0]+(x[1]===5?'ّ'+V[x[2]]:x[1]===4?TW[x[2]]+(x[2]===0?'ا':''):V[x[1]])).join('');
+const rd=s=>{const o=[];s.forEach(x=>{const t=L[x[0]][3];if(x[1]===5){if(o.length)o[o.length-1]+=t;o.push(t+(x[2]===0?fa(x[0]):VT[x[2]]));return}if(x[1]===3&&o.length)o[o.length-1]+=t;else o.push(t+(x[1]===4?(x[2]===0?fa(x[0])+'n':TT[x[2]]):(x[1]===0?fa(x[0]):VT[x[1]])))});return o.join(' – ')};
+const right=[];for(let k=0;k<n;k++){const r=Math.random();let v=Math.random()*3|0;if(k===n-1&&r<.35)v=4;else if(k>0&&right[k-1][1]!==3&&r<.3)v=3;else if(k>0&&right[k-1][1]<3&&r<.5&&!right.some(x=>x[1]===5))v=5;right.push([rnd(p),v,Math.random()*3|0])}
 const opts=new Set([rd(right)]);let g=0;
-while(opts.size<4&&g++<80){const c=right.map(x=>x.slice());const k=Math.random()*n|0;if(Math.random()<.55){if(c[k][1]===4)c[k][2]=(c[k][2]+1+(Math.random()*2|0))%3;else if(c[k][1]===3)c[k][1]=Math.random()*3|0;else c[k][1]=(c[k][1]+1+(Math.random()*2|0))%3}else{const gr=groups.find(x=>x.includes(c[k][0]));c[k][0]=gr?rnd(gr.filter(x=>x!==c[k][0])):rnd(p.filter(x=>x!==c[k][0]))}opts.add(rd(c))}
+while(opts.size<4&&g++<80){const c=right.map(x=>x.slice());const k=Math.random()*n|0;if(Math.random()<.55){if(c[k][1]===5){if(Math.random()<.5)c[k][1]=c[k][2];else c[k][2]=(c[k][2]+1+(Math.random()*2|0))%3}else if(c[k][1]===4)c[k][2]=(c[k][2]+1+(Math.random()*2|0))%3;else if(c[k][1]===3)c[k][1]=Math.random()*3|0;else c[k][1]=(c[k][1]+1+(Math.random()*2|0))%3}else{const gr=groups.find(x=>x.includes(c[k][0]));c[k][0]=gr?rnd(gr.filter(x=>x!==c[k][0])):rnd(p.filter(x=>x!==c[k][0]))}opts.add(rd(c))}
 const f=right[0];
 return{ask:_t("Wie liest man das?","Si lexohet kjo?"),sub:_t("Fang rechts an, Buchstabe für Buchstabe.","Fillo nga e djathta, shkronjë pas shkronje."),big:ar(right),cls:'long',one:1,opts:shuffle([...opts]),ans:rd(right),show:ar(right),why:`${_t("Ganz rechts steht zuerst","Krejt djathtas është e para")} ${A(L[f[0]][0]+V[f[1]])} = <b>${rd([f])}</b>. ${_t("Dann geht es nach links weiter.","Pastaj vazhdon majtas.")}`}}
 let WO;
