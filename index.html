@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Arabisch lesen lernen</title>
-<meta name="iqra-v" content="202612131134">
+<meta name="iqra-v" content="202612131154">
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-180.png">
 <meta name="theme-color" content="#0b2f3f"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Arabisch"><meta name="robots" content="noindex">
 <script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))</script>
@@ -400,6 +400,10 @@ body:not(#x):not([data-v=buchstaben]) header.top::after{position:absolute;left:1
 body[data-v=vokale] header.top::after{content:'Vokale'}body[data-v=quiz] header.top::after{content:'Quiz'}body[data-v=lesen] header.top::after{content:'Suren'}body[data-v=gebet] header.top::after{content:'Gebet'}
 :lang(sq) body[data-v=vokale] header.top::after{content:'Zanoret'}:lang(sq) body[data-v=quiz] header.top::after{content:'Kuizi'}:lang(sq) body[data-v=lesen] header.top::after{content:'Suret'}:lang(sq) body[data-v=gebet] header.top::after{content:'Namazi'}
 body:not(#x):not([data-v=buchstaben]) .scene{transform:translateX(26%)}
+
+/* Gelernt: Gold mit Stern */
+.lb.got{background:light-dark(#fff3d6,#3a2f12);border-color:var(--sun)}
+.lb.got::after{content:"★";color:var(--sun);font-size:16px}
 </style>
 </head>
 <body>
