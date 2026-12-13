@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Arabisch lesen lernen</title>
-<meta name="iqra-v" content="202612131115">
+<meta name="iqra-v" content="202612131117">
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-180.png">
 <meta name="theme-color" content="#0b2f3f"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Arabisch"><meta name="robots" content="noindex">
 <script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))</script>
@@ -926,7 +926,7 @@ if(x.md){o.push('ā');continue}
 if(x.v===3){if(o.length)o[o.length-1]+=tr;else o.push(tr);continue}
 if(x.sh&&o.length)o[o.length-1]+=tr;o.push(tr+(x.v===0?fa(x.i):x.v===1?'i':'u')+(x.tw?'n':''))}
 return o.join(' – ')}
-const WL=WD.trim().split('\n').map(r=>{const [a,de,al]=r.split('|'),t=parseW(a);return t&&{a,de,al,t,ix:[...new Set(t.map(x=>x.i))]}}).filter(Boolean);
+const WL=WD.trim().split('\n').map(r=>{const [a,de,al]=r.split('|'),t=parseW(a);return t&&{a,de,al,t,ix:[...new Set(t.map(x=>x.i))]}}).filter(w=>w&&!w.t.some(x=>x.lg||x.md));
 let WREC=[];
 function wrongW(t){const c=t.map(x=>({...x})),n=c.length;for(let g=0;g<20;g++){const k=Math.random()*n|0,x=c[k],r=Math.random();
 if(x.si||x.md)continue;
