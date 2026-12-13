@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Arabisch lesen lernen</title>
-<meta name="iqra-v" content="202612131121">
+<meta name="iqra-v" content="202612131124">
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-180.png">
 <meta name="theme-color" content="#0b2f3f"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Arabisch"><meta name="robots" content="noindex">
 <script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))</script>
@@ -671,7 +671,7 @@ if(k===1)return{h:_t("Zeichen doppelt = n dazu","Shenja dyfish = shtohet n"),r:[
 if(k===4)return{h:_t("Danach kommt ا ي و = lang ziehen","Pas saj vjen ا ي و = zgjate zërin"),r:[[E?'آ':c+'َا',t+'ā',E?_t("Elif mit Welle = langes a","Elif me valë = a e gjatë"):_t("Elif danach = langes a","Pastaj Elif = a e gjatë")],[E?'إِي':c+'ِي',t+'ī',_t("Je danach = langes i","Pastaj Je = i e gjatë")],[E?'أُو':c+'ُو',t+'ū',_t("We danach = langes u","Pastaj We = u e gjatë")]]};
 if(E)return{h:k===2?_t("Kleiner Kreis = kein Vokal","Rreth i vogël = pa zanore"):_t("Kleines w = Buchstabe doppelt","Shenja w = shkronja dyfish"),r:null};
 if(k===2)return{h:_t("Kleiner Kreis = kein Vokal, hier stoppst du","Rreth i vogël = pa zanore, këtu ndalesh"),r:[['أَ'+c+'ْ','e'+t,_t("e, dann ","e, pastaj ")+t],['إِ'+c+'ْ','i'+t,_t("i, dann ","i, pastaj ")+t],['أُ'+c+'ْ','u'+t,_t("u, dann ","u, pastaj ")+t]]};
-return{h:_t("Kleines w = Buchstabe doppelt","Shenja w = shkronja dyfish"),r:[['أَ'+c+'َّ','e'+t+' – '+t+f,_t("Strich über dem w = ","Vijë mbi w = ")+f],['أَ'+c+'ِّ','e'+t+' – '+t+'i',_t("Strich unter dem w = i","Vijë nën w = i")],['أَ'+c+'ُّ','e'+t+' – '+t+'u',_t("We über dem w = u","We mbi w = u")]]}}
+return{h:_t("Kleines w = Buchstabe doppelt","Shenja w = shkronja dyfish"),r:[['أَ'+c+'َّ','e'+t+' – '+t+f,_t("Strich über dem w = ","Vijë mbi w = ")+f],['أَ'+c+'ِّ','e'+t+' – '+t+'i',_t("Strich unter dem Buchstaben = i","Vijë nën shkronjë = i")],['أَ'+c+'ُّ','e'+t+' – '+t+'u',_t("We über dem w = u","We mbi w = u")]]}}
 function drawVowels(){const k=S.vstep||0,i=S.vsel,l=L[i],x=vStep(k,i),last=k===VS.length-1;
 $('#vo').innerHTML=`<div class="vt" role="group" aria-label="${_t("Schritt","Hapi")}">${VS.map((n,j)=>`<button data-k="${j}" aria-pressed="${j===k}"><i>${j+1}</i>${n}</button>`).join('')}</div>
 <h2 class="vh">${x.h.replace('ا ي و','<span class="ar">ا ي و</span>')}</h2>
