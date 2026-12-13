@@ -1,5 +1,5 @@
-// Speichert die App, damit sie auch ohne Internet laeuft
-const C='arabisch-1',FILES=['./','manifest.webmanifest','icon-192.png','icon-512.png'];
+﻿// Speichert die App, damit sie auch ohne Internet laeuft
+const C='arabisch-2',FILES=['./','manifest.webmanifest','icon-192.png','icon-512.png'];
 async function fonts(c){try{const h=await(await fetch('./')).text(),m=h.match(/href="(https:\/\/fonts\.googleapis\.com\/css2[^"]+)"/);if(!m)return;
 const u=m[1].replace(/&amp;/g,'&'),r=await fetch(u,{mode:'cors'}),t=await r.clone().text();await c.put(u,r);
 await Promise.allSettled([...t.matchAll(/url\((https:[^)]+)\)/g)].map(x=>c.add(x[1])))}catch(e){}}
