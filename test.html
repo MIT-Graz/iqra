@@ -1024,6 +1024,51 @@ const WD=`
 مُبَشِ͏ّرٌ|Freudenbote|përgëzues
 مُذَكِ͏ّرٌ|Ermahner|këshillues
 مُصَيْطِرٌ|Aufseher|mbikëqyrës
+سَجَدْتُ|ich warf mich nieder|u përula në sexhde
+سَبَحَ|er schwamm|notoi
+سِحْرٌ|Zauberei|magji
+سَبْتٌ|Samstag|e shtunë
+سَدٌّ|Damm|digë
+سِرٌّ|Geheimnis|sekret
+سَحَبَ|er zog|tërhoqi
+سَجْدَةٌ|Niederwerfung|sexhde
+شَرَحَ|er erklärte|shpjegoi
+شَرْحٌ|Erklärung|shpjegim
+شَجَرٌ|Bäume|pemë
+شَرِبَ|er trank|piu
+شَرِبْتُ|ich trank|piva
+شَدَّ|er zog fest|shtrëngoi
+حَشَرَ|er versammelte|tuboi
+صَدْرٌ|Brust|gjoks
+صَبَرْتُ|ich war geduldig|durova
+صَحِبَ|er begleitete|shoqëroi
+صَرَخَ|er schrie|bërtiti
+صَرْخَةٌ|Schrei|britmë
+صَخْرَةٌ|Felsen|shkëmb
+ضَرَبَ|er schlug|goditi
+ضَرَبْتُ|ich schlug|godita
+ضَرَرٌ|Schaden|dëm
+حَضَرَ|er war anwesend|ishte i pranishëm
+حَضَرْتُ|ich war anwesend|isha i pranishëm
+أَحْضَرَ|er brachte|solli
+حَصَدَ|er erntete|korri
+حَسَدٌ|Neid|smirë
+حَسَدَ|er beneidete|pati smirë
+حَرَسَ|er bewachte|ruajti
+حَبَسَ|er sperrte ein|mbylli
+جَسَدٌ|Körper|trup
+جِسْرٌ|Brücke|urë
+خَسِرَ|er verlor|humbi
+بَشَرٌ|Menschen|njerëz
+بَصَرٌ|Sehkraft|të parit
+رَصَدَ|er beobachtete|vëzhgoi
+رَشَدٌ|rechter Weg|udhë e drejtë
+دَرَسَ|er lernte|mësoi
+دَرْسٌ|Lektion|mësim
+دَرَسْتُ|ich lernte|mësova
+دَرَّسَ|er unterrichtete|dha mësim
+خَدَشَ|er kratzte|gërvishti
+أَسَدٌ|Löwe|luan
 `;
 const LI={};L.forEach((l,i)=>LI[l[0]]=i);Object.assign(LI,{'أ':0,'إ':0,'آ':0,'ة':2,'ى':27});
 function parseW(w){const t=[];for(const ch of w){const c=ch.charCodeAt(0);if(c===0x34F)continue;
@@ -1055,7 +1100,7 @@ let s=0;const ws=av.map(w=>{const n=rdW(w.t).split(' – ').length;s+=n*n*n;retu
 const ans=rdW(w.t),opts=new Set([ans]);let g=0;while(opts.size<4&&g++<120)opts.add(rdW(wrongW(w.t)));
 return{ask:_t("Wie liest man dieses Wort?","Si lexohet kjo fjalë?"),sub:_t("Ein echtes Wort. Fang rechts an.","Një fjalë e vërtetë. Fillo nga e djathta."),big:w.a,cls:'long',one:1,opts:shuffle([...opts]),ans,show:w.a,why:`${A(w.a)} = <b>${rl(ans)}</b><br>${_t("Bedeutung","Kuptimi")}: <b>${_t(w.de,w.al)}</b>`}}
 let WO;
-function makeQ(m){if(m==='mix')m=rnd(['letter','form','silbe','kette','tesh']);if(m==='kette')return makeChain();/* echte Wörter später wieder: makeWord() */const i=rnd(pool()),l=L[i],li=i===0?1+(Math.random()*27|0):i,b=L[li];
+function makeQ(m){if(m==='mix')m=rnd(['letter','form','silbe','kette','tesh']);if(m==='kette')return makeWord();/* echte Wörter später wieder: makeWord() */const i=rnd(pool()),l=L[i],li=i===0?1+(Math.random()*27|0):i,b=L[li];
 if(m==='tesh'){const k=Math.random()*3|0,vl=j=>j===0?fa(li):'eiu'[j];const tx=(j,d)=>'e'+(d?b[3]:'')+' – '+b[3]+vl(j),big='أَ'+b[0]+(k===1?'ِ͏ّ':'ّ'+'َُِ'[k]);
 return{ask:_t("Wie liest man das mit Teshdid?","Si lexohet kjo me Teshdid?"),sub:`${_t("Kleines w","Shenja w")} ${A('ـّ')} = ${_t("doppelt lesen","lexohet dyfish")}`,big,cls:'mid',opts:shuffle([tx(0,true),tx(1,true),tx(2,true),tx(k,false)]),ans:tx(k,true),show:big,why:_t("Teshdid: Buchstabe doppelt lesen. ","Teshdid: shkronja lexohet dyfish. ")+(k===1?_t("Strich direkt unter dem Teshdid = i.","Vijë menjëherë nën Teshdid = i."):whyV(li,k))}}
 if(m==='silbe'){const vt=(x,k)=>(x===0?'':L[x][3])+(k%3===0?fa(x):'eiu'[k%3])+(k>2?'n':''),v=Math.random()*6|0,big=i===0?['أَ','إِ','أُ','أً','إٍ','أٌ'][v]:l[0]+['َ','ِ','ُ','ًا','ٍ','ٌ'][v];
@@ -1245,7 +1290,7 @@ L.forEach((l,i)=>{l[4]=al?ALS[i]:DES[i];l[7]=al?ALM[i]:DEM[i]});
 FN=al?['Vetëm','Fillim','Mes','Fund']:['Allein','Anfang','Mitte','Ende'];
 VS=al?['Zanore','Tenvin','Sukun','Teshdid','Gjatë']:['Vokale','Tenvin','Sukun','Teshdid','Lang'];
 WO=al?['','në fillim','në mes','në fund']:['','am Anfang','in der Mitte','am Ende'];
-MODES=[['letter',_t('Buchstaben finden','Gjej shkronjën'),_t('Wo ist der Buchstabe Be?','Ku është shkronja Be?'),'؟'],['form',_t('Formen erkennen','Njih format'),_t('So sehen Buchstaben im Wort aus','Kështu duken shkronjat në fjalë'),'ـبـ'],['silbe',_t('Buchstaben lesen','Lexo shkronjat'),_t('Mit Vokal und Tenvin: be, ben','Me zanore dhe Tenvin: be, ben'),'بَ'],['tesh','Teshdid',_t('Doppelte Buchstaben: be – eb','Shkronja të dyfishta: be – eb'),'بّ'],['kette',_t('Ketten lesen','Lexo vargje'),_t('5 bis 6 Buchstaben zusammen','5 deri 6 shkronja bashkë'),'بَتِثُ'],['mix',_t('Gemischt','Të përziera'),_t('Von allem etwas','Pak nga të gjitha'),'ا ب']];
+MODES=[['letter',_t('Buchstaben finden','Gjej shkronjën'),_t('Wo ist der Buchstabe Be?','Ku është shkronja Be?'),'؟'],['form',_t('Formen erkennen','Njih format'),_t('So sehen Buchstaben im Wort aus','Kështu duken shkronjat në fjalë'),'ـبـ'],['silbe',_t('Buchstaben lesen','Lexo shkronjat'),_t('Mit Vokal und Tenvin: be, ben','Me zanore dhe Tenvin: be, ben'),'بَ'],['tesh','Teshdid',_t('Doppelte Buchstaben: be – eb','Shkronja të dyfishta: be – eb'),'بّ'],['kette',_t('Ketten lesen','Lexo vargje'),_t('Echte Wörter mit Bedeutung','Fjalë të vërteta me kuptim'),'بَتِثُ'],['mix',_t('Gemischt','Të përziera'),_t('Von allem etwas','Pak nga të gjitha'),'ا ب']];
 document.querySelectorAll('[data-al]').forEach(e=>{if(e.dataset.de===undefined)e.dataset.de=e.innerHTML;e.innerHTML=al?e.dataset.al:e.dataset.de});
 document.querySelectorAll('.lng button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===S.lang));
 setTimeout(()=>$('#nav').classList.add('rdy'),300);setTheme();drawLetter();drawVowels();drawHome();drawRead();drawPray();stats();drawAyah()}
@@ -1282,11 +1327,10 @@ function readName(){const v=($('#onName')||{}).value;if(v!==undefined){S.oname=v
 
 // ---------- Menue ----------
 function menu(){stop();Q=null;gset=false;runMode(false);box().innerHTML=top(_t("Online-Quiz","Kuiz online"))+
-`<p class="lead">${_t("Jeder spielt zuhause auf dem eigenen Handy. Alle sehen gleichzeitig dieselbe Frage.","Secili luan në shtëpi me telefonin e vet. Të gjithë shohin njëkohësisht të njëjtën pyetje.")}</p>${nameField()}
+`<p class="lead">${_t("Live in Echtzeit: alle sehen dieselbe Frage.","Live në kohë reale: të gjithë shohin të njëjtën pyetje.")}</p>${nameField()}
 <button class="zgo" data-on="host" style="margin-top:16px">${_t("Quiz erstellen","Krijo kuiz")}</button>
 <h3 class="zh" style="margin-top:22px">${_t("Oder mit Code beitreten","Ose hyr me code")}</h3><div class="gp"><input id="onCode" type="text" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="${_t("Code, z. B. 4827","Code, p.sh. 4827")}"></div>
-<button class="zalt" data-on="join" style="margin-top:10px">${_t("Quiz beitreten","Bashkohu në kuiz")}</button>
-<p class="zsub" style="margin-top:18px">${_t("Alle brauchen Internet. Übertragen werden nur Namen und Antworten.","Të gjithë duhet të kenë internet. Dërgohen vetëm emrat dhe përgjigjet.")}</p>`;scrollTo(0,0)}
+<button class="zalt" data-on="join" style="margin-top:10px;background:var(--tile);border-color:var(--tile);color:#fff">${_t("Quiz beitreten","Bashkohu në kuiz")}</button>`;scrollTo(0,0)}
 
 // ---------- Spielleiter ----------
 async function host(){const me=readName();if(!me){toast(_t("Bitte zuerst deinen Namen eingeben.","Shkruaj së pari emrin."));return}
