@@ -1370,7 +1370,7 @@ function pubO(o,topic,m,retain){if(!o||!o.cl)return;o.qp=o.qp.then(()=>m===null?
 const pub=(t,m,r)=>pubO(O,t,m,r);
 function conn(url,opts){return new Promise((ok,no)=>{let c;try{c=mqtt.connect(url,{keepalive:20,reconnectPeriod:2000,connectTimeout:6000,clean:true,...opts})}catch(e){no();return}const t=setTimeout(()=>{try{c.end(true)}catch(e){}no()},7000);c.once('connect',()=>{clearTimeout(t);ok(c)});c.on('error',()=>{})})}
 function runMode(on){document.body.classList.toggle('run',on);document.body.classList.toggle('grp',on)}
-function stop(){if(!O)return;const o=O;O=null;clearInterval(o.tm);runMode(false);try{if(o.host){Object.keys(o.conns||{}).forEach(id=>pubO(o,o.T+'/c/'+id,{t:'gone'}));pubO(o,o.T+'/p',null,true)}else if(o.id)pubO(o,o.T+'/h',{t:'bye',from:o.id});o.qp.then(()=>{try{o.cl.end()}catch(e){}})}catch(e){}}
+function stop(){if(!O)return;const o=O;O=null;clearInterval(o.tm);clearInterval(o.hb);clearInterval(o.jt);runMode(false);try{if(o.host){Object.keys(o.conns||{}).forEach(id=>pubO(o,o.T+'/c/'+id,{t:'gone'}));}else if(o.id)pubO(o,o.T+'/h',{t:'bye',from:o.id});o.qp.then(()=>{try{o.cl&&o.cl.end()}catch(e){}(o.all||[]).forEach(x=>{try{x.end(true)}catch(e){}})})}catch(e){}}
 function top(t){return`<div class="ztop"><button class="zx" data-on="leave" aria-label="${_t("Quiz verlassen","Dil nga kuizi")}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><b class="rt">${t}</b></div>`}
 function wait(msg){box().innerHTML=top(_t("Online-Quiz","Kuiz online"))+`<p class="lead" style="text-align:center;margin-top:40px">${msg}</p>`}
 const nm=()=>(S.oname||'').trim();
@@ -1388,14 +1388,11 @@ function menu(){stop();Q=null;gset=false;runMode(false);box().innerHTML=top(_t("
 async function host(){const me=readName();if(!me){toast(_t("Bitte zuerst deinen Namen eingeben.","Shkruaj së pari emrin."));return}
 wait(_t("Quiz wird erstellt …","Po krijohet kuizi …"));try{await loadMQ()}catch(e){wait(_t("Keine Verbindung zum Internet.","Nuk ka lidhje me internet."));return}
 for(let k=0;k<5;k++){const code=String(1000+Math.random()*9000|0),key=await keyFor(code),T=NS+code;let cl=null;
-for(const u of BR){try{cl=await conn(u,{will:{topic:T+'/p',payload:new Uint8Array(0),qos:1,retain:true}});break}catch(e){}}
+for(const u of BR){try{cl=await conn(u,{});break}catch(e){}}
 if(!cl){wait(_t("Keine Verbindung zum Internet.","Nuk ka lidhje me internet."));return}
-const taken=await new Promise(r=>{let f=0;const h=(t,m)=>{if(t===T+'/p'&&m.length)f=1};cl.on('message',h);cl.subscribe(T+'/p',()=>setTimeout(()=>{cl.off('message',h);cl.unsubscribe(T+'/p');r(f)},1200))});
-if(taken){try{cl.end(true)}catch(e){}continue}
 O={host:1,cl,key,code,T,qp:Promise.resolve(),conns:{},players:[{id:'h',n:me,s:0}],m:(gcfg().m||'mix'),n:10,i:-1,ans:{}};const o=O;
 cl.on('message',async(t,m)=>{if(O!==o||t!==T+'/h')return;const d=await dec(key,m);if(!d||!d.from||O!==o)return;if(d.t==='bye')gone(d.from);else hostData(fc(d.from),d)});
-cl.on('connect',()=>{if(O===o)pub(T+'/p',{on:1},true)});
-cl.subscribe(T+'/h');pub(T+'/p',{on:1},true);lobby();return}
+cl.subscribe(T+'/h');lobby();return}
 wait(_t("Quiz konnte nicht erstellt werden. Bitte nochmal versuchen.","Kuizi nuk u krijua. Provo përsëri."))}
 const fc=id=>O.conns[id]||{peer:id,send:m=>pub(O.T+'/c/'+id,m)};
 function gone(id){const p=O.players.find(x=>x.id===id);if(!p)return;if(O.i<0){O.players=O.players.filter(x=>x!==p);delete O.conns[id];lobby()}else{p.off=1;checkAll()}}
@@ -1423,18 +1420,17 @@ O.rev={ans:q.ans,picks,p:pl(),last:O.i===O.n-1};bcast({t:'rev',...O.rev});showRe
 // ---------- Mitspieler ----------
 async function join(){const me=readName(),code=(($('#onCode')||{}).value||'').replace(/\D/g,'');
 if(!me){toast(_t("Bitte zuerst deinen Namen eingeben.","Shkruaj së pari emrin."));return}if(code.length!==4){toast(_t("Bitte den 4-stelligen Code eingeben.","Shkruaj code me 4 shifra."));return}
-wait(_t("Suche Quiz ","Po kërkoj kuizin ")+code+' …');try{await loadMQ()}catch(e){wait(_t("Keine Verbindung zum Internet.","Nuk ka lidhje me internet."));return}
+wait(_t("Suche Quiz ","Po kërkoj kuizin ")+code+' …<br><small>'+_t("Der Ersteller muss Iqra offen haben.","Krijuesi duhet ta ketë Iqra të hapur.")+'</small>');try{await loadMQ()}catch(e){wait(_t("Keine Verbindung zum Internet.","Nuk ka lidhje me internet."));return}
 const key=await keyFor(code),T=NS+code,id=Math.random().toString(36).slice(2,10),bye=await enc(key,{t:'bye',from:id});
 const fail=()=>{stop();wait(_t("Quiz nicht gefunden. Stimmt der Code? Der Ersteller muss Iqra offen haben.","Kuizi nuk u gjet. A është code i saktë? Krijuesi duhet ta ketë Iqra të hapur."))};
-for(const u of BR){let cl;try{cl=await conn(u,{will:{topic:T+'/h',payload:bye,qos:1,retain:false}})}catch(e){continue}
-const found=await new Promise(r=>{let f=0;const h=async(t,m)=>{if(t===T+'/p'&&m.length&&await dec(key,m))f=1};cl.on('message',h);cl.subscribe(T+'/p',()=>setTimeout(()=>{cl.off('message',h);cl.unsubscribe(T+'/p');r(f)},1800))});
-if(!found){try{cl.end(true)}catch(e){}continue}
-O={host:0,cl,key,code,T,id,me,qp:Promise.resolve()};const o=O;O.conn={send:m=>pub(T+'/h',{...m,from:id})};
-cl.on('message',async(t,m)=>{if(O!==o||t!==T+'/c/'+id)return;const d=await dec(key,m);if(d&&O===o)onData(d)});
-cl.on('connect',()=>{if(O===o)O.conn.send({t:'join',n:me})});
-cl.subscribe(T+'/c/'+id,()=>{if(O===o)O.conn.send({t:'join',n:me})});
-setTimeout(()=>{if(O===o&&!O.ok)fail()},15000);return}
-fail()}
+O={host:0,cl:null,key,code,T,id,me,qp:Promise.resolve(),all:[]};const o=O;O.conn={send:m=>pub(T+'/h',{...m,from:id})};
+const ask=async cl=>{try{cl.publish(T+'/h',await enc(key,{t:'join',n:me,from:id}),{qos:1})}catch(e){}};
+BR.forEach(u=>conn(u,{will:{topic:T+'/h',payload:bye,qos:1,retain:false}}).then(cl=>{if(O!==o||o.cl){try{cl.end(true)}catch(e){}return}o.all.push(cl);
+cl.on('message',async(t,m)=>{if(O!==o||t!==T+'/c/'+id)return;if(o.cl&&o.cl!==cl)return;const d=await dec(key,m);if(!d||O!==o)return;
+if(!o.cl){o.cl=cl;o.all.forEach(x=>{if(x!==cl)try{x.end(true)}catch(e){}})}onData(d)});
+cl.on('connect',()=>{if(O===o&&o.cl===cl)O.conn.send({t:'join',n:me})});
+cl.subscribe(T+'/c/'+id,()=>{if(O===o&&!o.cl)ask(cl)})}).catch(()=>{}));
+const t1=Date.now();O.jt=setInterval(()=>{if(O!==o||o.ok){clearInterval(o.jt);return}if(Date.now()-t1>60000){clearInterval(o.jt);fail();return}o.all.forEach(ask)},3000)}
 function onData(d){if(d.t==='hi'){const first=!O.ok;O.ok=1;O.hostN=d.host;if(first&&!O.q)wait(`✓ ${_t("Du bist im Quiz von","Je në kuizin e")} <b>${H(d.host)}</b>.<br>${_t("Warte, bis das Spiel startet …","Prit derisa të fillojë loja …")}`)}
 else if(d.t==='full'){stop();wait(_t("Das Quiz ist voll.","Kuizi është plot."))}
 else if(d.t==='pl')O.p=d.p;
