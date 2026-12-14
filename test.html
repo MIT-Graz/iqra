@@ -406,6 +406,8 @@ body:not(#x):not([data-v=buchstaben]) .scene{transform:translateX(26%)}
 #bGot{flex:1 1 100%;width:100%}
 
 .lbis{display:flex;align-items:center;gap:10px;margin:0 0 10px}.lbis label{font-size:15px;color:var(--mute);white-space:nowrap}.lbis select{flex:1;min-width:0;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--panel);color:inherit;font:inherit;font-size:16px}
+
+.zos{grid-template-columns:repeat(3,minmax(0,1fr))}.zos.one{grid-template-columns:1fr}
 </style>
 </head>
 <body>
@@ -695,7 +697,7 @@ const y=scrollY;save();drawVowels();scrollTo(0,y)});
 let Q=null;
 const enough=()=>S.learned.length>=4,own=()=>S.only!==false&&enough();
 const pool=()=>own()?S.learned.slice():L.map((_,i)=>i);
-const distract=i=>{const g=groups.find(g=>g.includes(i))||[];const c=shuffle(g.filter(x=>x!==i));return c.concat(shuffle(L.map((_,k)=>k).filter(k=>k!==i&&!c.includes(k)))).slice(0,3)};
+const distract=i=>{const g=groups.find(g=>g.includes(i))||[];const c=shuffle(g.filter(x=>x!==i));return c.concat(shuffle(L.map((_,k)=>k).filter(k=>k!==i&&!c.includes(k)))).slice(0,2)};
 const A=s=>`<span class="ar">${s}</span>`;
 // Erklärung nach der Antwort
 const whyL=i=>{const g=groups.find(x=>x.includes(i));return g?_t("Achte auf die Punkte: ","Shiko pikat: ")+g.map(k=>`<span class="zn">${A(L[k][0])} ${L[k][1]}</span>`).join(' '):`<span class="zn">${A(L[i][0])} ${L[i][1]}</span>`};
@@ -707,7 +709,7 @@ const ar=s=>s.map(x=>L[x[0]][0]+(x[1]===5?(x[2]===1?V[1]+'͏ّ':'ّ'+V[x[2]]):x[
 const rd=s=>{const o=[];s.forEach(x=>{const t=L[x[0]][3];if(x[1]===5){if(o.length)o[o.length-1]+=t;o.push(t+(x[2]===0?fa(x[0]):VT[x[2]]));return}if(x[1]===3&&o.length)o[o.length-1]+=t;else o.push(t+(x[1]===4?(x[2]===0?fa(x[0])+'n':TT[x[2]]):(x[1]===0?fa(x[0]):VT[x[1]])))});return o.join(' – ')};
 const right=[];for(let k=0;k<n;k++){const r=Math.random();let v=Math.random()*3|0;if(k===n-1&&r<.35)v=4;else if(k>0&&right[k-1][1]!==3&&r<.3)v=3;else if(k>0&&right[k-1][1]<3&&r<.5&&!right.some(x=>x[1]===5))v=5;right.push([rnd(p),v,Math.random()*3|0])}
 const opts=new Set([rd(right)]);let g=0;
-while(opts.size<4&&g++<80){const c=right.map(x=>x.slice());const k=Math.random()*n|0;if(Math.random()<.55){if(c[k][1]===5){if(Math.random()<.5)c[k][1]=c[k][2];else c[k][2]=(c[k][2]+1+(Math.random()*2|0))%3}else if(c[k][1]===4)c[k][2]=(c[k][2]+1+(Math.random()*2|0))%3;else if(c[k][1]===3)c[k][1]=Math.random()*3|0;else c[k][1]=(c[k][1]+1+(Math.random()*2|0))%3}else{const gr=groups.find(x=>x.includes(c[k][0]));c[k][0]=gr?rnd(gr.filter(x=>x!==c[k][0])):rnd(p.filter(x=>x!==c[k][0]))}addO(opts,rd(c))}
+while(opts.size<3&&g++<80){const c=right.map(x=>x.slice());const k=Math.random()*n|0;if(Math.random()<.55){if(c[k][1]===5){if(Math.random()<.5)c[k][1]=c[k][2];else c[k][2]=(c[k][2]+1+(Math.random()*2|0))%3}else if(c[k][1]===4)c[k][2]=(c[k][2]+1+(Math.random()*2|0))%3;else if(c[k][1]===3)c[k][1]=Math.random()*3|0;else c[k][1]=(c[k][1]+1+(Math.random()*2|0))%3}else{const gr=groups.find(x=>x.includes(c[k][0]));c[k][0]=gr?rnd(gr.filter(x=>x!==c[k][0])):rnd(p.filter(x=>x!==c[k][0]))}addO(opts,rd(c))}
 const f=right[0];
 return{ask:_t("Wie liest man das?","Si lexohet kjo?"),sub:_t("Fang rechts an, Buchstabe für Buchstabe.","Fillo nga e djathta, shkronjë pas shkronje."),big:ar(right),cls:'long',one:1,opts:shuffle([...opts]),ans:rd(right),show:ar(right),why:`${_t("Ganz rechts steht zuerst","Krejt djathtas është e para")} ${A(L[f[0]][0]+V[f[1]])} = <b>${rd([f])}</b>. ${_t("Dann geht es nach links weiter.","Pastaj vazhdon majtas.")}`}}
 const WD=`
@@ -1134,16 +1136,16 @@ function bare(x){return String(x).normalize('NFD').replace(/[\u0300-\u036f]/g,''
 function addO(s,x){const b=bare(x);for(const y of s)if(bare(y)===b)return;s.add(x)}
 function makeWord(){const P=new Set(pool());const av=WL.filter(w=>w.ix.every(i=>P.has(i))&&!WREC.includes(w.a));if(!av.length)return makeChain();
 let s=0;const ws=av.map(w=>{const n=rdW(w.t).split(' – ').length;s+=n*n*n;return s});const rr=Math.random()*s,w=av[ws.findIndex(x=>x>rr)];WREC.push(w.a);if(WREC.length>12)WREC.shift();
-const ans=rdW(w.t),opts=new Set([ans]);let g=0;while(opts.size<4&&g++<120)addO(opts,rdW(wrongW(w.t)));
+const ans=rdW(w.t),opts=new Set([ans]);let g=0;while(opts.size<3&&g++<120)addO(opts,rdW(wrongW(w.t)));
 return{ask:_t("Wie liest man dieses Wort?","Si lexohet kjo fjalë?"),sub:_t("Ein echtes Wort. Fang rechts an.","Një fjalë e vërtetë. Fillo nga e djathta."),big:w.a,cls:'long',one:1,opts:shuffle([...opts]),ans,show:w.a,why:`${A(w.a)} = <b>${rl(ans)}</b><br>${_t("Bedeutung","Kuptimi")}: <b>${_t(w.de,w.al)}</b>`}}
 let WO;
 function makeQ(m){if(m==='mix')m=rnd(['letter','form','silbe','kette','tesh']);if(m==='kette')return makeWord();/* echte Wörter später wieder: makeWord() */const i=rnd(pool()),l=L[i],li=i===0?1+(Math.random()*27|0):i,b=L[li];
 if(m==='tesh'){const k=Math.random()*3|0,vl=j=>j===0?fa(li):'eiu'[j];const tx=(j,d)=>'e'+(d?b[3]:'')+' – '+b[3]+vl(j),big='أَ'+b[0]+(k===1?'ِ͏ّ':'ّ'+'َُِ'[k]);
-return{ask:_t("Wie liest man das mit Teshdid?","Si lexohet kjo me Teshdid?"),sub:`${_t("Kleines w","Shenja w")} ${A('ـّ')} = ${_t("doppelt lesen","lexohet dyfish")}`,big,cls:'mid',opts:shuffle([tx(0,true),tx(1,true),tx(2,true),tx(k,false)]),ans:tx(k,true),show:big,why:_t("Teshdid: Buchstabe doppelt lesen. ","Teshdid: shkronja lexohet dyfish. ")+(k===1?_t("Strich direkt unter dem Teshdid = i.","Vijë menjëherë nën Teshdid = i."):whyV(li,k))}}
+return{ask:_t("Wie liest man das mit Teshdid?","Si lexohet kjo me Teshdid?"),sub:`${_t("Kleines w","Shenja w")} ${A('ـّ')} = ${_t("doppelt lesen","lexohet dyfish")}`,big,cls:'mid',opts:shuffle([tx(k,true),tx(k,false),tx((k+1+(Math.random()*2|0))%3,true)]),ans:tx(k,true),show:big,why:_t("Teshdid: Buchstabe doppelt lesen. ","Teshdid: shkronja lexohet dyfish. ")+(k===1?_t("Strich direkt unter dem Teshdid = i.","Vijë menjëherë nën Teshdid = i."):whyV(li,k))}}
 if(m==='silbe'){const vt=(x,k)=>(x===0?'':L[x][3])+(k%3===0?fa(x):'eiu'[k%3])+(k>2?'n':''),v=Math.random()*6|0,big=i===0?['أَ','إِ','أُ','أً','إٍ','أٌ'][v]:l[0]+['َ','ِ','ُ','ًا','ٍ','ٌ'][v];
 // v: 0-2 e i u, 3-5 Tenvin en in un; v2 anderer Vokal, v3 mit/ohne n
 const sim=distract(i).filter(x=>x>0),o=new Set([vt(i,v)]),v2=(v>2?3:0)+(v%3+1+(Math.random()*2|0))%3,v3=(v+3)%6;
-[vt(i,v3),vt(i,v2),vt(sim[0],v),vt(sim[0],v2),...sim.slice(1).map(x=>vt(x,v))].forEach(x=>{if(o.size<4)addO(o,x)});for(let g=0;o.size<4&&g++<80;)addO(o,vt(1+Math.random()*27|0,v));
+[vt(i,v3),vt(i,v2),vt(sim[0],v),vt(sim[0],v2),...sim.slice(1).map(x=>vt(x,v))].forEach(x=>{if(o.size<3)addO(o,x)});for(let g=0;o.size<3&&g++<80;)addO(o,vt(1+Math.random()*27|0,v));
 return{ask:_t("Wie liest man das?","Si lexohet kjo?"),sub:_t("Schau auf die Punkte und auf das Vokalzeichen.","Shiko pikat dhe shenjën e zanores."),big,cls:'mid',opts:shuffle([...o]),ans:vt(i,v),show:big,why:whyL(i)+'<br>'+(v<3?whyV(i,v):_t("Tenvin: Das Zeichen ist doppelt, darum kommt ein n dazu = ","Tenvin: shenja është dyfish, prandaj shtohet një n = ")+vt(0,v).replace(/^e/,fa(i))+'.')}}
 const o=shuffle([i,...distract(i)]);
 if(m==='letter')return{ask:_t("Welcher Buchstabe ist","Cila shkronjë është"),word:l[1],opts:o.map(k=>L[k][0]),ar:1,ans:l[0],show:l[0],name:l[1],why:whyL(i)};
