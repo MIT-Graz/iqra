@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Arabisch lesen lernen</title>
-<meta name="iqra-v" content="202612141926">
+<meta name="iqra-v" content="202612141938">
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-180.png">
 <meta name="theme-color" content="#0b2f3f"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Arabisch"><meta name="robots" content="noindex">
 <script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))</script>
@@ -412,6 +412,12 @@ body:not(#x):not([data-v=buchstaben]) .scene{transform:translateX(26%)}
 .lbis{display:flex;align-items:center;gap:10px;margin:0 0 10px}.lbis label{font-size:15px;color:var(--mute);white-space:nowrap}.lbis select{flex:1;min-width:0;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--panel);color:inherit;font:inherit;font-size:16px}
 
 .zos{grid-template-columns:repeat(3,minmax(0,1fr))}.zos.one{grid-template-columns:1fr}
+
+/* Auswahl-Menüs einheitlich */
+#gm,#onM,.lbis select,.pr-set select{-webkit-appearance:none;appearance:none;display:block;width:100%;min-height:52px;padding:0 44px 0 16px;border:1.5px solid var(--line);border-radius:16px;background-color:var(--panel);color:var(--ink);font:inherit;font-size:17px;font-weight:600;cursor:pointer;
+background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23f2a93b' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;background-size:20px}
+#gm:focus-visible,#onM:focus-visible,.lbis select:focus-visible,.pr-set select:focus-visible{outline:none;border-color:var(--sun);box-shadow:0 0 0 3px color-mix(in srgb,var(--sun) 30%,transparent)}
+.lbis{display:block}.lbis label{display:block;margin:0 0 6px}
 </style>
 </head>
 <body>
