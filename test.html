@@ -404,6 +404,8 @@ body:not(#x):not([data-v=buchstaben]) .scene{transform:translateX(26%)}
 /* Anhören-Knöpfe ausgeblendet (13.12.2026) */
 #bSay,#bEx{display:none!important}
 #bGot{flex:1 1 100%;width:100%}
+
+.lbis{display:flex;align-items:center;gap:10px;margin:0 0 10px}.lbis label{font-size:15px;color:var(--mute);white-space:nowrap}.lbis select{flex:1;min-width:0;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--panel);color:inherit;font:inherit;font-size:16px}
 </style>
 </head>
 <body>
@@ -449,6 +451,7 @@ body:not(#x):not([data-v=buchstaben]) .scene{transform:translateX(26%)}
 <div class="bp"><div class="bl"><span><b id="stL">0 / 28</b> <em style="font-style:normal" data-al="të mësuara">gelernt</em></span><span class="bs" id="stS"></span></div><div class="meter"><i id="stM" style="width:0"></i></div><div class="wk" id="wk"></div></div>
 <div id="bn"></div>
 <h3 class="zh" data-al="Të gjitha shkronjat">Alle Buchstaben</h3>
+<div class="lbis" id="lbis"></div>
 <div class="lg" id="lgrid"></div>
 <h3 class="zh" style="margin-top:68px" data-al="Mirë ta dish">Gut zu wissen</h3>
 <div class="zl bi">
@@ -1256,6 +1259,12 @@ new MutationObserver(setTheme).observe(root,{attributes:true,attributeFilter:['d
 matchMedia('(prefers-color-scheme:dark)').addEventListener('change',setTheme);
 function start(d){if(d&&Array.isArray(d.learned))Object.assign(S,d);
 if(S.lang!=='al')S.lang='de';setLang();route()}
+// Gelernt bis: alle Buchstaben bis zum gewählten auf einmal markieren. Speicher vor dem Aufräumen schützen.
+try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist().catch(()=>{})}catch(e){}
+function drawBis(){const b=$('#lbis');if(!b)return;let k=-1;while(k<27&&S.learned.includes(k+1))k++;
+b.innerHTML=`<label for="lbisS">${_t("Gelernt bis:","Mësuar deri te:")}</label><select id="lbisS"><option value="-1">–</option>${L.map((x,i)=>`<option value="${i}"${i===k?' selected':''}>${i+1}. ${x[0]} ${x[1]}</option>`).join('')}</select>`;
+$('#lbisS').onchange=e=>{const v=+e.target.value;S.learned=Array.from({length:v+1},(_,i)=>i);if(v>=0)markDay();save();drawLetter();stats();toast(v<0?_t("Keine Buchstaben markiert.","Asnjë shkronjë e shënuar."):(v+1)+_t(" Buchstaben als gelernt markiert ★"," shkronja u shënuan si të mësuara ★"))}}
+{const _dl=drawLetter;drawLetter=function(){_dl.apply(this,arguments);drawBis()}}
 // Online-Raum: jeder spielt zuhause auf dem eigenen Handy. Verbindung ueber PeerJS (nur Namen + Antworten).
 (()=>{
 const PJ='https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js',PFX='iqra-raum-',SEC=20;
