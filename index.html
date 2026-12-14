@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Arabisch lesen lernen</title>
-<meta name="iqra-v" content="202612142001">
+<meta name="iqra-v" content="202612142028">
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-180.png">
 <meta name="theme-color" content="#0b2f3f"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Arabisch"><meta name="robots" content="noindex">
 <script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))</script>
@@ -1358,15 +1358,23 @@ function drawBis(){const b=$('#lbis');if(!b)return;let k=-1;while(k<27&&S.learne
 b.innerHTML=`<label for="lbisS">${_t("Gelernt bis:","Mësuar deri te:")}</label><select id="lbisS"><option value="-1">–</option>${L.map((x,i)=>`<option value="${i}"${i===k?' selected':''}>${i+1}. ${x[0]} ${x[1]}</option>`).join('')}</select>`;
 $('#lbisS').onchange=e=>{const v=+e.target.value;S.learned=Array.from({length:v+1},(_,i)=>i);if(v>=0)markDay();save();drawLetter();stats();toast(v<0?_t("Keine Buchstaben markiert.","Asnjë shkronjë e shënuar."):(v+1)+_t(" Buchstaben als gelernt markiert ★"," shkronja u shënuan si të mësuara ★"))}}
 {const _dl=drawLetter;drawLetter=function(){_dl.apply(this,arguments);drawBis()}}
-// Online-Raum: jeder spielt zuhause auf dem eigenen Handy. Verbindung ueber PeerJS (nur Namen + Antworten).
+// Online-Quiz: jeder spielt zuhause auf dem eigenen Handy. Nachrichten laufen verschlüsselt über einen öffentlichen MQTT-Vermittler (geht in jedem Netz).
 (()=>{
-const PJ='https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js',PFX='iqra-raum-',SEC=30;
-let O=null; // {host,peer,conns,code,me,players:[{id,n,s}],q,i,n,m,ans:{},rev,tm,left,conn}
+const MQ='https://unpkg.com/mqtt@5.10.1/dist/mqtt.min.js',BR=['wss://broker.emqx.io:8084/mqtt','wss://broker.hivemq.com:8884/mqtt','wss://test.mosquitto.org:8081'],NS='iqra-kuiz-v1/',SEC=30;
+let O=null; // {host,cl,key,T,code,conns,players:[{id,n,s,off}],q,i,n,m,ans:{},rev,tm,left,conn}
 const box=()=>$('#qz');
 const H=s=>esc(String(s||'').trim().slice(0,14));
-function loadPJ(){return window.Peer?Promise.resolve():new Promise((ok,no)=>{const s=document.createElement('script');s.src=PJ;s.onload=ok;s.onerror=no;document.head.appendChild(s)})}
+function loadMQ(){return window.mqtt?Promise.resolve():new Promise((ok,no)=>{const s=document.createElement('script');s.src=MQ;s.onload=ok;s.onerror=no;document.head.appendChild(s)})}
+// Verschlüsselung mit dem Code (AES-GCM), damit Fremde am Vermittler nichts lesen können
+const te=new TextEncoder(),td=new TextDecoder();
+async function keyFor(code){const b=await crypto.subtle.importKey('raw',te.encode('iqra-kuiz|'+code),'PBKDF2',false,['deriveKey']);return crypto.subtle.deriveKey({name:'PBKDF2',salt:te.encode('iqra-kuiz-salz-v1'),iterations:50000,hash:'SHA-256'},b,{name:'AES-GCM',length:256},false,['encrypt','decrypt'])}
+async function enc(k,o){const iv=crypto.getRandomValues(new Uint8Array(12)),c=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv},k,te.encode(JSON.stringify(o)))),r=new Uint8Array(12+c.length);r.set(iv);r.set(c,12);return r}
+async function dec(k,b){try{b=new Uint8Array(b);if(b.length<13)return null;return JSON.parse(td.decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(0,12)},k,b.slice(12))))}catch(e){return null}}
+function pubO(o,topic,m,retain){if(!o||!o.cl)return;o.qp=o.qp.then(()=>m===null?new Uint8Array(0):enc(o.key,m)).then(p=>new Promise(r=>o.cl.publish(topic,p,{qos:1,retain:!!retain},()=>r()))).catch(()=>{});return o.qp}
+const pub=(t,m,r)=>pubO(O,t,m,r);
+function conn(url,opts){return new Promise((ok,no)=>{let c;try{c=mqtt.connect(url,{keepalive:20,reconnectPeriod:2000,connectTimeout:6000,clean:true,...opts})}catch(e){no();return}const t=setTimeout(()=>{try{c.end(true)}catch(e){}no()},7000);c.once('connect',()=>{clearTimeout(t);ok(c)});c.on('error',()=>{})})}
 function runMode(on){document.body.classList.toggle('run',on);document.body.classList.toggle('grp',on)}
-function stop(){if(!O)return;clearInterval(O.tm);try{O.peer&&O.peer.destroy()}catch(e){}O=null;runMode(false)}
+function stop(){if(!O)return;const o=O;O=null;clearInterval(o.tm);clearInterval(o.hb);clearInterval(o.jt);runMode(false);try{if(o.host){Object.keys(o.conns||{}).forEach(id=>pubO(o,o.T+'/c/'+id,{t:'gone'}));}else if(o.id)pubO(o,o.T+'/h',{t:'bye',from:o.id});o.qp.then(()=>{try{o.cl&&o.cl.end()}catch(e){}(o.all||[]).forEach(x=>{try{x.end(true)}catch(e){}})})}catch(e){}}
 function top(t){return`<div class="ztop"><button class="zx" data-on="leave" aria-label="${_t("Quiz verlassen","Dil nga kuizi")}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><b class="rt">${t}</b></div>`}
 function wait(msg){box().innerHTML=top(_t("Online-Quiz","Kuiz online"))+`<p class="lead" style="text-align:center;margin-top:40px">${msg}</p>`}
 const nm=()=>(S.oname||'').trim();
@@ -1382,16 +1390,19 @@ function menu(){stop();Q=null;gset=false;runMode(false);box().innerHTML=top(_t("
 
 // ---------- Spielleiter ----------
 async function host(){const me=readName();if(!me){toast(_t("Bitte zuerst deinen Namen eingeben.","Shkruaj së pari emrin."));return}
-wait(_t("Quiz wird erstellt …","Po krijohet kuizi …"));try{await loadPJ()}catch(e){wait(_t("Keine Verbindung zum Internet.","Nuk ka lidhje me internet."));return}
-const tryOpen=k=>{const code=String(1000+Math.random()*9000|0),peer=new Peer(PFX+code);
-O={host:1,peer,code,conns:{},players:[{id:'h',n:me,s:0}],m:(gcfg().m||'mix'),n:10,i:-1,ans:{}};
-peer.on('open',()=>{if(O&&O.i<0)lobby()});
-peer.on('disconnected',()=>{setTimeout(()=>{if(O&&O.peer===peer&&!peer.destroyed&&peer.disconnected)try{peer.reconnect()}catch(e){}},800)});
-peer.on('error',e=>{if(e.type==='unavailable-id'&&k<5){peer.destroy();tryOpen(k+1)}else if(e.type==='network'||e.type==='server-error'||e.type==='socket-error'||e.type==='socket-closed'||e.type==='disconnected'){}else if(!O||O.i<0)wait(_t("Quiz konnte nicht erstellt werden. Bitte nochmal versuchen.","Kuizi nuk u krijua. Provo përsëri."))});
-peer.on('connection',c=>{c.on('data',d=>hostData(c,d));c.on('close',()=>{if(!O)return;O.players=O.players.filter(p=>p.id!==c.peer);delete O.conns[c.peer];if(O.i<0)lobby();else{bcast({t:'pl',p:pl()});checkAll()}})})};tryOpen(0)}
+wait(_t("Quiz wird erstellt …","Po krijohet kuizi …"));try{await loadMQ()}catch(e){wait(_t("Keine Verbindung zum Internet.","Nuk ka lidhje me internet."));return}
+for(let k=0;k<5;k++){const code=String(1000+Math.random()*9000|0),key=await keyFor(code),T=NS+code;let cl=null;
+for(const u of BR){try{cl=await conn(u,{});break}catch(e){}}
+if(!cl){wait(_t("Keine Verbindung zum Internet.","Nuk ka lidhje me internet."));return}
+O={host:1,cl,key,code,T,qp:Promise.resolve(),conns:{},players:[{id:'h',n:me,s:0}],m:(gcfg().m||'mix'),n:10,i:-1,ans:{}};const o=O;
+cl.on('message',async(t,m)=>{if(O!==o||t!==T+'/h')return;const d=await dec(key,m);if(!d||!d.from||O!==o)return;if(d.t==='bye')gone(d.from);else hostData(fc(d.from),d)});
+cl.subscribe(T+'/h');lobby();return}
+wait(_t("Quiz konnte nicht erstellt werden. Bitte nochmal versuchen.","Kuizi nuk u krijua. Provo përsëri."))}
+const fc=id=>O.conns[id]||{peer:id,send:m=>pub(O.T+'/c/'+id,m)};
+function gone(id){const p=O.players.find(x=>x.id===id);if(!p)return;if(O.i<0){O.players=O.players.filter(x=>x!==p);delete O.conns[id];lobby()}else{p.off=1;checkAll()}}
 const pl=()=>O.players.map(p=>({n:p.n,s:p.s}));
 function bcast(m){Object.values(O.conns).forEach(c=>{try{c.send(m)}catch(e){}})}
-function hostData(c,d){if(!O)return;if(d.t==='join'){if(O.players.length>=12){c.send({t:'full'});return}O.conns[c.peer]=c;let n=H(d.n)||_t("Gast","Mysafir");while(O.players.some(p=>p.n===n))n+='²';O.players.push({id:c.peer,n,s:0});c.send({t:'hi',code:O.code,host:O.players[0].n});if(O.i<0)lobby();else{c.send({t:'pl',p:pl()});if(O.q&&!O.rev)c.send({t:'q',i:O.i,n:O.n,q:O.q,left:O.left})}}
+function hostData(c,d){if(!O)return;if(d.t==='join'){const ex=O.players.find(p=>p.id===c.peer);if(ex){ex.off=0;O.conns[c.peer]=c;c.send({t:'hi',code:O.code,host:O.players[0].n});c.send({t:'pl',p:pl()});if(O.q&&!O.rev)c.send({t:'q',i:O.i,n:O.n,q:O.q,left:O.left});return}if(O.players.length>=12){c.send({t:'full'});return}O.conns[c.peer]=c;let n=H(d.n)||_t("Gast","Mysafir");while(O.players.some(p=>p.n===n))n+='²';O.players.push({id:c.peer,n,s:0});c.send({t:'hi',code:O.code,host:O.players[0].n});if(O.i<0)lobby();else{c.send({t:'pl',p:pl()});if(O.q&&!O.rev)c.send({t:'q',i:O.i,n:O.n,q:O.q,left:O.left})}}
 else if(d.t==='a'&&d.i===O.i&&!O.rev&&!(c.peer in O.ans)){O.ans[c.peer]=d.o;checkAll()}}
 function lobby(){const m=O.m;box().innerHTML=top(_t("Dein Quiz","Kuizi yt"))+
 `<p class="zsub" style="text-align:center">${_t("Schick diesen Code in die WhatsApp-Gruppe:","Dërgoje këtë code në grupin e WhatsApp:")}</p><div class="zbig" style="font:700 54px/1.2 Rubik,system-ui,sans-serif;letter-spacing:8px;text-align:center">${O.code}</div>
@@ -1406,30 +1417,32 @@ function startGame(){O.players.forEach(p=>p.s=0);O.i=-1;nextQ2()}
 function nextQ2(){O.i++;O.ans={};O.rev=null;if(O.i>=O.n){const p=pl();bcast({t:'end',p});rank(p);return}
 O.q=makeQ(O.m);O.left=SEC;bcast({t:'pl',p:pl()});bcast({t:'q',i:O.i,n:O.n,q:O.q,left:SEC});showQ(O.q,O.i,O.n,SEC);
 clearInterval(O.tm);O.tm=setInterval(()=>{if(!O)return;O.left--;tick(O.left);if(O.left<=0)reveal()},1000)}
-function checkAll(){if(!O||!O.host||O.rev||O.i<0)return;if(O.players.every(p=>p.id in O.ans))reveal()}
+function checkAll(){if(!O||!O.host||O.rev||O.i<0)return;if(O.players.every(p=>p.off||p.id in O.ans))reveal()}
 function reveal(){if(O.rev)return;clearInterval(O.tm);const q=O.q,picks=O.players.map(p=>{const ok=O.ans[p.id]===q.ans;if(ok)p.s++;return{n:p.n,ok,a:p.id in O.ans}});
 O.rev={ans:q.ans,picks,p:pl(),last:O.i===O.n-1};bcast({t:'rev',...O.rev});showRev(O.rev,O.ans.h)}
 
 // ---------- Mitspieler ----------
 async function join(){const me=readName(),code=(($('#onCode')||{}).value||'').replace(/\D/g,'');
 if(!me){toast(_t("Bitte zuerst deinen Namen eingeben.","Shkruaj së pari emrin."));return}if(code.length!==4){toast(_t("Bitte den 4-stelligen Code eingeben.","Shkruaj code me 4 shifra."));return}
-wait(_t("Verbinde mit Quiz ","Po lidhem me kuizin ")+code+' …');try{await loadPJ()}catch(e){wait(_t("Keine Verbindung zum Internet.","Nuk ka lidhje me internet."));return}
-const peer=new Peer();O={host:0,peer,code,me};let ok=0;const t0=Date.now();
-const fail=()=>{if(O&&!ok){stop();wait(_t("Quiz nicht gefunden. Stimmt der Code? Der Ersteller muss Iqra offen haben.","Kuizi nuk u gjet. A është code i saktë? Krijuesi duhet ta ketë Iqra të hapur."))}};
-const tryC=()=>{if(!O||ok||O.peer!==peer)return;const c=peer.connect(PFX+code,{reliable:true});O.conn=c;
-c.on('open',()=>{if(O&&O.conn===c)c.send({t:'join',n:me})});
-c.on('data',d=>{if(!O||O.conn!==c)return;if(d.t==='hi'){ok=1;O.hostN=d.host;wait(`✓ ${_t("Du bist im Quiz von","Je në kuizin e")} <b>${H(d.host)}</b>.<br>${_t("Warte, bis das Spiel startet …","Prit derisa të fillojë loja …")}`)}
-else if(d.t==='full'){ok=1;stop();wait(_t("Das Quiz ist voll.","Kuizi është plot."))}
+wait(_t("Suche Quiz ","Po kërkoj kuizin ")+code+' …<br><small>'+_t("Der Ersteller muss Iqra offen haben.","Krijuesi duhet ta ketë Iqra të hapur.")+'</small>');try{await loadMQ()}catch(e){wait(_t("Keine Verbindung zum Internet.","Nuk ka lidhje me internet."));return}
+const key=await keyFor(code),T=NS+code,id=Math.random().toString(36).slice(2,10),bye=await enc(key,{t:'bye',from:id});
+const fail=()=>{stop();wait(_t("Quiz nicht gefunden. Stimmt der Code? Der Ersteller muss Iqra offen haben.","Kuizi nuk u gjet. A është code i saktë? Krijuesi duhet ta ketë Iqra të hapur."))};
+O={host:0,cl:null,key,code,T,id,me,qp:Promise.resolve(),all:[]};const o=O;O.conn={send:m=>pub(T+'/h',{...m,from:id})};
+const ask=async cl=>{try{cl.publish(T+'/h',await enc(key,{t:'join',n:me,from:id}),{qos:1})}catch(e){}};
+BR.forEach(u=>conn(u,{will:{topic:T+'/h',payload:bye,qos:1,retain:false}}).then(cl=>{if(O!==o||o.cl){try{cl.end(true)}catch(e){}return}o.all.push(cl);
+cl.on('message',async(t,m)=>{if(O!==o||t!==T+'/c/'+id)return;if(o.cl&&o.cl!==cl)return;const d=await dec(key,m);if(!d||O!==o)return;
+if(!o.cl){o.cl=cl;o.all.forEach(x=>{if(x!==cl)try{x.end(true)}catch(e){}})}onData(d)});
+cl.on('connect',()=>{if(O===o&&o.cl===cl)O.conn.send({t:'join',n:me})});
+cl.subscribe(T+'/c/'+id,()=>{if(O===o&&!o.cl)ask(cl)})}).catch(()=>{}));
+const t1=Date.now();O.jt=setInterval(()=>{if(O!==o||o.ok){clearInterval(o.jt);return}if(Date.now()-t1>60000){clearInterval(o.jt);fail();return}o.all.forEach(ask)},3000)}
+function onData(d){if(d.t==='hi'){const first=!O.ok;O.ok=1;O.hostN=d.host;if(first&&!O.q)wait(`✓ ${_t("Du bist im Quiz von","Je në kuizin e")} <b>${H(d.host)}</b>.<br>${_t("Warte, bis das Spiel startet …","Prit derisa të fillojë loja …")}`)}
+else if(d.t==='full'){stop();wait(_t("Das Quiz ist voll.","Kuizi është plot."))}
 else if(d.t==='pl')O.p=d.p;
-else if(d.t==='q'){O.i=d.i;O.q=d.q;O.my=undefined;showQ(d.q,d.i,d.n,d.left);let l=d.left;clearInterval(O.tm);O.tm=setInterval(()=>{l--;tick(l);if(l<=0)clearInterval(O.tm)},1000)}
-else if(d.t==='rev'){clearInterval(O.tm);showRev(d,O.my)}
-else if(d.t==='end'){rank(d.p)}});
-c.on('close',()=>{if(O&&O.conn===c&&ok&&!O.done){stop();wait(_t("Die Verbindung zum Spielleiter ist weg.","Lidhja me drejtuesin u ndërpre."))}})};
-peer.on('error',e=>{if(!O||ok)return;if(Date.now()-t0<30000){wait(_t("Suche Quiz ","Po kërkoj kuizin ")+code+' …<br>'+_t("Der Ersteller soll Iqra offen haben.","Krijuesi duhet ta ketë Iqra të hapur."));setTimeout(()=>{if(peer.disconnected&&!peer.destroyed)try{peer.reconnect()}catch(x){}tryC()},3000)}else fail()});
-peer.on('open',()=>{if(!O||O.peer!==peer)return;if(!O.conn)tryC()});setTimeout(fail,32000);
-// Ersteller: beim Zurückkommen in die App sofort neu verbinden
-}
-document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&O&&O.peer&&O.peer.disconnected&&!O.peer.destroyed)try{O.peer.reconnect()}catch(e){}});
+else if(d.t==='q'){if(O.q&&O.i===d.i&&!O.rv)return;O.i=d.i;O.q=d.q;O.rv=0;O.my=undefined;showQ(d.q,d.i,d.n,d.left);let l=d.left;clearInterval(O.tm);O.tm=setInterval(()=>{l--;tick(l);if(l<=0)clearInterval(O.tm)},1000)}
+else if(d.t==='rev'){O.rv=1;clearInterval(O.tm);showRev(d,O.my)}
+else if(d.t==='end'){rank(d.p)}
+else if(d.t==='gone'&&!O.done){stop();wait(_t("Der Ersteller hat das Quiz beendet.","Krijuesi e mbylli kuizin."))}}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&O&&O.cl&&!O.cl.connected)try{O.cl.reconnect()}catch(e){}});
 
 // ---------- Anzeige (fuer alle gleich) ----------
 function scores(p){return`<div class="gb">${p.map(x=>`<span>${x.n} <b>${x.s}</b></span>`).join('')}</div>`}
