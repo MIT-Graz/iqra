@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Arabisch lesen lernen</title>
-<meta name="iqra-v" content="202612141940">
+<meta name="iqra-v" content="202612142001">
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-180.png">
 <meta name="theme-color" content="#0b2f3f"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Arabisch"><meta name="robots" content="noindex">
 <script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))</script>
@@ -1385,8 +1385,9 @@ async function host(){const me=readName();if(!me){toast(_t("Bitte zuerst deinen 
 wait(_t("Quiz wird erstellt …","Po krijohet kuizi …"));try{await loadPJ()}catch(e){wait(_t("Keine Verbindung zum Internet.","Nuk ka lidhje me internet."));return}
 const tryOpen=k=>{const code=String(1000+Math.random()*9000|0),peer=new Peer(PFX+code);
 O={host:1,peer,code,conns:{},players:[{id:'h',n:me,s:0}],m:(gcfg().m||'mix'),n:10,i:-1,ans:{}};
-peer.on('open',()=>lobby());
-peer.on('error',e=>{if(e.type==='unavailable-id'&&k<5){peer.destroy();tryOpen(k+1)}else if(!O||O.i<0)wait(_t("Quiz konnte nicht erstellt werden. Bitte nochmal versuchen.","Kuizi nuk u krijua. Provo përsëri."))});
+peer.on('open',()=>{if(O&&O.i<0)lobby()});
+peer.on('disconnected',()=>{setTimeout(()=>{if(O&&O.peer===peer&&!peer.destroyed&&peer.disconnected)try{peer.reconnect()}catch(e){}},800)});
+peer.on('error',e=>{if(e.type==='unavailable-id'&&k<5){peer.destroy();tryOpen(k+1)}else if(e.type==='network'||e.type==='server-error'||e.type==='socket-error'||e.type==='socket-closed'||e.type==='disconnected'){}else if(!O||O.i<0)wait(_t("Quiz konnte nicht erstellt werden. Bitte nochmal versuchen.","Kuizi nuk u krijua. Provo përsëri."))});
 peer.on('connection',c=>{c.on('data',d=>hostData(c,d));c.on('close',()=>{if(!O)return;O.players=O.players.filter(p=>p.id!==c.peer);delete O.conns[c.peer];if(O.i<0)lobby();else{bcast({t:'pl',p:pl()});checkAll()}})})};tryOpen(0)}
 const pl=()=>O.players.map(p=>({n:p.n,s:p.s}));
 function bcast(m){Object.values(O.conns).forEach(c=>{try{c.send(m)}catch(e){}})}
@@ -1394,7 +1395,7 @@ function hostData(c,d){if(!O)return;if(d.t==='join'){if(O.players.length>=12){c.
 else if(d.t==='a'&&d.i===O.i&&!O.rev&&!(c.peer in O.ans)){O.ans[c.peer]=d.o;checkAll()}}
 function lobby(){const m=O.m;box().innerHTML=top(_t("Dein Quiz","Kuizi yt"))+
 `<p class="zsub" style="text-align:center">${_t("Schick diesen Code in die WhatsApp-Gruppe:","Dërgoje këtë code në grupin e WhatsApp:")}</p><div class="zbig" style="font:700 54px/1.2 Rubik,system-ui,sans-serif;letter-spacing:8px;text-align:center">${O.code}</div>
-<button class="zalt" data-on="share" style="margin:8px 0 14px">${_t("Code teilen","Ndaj code")}</button>
+<button class="zalt" data-on="share" style="margin:8px 0 6px">${_t("Code teilen","Ndaj code")}</button><p class="zsub" style="text-align:center;margin:0 0 12px">${_t("Danach gleich zurück in Iqra kommen und offen lassen.","Pastaj kthehu menjëherë në Iqra dhe lëre të hapur.")}</p>
 <h3 class="zh">${_t("Im Quiz","Në kuiz")} (${O.players.length})</h3><div class="gb" style="justify-content:flex-start">${O.players.map((p,i)=>`<span class="on">${i?'':'★ '}${p.n}</span>`).join('')}</div>
 <h3 class="zh">${_t("Übung","Ushtrimi")}</h3><select id="onM">${MODES.map(x=>`<option value="${x[0]}"${x[0]===m?' selected':''}>${x[1]}</option>`).join('')}</select>
 <h3 class="zh">${_t("Fragen","Pyetje")}</h3><div class="zs three">${[5,10,15].map(k=>`<button data-on="n${k}" aria-pressed="${O.n===k}">${k}</button>`).join('')}</div>
@@ -1413,18 +1414,22 @@ O.rev={ans:q.ans,picks,p:pl(),last:O.i===O.n-1};bcast({t:'rev',...O.rev});showRe
 async function join(){const me=readName(),code=(($('#onCode')||{}).value||'').replace(/\D/g,'');
 if(!me){toast(_t("Bitte zuerst deinen Namen eingeben.","Shkruaj së pari emrin."));return}if(code.length!==4){toast(_t("Bitte den 4-stelligen Code eingeben.","Shkruaj code me 4 shifra."));return}
 wait(_t("Verbinde mit Quiz ","Po lidhem me kuizin ")+code+' …');try{await loadPJ()}catch(e){wait(_t("Keine Verbindung zum Internet.","Nuk ka lidhje me internet."));return}
-const peer=new Peer();O={host:0,peer,code,me};let ok=0;
-const fail=()=>{if(O&&!ok){stop();wait(_t("Quiz nicht gefunden. Stimmt der Code? Ist der Spielleiter noch da?","Kuizi nuk u gjet. A është code i saktë? A është ende drejtuesi aty?"))}};
-peer.on('error',fail);setTimeout(fail,12000);
-peer.on('open',()=>{const c=peer.connect(PFX+code,{reliable:true});O.conn=c;
-c.on('open',()=>c.send({t:'join',n:me}));
-c.on('data',d=>{if(!O)return;if(d.t==='hi'){ok=1;O.hostN=d.host;wait(`✓ ${_t("Du bist im Quiz von","Je në kuizin e")} <b>${H(d.host)}</b>.<br>${_t("Warte, bis das Spiel startet …","Prit derisa të fillojë loja …")}`)}
+const peer=new Peer();O={host:0,peer,code,me};let ok=0;const t0=Date.now();
+const fail=()=>{if(O&&!ok){stop();wait(_t("Quiz nicht gefunden. Stimmt der Code? Der Ersteller muss Iqra offen haben.","Kuizi nuk u gjet. A është code i saktë? Krijuesi duhet ta ketë Iqra të hapur."))}};
+const tryC=()=>{if(!O||ok||O.peer!==peer)return;const c=peer.connect(PFX+code,{reliable:true});O.conn=c;
+c.on('open',()=>{if(O&&O.conn===c)c.send({t:'join',n:me})});
+c.on('data',d=>{if(!O||O.conn!==c)return;if(d.t==='hi'){ok=1;O.hostN=d.host;wait(`✓ ${_t("Du bist im Quiz von","Je në kuizin e")} <b>${H(d.host)}</b>.<br>${_t("Warte, bis das Spiel startet …","Prit derisa të fillojë loja …")}`)}
 else if(d.t==='full'){ok=1;stop();wait(_t("Das Quiz ist voll.","Kuizi është plot."))}
 else if(d.t==='pl')O.p=d.p;
 else if(d.t==='q'){O.i=d.i;O.q=d.q;O.my=undefined;showQ(d.q,d.i,d.n,d.left);let l=d.left;clearInterval(O.tm);O.tm=setInterval(()=>{l--;tick(l);if(l<=0)clearInterval(O.tm)},1000)}
 else if(d.t==='rev'){clearInterval(O.tm);showRev(d,O.my)}
 else if(d.t==='end'){rank(d.p)}});
-c.on('close',()=>{if(O&&!O.done){stop();wait(_t("Die Verbindung zum Spielleiter ist weg.","Lidhja me drejtuesin u ndërpre."))}})})}
+c.on('close',()=>{if(O&&O.conn===c&&ok&&!O.done){stop();wait(_t("Die Verbindung zum Spielleiter ist weg.","Lidhja me drejtuesin u ndërpre."))}})};
+peer.on('error',e=>{if(!O||ok)return;if(Date.now()-t0<30000){wait(_t("Suche Quiz ","Po kërkoj kuizin ")+code+' …<br>'+_t("Der Ersteller soll Iqra offen haben.","Krijuesi duhet ta ketë Iqra të hapur."));setTimeout(()=>{if(peer.disconnected&&!peer.destroyed)try{peer.reconnect()}catch(x){}tryC()},3000)}else fail()});
+peer.on('open',()=>{if(!O||O.peer!==peer)return;if(!O.conn)tryC()});setTimeout(fail,32000);
+// Ersteller: beim Zurückkommen in die App sofort neu verbinden
+}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&O&&O.peer&&O.peer.disconnected&&!O.peer.destroyed)try{O.peer.reconnect()}catch(e){}});
 
 // ---------- Anzeige (fuer alle gleich) ----------
 function scores(p){return`<div class="gb">${p.map(x=>`<span>${x.n} <b>${x.s}</b></span>`).join('')}</div>`}
