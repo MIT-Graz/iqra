@@ -1297,7 +1297,7 @@ function lobby(){const m=O.m;box().innerHTML=top(_t("Dein Quiz","Kuizi yt"))+
 <h3 class="zh">${_t("Im Quiz","Në kuiz")} (${O.players.length})</h3><div class="gb" style="justify-content:flex-start">${O.players.map((p,i)=>`<span class="on">${i?'':'★ '}${p.n}</span>`).join('')}</div>
 <h3 class="zh">${_t("Übung","Ushtrimi")}</h3><select id="onM">${MODES.map(x=>`<option value="${x[0]}"${x[0]===m?' selected':''}>${x[1]}</option>`).join('')}</select>
 <h3 class="zh">${_t("Fragen","Pyetje")}</h3><div class="zs three">${[5,10,15].map(k=>`<button data-on="n${k}" aria-pressed="${O.n===k}">${k}</button>`).join('')}</div>
-<p class="zsub" style="margin-top:8px">${own()?_t("Nur deine gelernten Buchstaben","Vetëm shkronjat e tua të mësuara")+` (${S.learned.length})`:_t("Alle 28 Buchstaben","Të 28 shkronjat")}</p>
+<h3 class="zh">${_t("Welche Buchstaben?","Cilat shkronja?")}</h3><div class="zs"><button data-on="only1" aria-pressed="${own()}">${_t("Meine gelernten","Të mësuarat")} (${S.learned.length})</button><button data-on="only0" aria-pressed="${!own()}">${_t("Alle 28","Të 28-ta")}</button></div>
 <button class="zgo" data-on="start" style="margin-top:14px"${O.players.length<2?' disabled':''}>${O.players.length<2?_t("Warte auf Mitspieler …","Duke pritur lojtarët …"):_t("Spiel starten","Fillo lojën")}</button>`;
 const s=$('#onM');s.onchange=()=>{O.m=s.value}}
 function startGame(){O.players.forEach(p=>p.s=0);O.i=-1;nextQ2()}
@@ -1351,6 +1351,7 @@ if(d.on==='menu')menu();else if(d.on==='host')host();else if(d.on==='join')join(
 else if(d.on==='leave'){stop();drawHome();scrollTo(0,0)}
 else if(d.on==='start'&&O&&O.host)startGame();else if(d.on==='next'&&O&&O.host)nextQ2();
 else if(d.on==='again'&&O&&O.host){O.done=0;O.i=-1;lobby()}
+else if((d.on==='only1'||d.on==='only0')&&O&&O.host){if(d.on==='only1'&&!enough()){toast(_t("Markiere zuerst mindestens 4 Buchstaben als gelernt.","Shëno së pari të paktën 4 shkronja si të mësuara."));return}S.only=d.on==='only1';save();lobby()}
 else if(d.on[0]==='n'&&O&&O.host){O.n=+d.on.slice(1);lobby()}
 else if(d.on==='share'&&O){const t=_t("Komm in mein Iqra-Quiz! Code: ","Eja në kuizin tim Iqra! Code: ")+O.code;if(navigator.share)navigator.share({text:t}).catch(()=>{});else{navigator.clipboard&&navigator.clipboard.writeText(t);toast(_t("Code kopiert.","Code u kopjua."))}}},true);
 // Karte auf der Quiz-Startseite
