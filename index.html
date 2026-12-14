@@ -1355,7 +1355,7 @@ $('#lbisS').onchange=e=>{const v=+e.target.value;S.learned=Array.from({length:v+
 {const _dl=drawLetter;drawLetter=function(){_dl.apply(this,arguments);drawBis()}}
 // Online-Raum: jeder spielt zuhause auf dem eigenen Handy. Verbindung ueber PeerJS (nur Namen + Antworten).
 (()=>{
-const PJ='https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js',PFX='iqra-raum-',SEC=20;
+const PJ='https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js',PFX='iqra-raum-',SEC=30;
 let O=null; // {host,peer,conns,code,me,players:[{id,n,s}],q,i,n,m,ans:{},rev,tm,left,conn}
 const box=()=>$('#qz');
 const H=s=>esc(String(s||'').trim().slice(0,14));
