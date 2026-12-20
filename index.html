@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Arabisch lesen lernen</title>
-<meta name="iqra-v" content="202612201351">
+<meta name="iqra-v" content="202612201408">
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-180.png">
 <meta name="theme-color" content="#0b2f3f"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Arabisch"><meta name="robots" content="noindex">
 <script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))</script>
@@ -422,6 +422,8 @@ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/sv
 .iqv{text-align:center;font-size:12px;color:var(--mute);margin:28px 0 8px;opacity:.8}
 
 .rmean{text-align:center;font-size:15px;line-height:1.45;color:var(--ink);margin:2px 12px 12px;font-weight:600}
+
+.qsrc{text-align:center;font-size:12px;color:var(--mute);margin:18px 0 8px}.qsrc a{color:inherit}.qonly{font-size:14px!important;font-style:normal!important;color:var(--mute)}.qbsm{text-align:center;font-size:26px;margin:4px 0 10px}
 </style>
 </head>
 <body>
@@ -1594,6 +1596,25 @@ if(Q.answered)return;Q.answered=true;if(d==='ok'){Q.score++;if(Q.g)Q.g.s[turn()]
 // Bedeutung je Vers (aus den Satz-Daten)
 const VMX={'1:7':['den Weg derer, denen Du Gnade erwiesen hast, nicht derer, die Deinen Zorn erregt haben, und nicht der Irregehenden','rrugën e atyre që i begatove, jo të atyre që merituan zemërimin, e as të të humburve'],'109:5':['Und ihr dient nicht dem, dem ich diene','Dhe as ju nuk adhuroni atë që adhuroj unë']};
 function vMean(r){if(VMX[r])return VMX[r];const z=SZ.find(x=>x[4]===r);return z?[z[2],z[3]]:null}
+// Ganzer Koran: Text von Tanzil Project (tanzil.net), unverändert geladen, nur Arabisch
+const QN=[["Al-Fātiḥa", "الفاتحة"], ["Al-Baqara", "البقرة"], ["Āl ʿImrān", "آل عمران"], ["An-Nisāʾ", "النساء"], ["Al-Māʾida", "المائدة"], ["Al-Anʿām", "الأنعام"], ["Al-Aʿrāf", "الأعراف"], ["Al-Anfāl", "الأنفال"], ["At-Tawba", "التوبة"], ["Yūnus", "يونس"], ["Hūd", "هود"], ["Yūsuf", "يوسف"], ["Ar-Raʿd", "الرعد"], ["Ibrāhīm", "إبراهيم"], ["Al-Ḥijr", "الحجر"], ["An-Naḥl", "النحل"], ["Al-Isrāʾ", "الإسراء"], ["Al-Kahf", "الكهف"], ["Maryam", "مريم"], ["Ṭā-Hā", "طه"], ["Al-Anbiyāʾ", "الأنبياء"], ["Al-Ḥajj", "الحج"], ["Al-Muʾminūn", "المؤمنون"], ["An-Nūr", "النور"], ["Al-Furkān", "الفرقان"], ["Ash-Shuʿarāʾ", "الشعراء"], ["An-Naml", "النمل"], ["Al-Kaṣaṣ", "القصص"], ["Al-ʿAnkabūt", "العنكبوت"], ["Ar-Rūm", "الروم"], ["Lukmān", "لقمان"], ["As-Sajda", "السجدة"], ["Al-Aḥzāb", "الأحزاب"], ["Sabaʾ", "سبأ"], ["Fāṭir", "فاطر"], ["Yā-Sīn", "يس"], ["Aṣ-Ṣāffāt", "الصافات"], ["Ṣād", "ص"], ["Az-Zumar", "الزمر"], ["Gāfir", "غافر"], ["Fuṣṣilat", "فصلت"], ["Ash-Shūrā", "الشورى"], ["Az-Zukhruf", "الزخرف"], ["Ad-Dukhān", "الدخان"], ["Al-Jāthiya", "الجاثية"], ["Al-Aḥkāf", "الأحقاف"], ["Muḥammad", "محمد"], ["Al-Fatḥ", "الفتح"], ["Al-Ḥujurāt", "الحجرات"], ["Kāf", "ق"], ["Adh-Dhāriyāt", "الذاريات"], ["Aṭ-Ṭūr", "الطور"], ["An-Najm", "النجم"], ["Al-Kamar", "القمر"], ["Ar-Reḥmān", "الرحمن"], ["Al-Wākiʿa", "الواقعة"], ["Al-Ḥadīd", "الحديد"], ["Al-Mujādala", "المجادلة"], ["Al-Ḥashr", "الحشر"], ["Al-Mumtaḥana", "الممتحنة"], ["Aṣ-Ṣaff", "الصف"], ["Al-Jumuʿa", "الجمعة"], ["Al-Munāfikūn", "المنافقون"], ["At-Tagābun", "التغابن"], ["Aṭ-Ṭalāk", "الطلاق"], ["At-Taḥrīm", "التحريم"], ["Al-Mulk", "الملك"], ["Al-Kalam", "القلم"], ["Al-Ḥākka", "الحاقة"], ["Al-Maʿārij", "المعارج"], ["Nūḥ", "نوح"], ["Al-Jinn", "الجن"], ["Al-Muzzammil", "المزمل"], ["Al-Muddaththir", "المدثر"], ["Al-Kiyāma", "القيامة"], ["Al-Insān", "الإنسان"], ["Al-Mursalāt", "المرسلات"], ["An-Nabaʾ", "النبأ"], ["An-Nāziʿāt", "النازعات"], ["ʿAbasa", "عبس"], ["At-Takwīr", "التكوير"], ["Al-Infiṭār", "الانفطار"], ["Al-Muṭaffifīn", "المطففين"], ["Al-Inshikāk", "الانشقاق"], ["Al-Burūj", "البروج"], ["Aṭ-Ṭārik", "الطارق"], ["Al-Aʿlā", "الأعلى"], ["Al-Gāshiya", "الغاشية"], ["Al-Fajr", "الفجر"], ["Al-Balad", "البلد"], ["Ash-Shams", "الشمس"], ["Al-Layl", "الليل"], ["Aḍ-Ḍuḥā", "الضحى"], ["Ash-Sharḥ", "الشرح"], ["At-Tīn", "التين"], ["Al-ʿAlak", "العلق"], ["Al-Kadr", "القدر"], ["Al-Bayyina", "البينة"], ["Az-Zalzala", "الزلزلة"], ["Al-ʿĀdiyāt", "العاديات"], ["Al-Kāriʿa", "القارعة"], ["At-Takāthur", "التكاثر"], ["Al-ʿAṣr", "العصر"], ["Al-Humaza", "الهمزة"], ["Al-Fīl", "الفيل"], ["Kuraysh", "قريش"], ["Al-Māʿūn", "الماعون"], ["Al-Kawthar", "الكوثر"], ["Al-Kāfirūn", "الكافرون"], ["An-Naṣr", "النصر"], ["Al-Masad", "المسد"], ["Al-Ikhlāṣ", "الإخلاص"], ["Al-Falak", "الفلق"], ["An-Nās", "الناس"]];let QD=null;
+function qParse(t){const o={};t.split('\n').forEach(l=>{const m=/^(\d+)\|(\d+)\|(.+)$/.exec(l.trim());if(m)(o[m[1]]=o[m[1]]||[]).push(m[3])});return o}
+async function qLoad(){if(QD)return QD;let t=null;try{t=localStorage.getItem('iqra-quran')}catch(e){}
+if(!t||t.indexOf('114|6|')<0){t=null;for(const u of['quran.txt','https://mit-graz.github.io/iqra/quran.txt']){try{const r=await fetch(u);if(r.ok){const x=await r.text();if(x.indexOf('114|6|')>0){t=x;break}}}catch(e){}}
+if(!t)throw new Error('net');try{localStorage.setItem('iqra-quran',t)}catch(e){}}QD=qParse(t);return QD}
+const qfix=x=>x.replace(/\u0651([\u0650\u064D])/g,'$1\u034F\u0651').replace(/([\u0650\u064D])\u0651/g,'$1\u034F\u0651');
+const qBsm=()=>QD&&QD['1']?QD['1'][0]:'';
+async function qOpen(nr){let i=SUR.findIndex(s=>s.nr===nr);if(i<0){$('#rd').innerHTML=`<p class="lead" style="text-align:center;margin-top:40px">${_t("Lade den Koran …","Po ngarkohet Kurani …")}</p>`;
+try{await qLoad()}catch(e){$('#rd').innerHTML=`<p class="lead" style="text-align:center;margin-top:40px">${_t("Keine Internetverbindung. Beim ersten Öffnen braucht der Koran einmal Internet, danach geht er auch ohne.","Nuk ka internet. Herën e parë Kurani ka nevojë për internet, pastaj punon edhe pa të.")}</p><div class="zb"><button class="zalt" data-a="home">${_t("Zurück","Mbrapa")}</button></div>`;return}
+const b=qBsm()+' ',v=(QD[nr]||[]).map((x,k)=>[qfix(k===0&&nr!==1&&x.startsWith(b)?x.slice(b.length):x),'']);SUR.push({n:QN[nr-1][0],a:QN[nr-1][1],nr,ar:1,v});i=SUR.length-1}
+R={s:i,v:0};drawRead();scrollTo(0,0)}
+{const _dr=drawRead;drawRead=function(){_dr();const box=$('#rd');
+if(!R){box.querySelectorAll('.zl [data-s]').forEach(b=>{const x=SUR[+b.dataset.s];if(x&&x.ar)b.remove()});const l=box.querySelector('.zl');if(l)l.insertAdjacentHTML('beforebegin',`<h3 class="zh">${_t("Mit Umschrift und Übersetzung","Me shqiptim dhe përkthim")}</h3>`);
+box.insertAdjacentHTML('beforeend',`<h3 class="zh">${_t("Ganzer Koran · nur Arabisch","Kurani i plotë · vetëm arabisht")}</h3><div class="zl">${QN.map((q,k)=>`<button class="zr" data-q="${k+1}"><span class="zn1">${k+1}</span><span class="zt"><b>${q[0]}</b></span><span class="ar rn">${q[1]}</span></button>`).join('')}</div><p class="qsrc">${_t("Koran-Text","Teksti i Kuranit")}: Tanzil Project · <a href="https://tanzil.net" target="_blank" rel="noopener">tanzil.net</a></p>`);return}
+const s=SUR[R.s];if(!s||!s.ar||R.end)return;
+box.querySelectorAll('#mnChk,#allTr').forEach(x=>x.closest('label').remove());const rt=box.querySelector('.rtr');if(rt)rt.innerHTML=`<p class="qonly">${_t("Nur arabisch","Vetëm arabisht")}</p>`;
+const bs=s.nr!==1&&s.nr!==9?qBsm():'';if(bs){if(R.all){const su=box.querySelector('.sura');if(su)su.insertAdjacentHTML('afterbegin',`<p class="ar qbsm">${qfix(bs)}</p>`)}else if(R.v===0){const rv=box.querySelector('.rv');if(rv)rv.insertAdjacentHTML('beforebegin',`<p class="ar qbsm">${qfix(bs)}</p>`)}}}}
+$('#rd').addEventListener('click',e=>{const b=e.target.closest('[data-q]');if(b)qOpen(+b.dataset.q)});
 window.claude?.hot?.snapshot?.(()=>S);
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
 }
