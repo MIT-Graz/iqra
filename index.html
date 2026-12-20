@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Arabisch lesen lernen</title>
-<meta name="iqra-v" content="202612201338">
+<meta name="iqra-v" content="202612201344">
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-180.png">
 <meta name="theme-color" content="#0b2f3f"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Arabisch"><meta name="robots" content="noindex">
 <script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))</script>
@@ -420,6 +420,8 @@ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/sv
 .lbis{display:block}.lbis label{display:block;margin:0 0 6px}
 
 .iqv{text-align:center;font-size:12px;color:var(--mute);margin:28px 0 8px;opacity:.8}
+
+.rmean{text-align:center;font-size:15px;line-height:1.45;color:var(--ink);margin:2px 12px 12px;font-weight:600}
 </style>
 </head>
 <body>
@@ -1324,7 +1326,7 @@ const top=(w,c)=>`<div class="ztop"><button class="zx" data-a="home" aria-label=
 if(R.end){box.innerHTML=`${top(100,n+' / '+n)}<div class="zend"><p class="zask">${_t("Geschafft!","Bravo!")}</p><p class="zmsg">${_t("Du hast "+s.n+" zu Ende gelesen.","E lexove suren "+s.n+" deri në fund.")}</p><p class="ar rbig">${s.a}</p></div><div class="zb"><button class="zgo" data-a="again">${_t("Noch einmal lesen","Lexo edhe një herë")}</button><button class="zalt" data-a="home">${_t("Andere Sure","Sure tjetër")}</button></div>`;return}
 if(R.all){box.innerHTML=`${top(null,n+_t(" Verse"," ajete"))}${seg}<label class="toggle"><input type="checkbox" id="allTr"${R.tr?' checked':''}> ${_t("Umschrift zeigen","Trego shqiptimin")}</label><div class="sura"><ol class="vs${R.tr?' all':''}">${s.v.map((v,i)=>`<li>${R.tr?wbw(v[0]+' ﴿'+ind(i+1)+'﴾',v[1].split(' ')):`<span class="ar">${v[0]} <span class="no">﴿${ind(i+1)}﴾</span></span>`}</li>`).join('')}</ol></div>`;return}
 const v=s.v[R.v];
-box.innerHTML=`${top((R.v+1)/n*100,(R.v+1)+' / '+n)}${seg}<p class="rk">${s.n}, ${_t("Vers","ajeti")} ${R.v+1}</p><div class="rv ar${R.tr?' on':''}">${R.tr?wbw(v[0],v[1].split(' ')):v[0]}</div><div class="rtr">${R.tr?`<button data-a="tr">${_t("Umschrift ausblenden","Fshih shqiptimin")}</button>`:`<button data-a="tr">${_t("Umschrift zeigen","Trego shqiptimin")}</button>`}</div><div class="rnav"><button class="zalt" data-a="prev"${R.v===0?' disabled':''}>${_t("Zurück","Mbrapa")}</button><button class="zgo" data-a="next">${R.v===n-1?_t("Fertig","Mbaro"):_t("Nächster Vers","Ajeti tjetër")}</button></div>`}
+box.innerHTML=`${top((R.v+1)/n*100,(R.v+1)+' / '+n)}${seg}<label class="toggle"><input type="checkbox" id="mnChk"${S.mn!==false?' checked':''}> ${_t("Übersetzung zeigen","Trego përkthimin")}</label><p class="rk">${s.n}, ${_t("Vers","ajeti")} ${R.v+1}</p>${(()=>{const m=vMean(s.nr+':'+(R.v+1));return m&&S.mn!==false?`<p class="rmean">${_t(m[0],m[1])}</p>`:''})()}<div class="rv ar${R.tr?' on':''}">${R.tr?wbw(v[0],v[1].split(' ')):v[0]}</div><div class="rtr">${R.tr?`<button data-a="tr">${_t("Umschrift ausblenden","Fshih shqiptimin")}</button>`:`<button data-a="tr">${_t("Umschrift zeigen","Trego shqiptimin")}</button>`}</div><div class="rnav"><button class="zalt" data-a="prev"${R.v===0?' disabled':''}>${_t("Zurück","Mbrapa")}</button><button class="zgo" data-a="next">${R.v===n-1?_t("Fertig","Mbaro"):_t("Nächster Vers","Ajeti tjetër")}</button></div>`}
 const vers=d=>{if(!R||R.all||R.end)return;const n=SUR[R.s].v.length;if(d<0&&R.v===0)return;if(R.v+d>=n){R.end=true;markDay();stats()}else R.v+=d;R.tr=false;drawRead();scrollTo(0,0)};
 $('#rd').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
 if(d.s!==undefined){S.sura=+d.s;save();R={s:+d.s,v:0}}
@@ -1332,7 +1334,7 @@ else if(d.all!==undefined){R.all=!!d.all;R.tr=false}
 else if(d.a==='home')R=null;else if(d.a==='again')R={s:R.s,v:0};
 else if(d.a==='tr')R.tr=!R.tr;else if(d.a==='next')return vers(1);else if(d.a==='prev')return vers(-1);else return;
 drawRead();if(d.a!=='tr')scrollTo(0,0)});
-$('#rd').addEventListener('change',e=>{if(e.target.id==='allTr'){R.tr=e.target.checked;drawRead()}});
+$('#rd').addEventListener('change',e=>{if(e.target.id==='allTr'){R.tr=e.target.checked;drawRead()}if(e.target.id==='mnChk'){S.mn=e.target.checked;save();drawRead()}});
 document.addEventListener('keydown',e=>{if(!R||location.hash!=='#lesen')return;if(e.key==='ArrowLeft')vers(1);if(e.key==='ArrowRight')vers(-1)});
 
 
@@ -1589,6 +1591,9 @@ const _dh=drawHome;drawHome=function(){stop();_dh.apply(this,arguments);const g=
 $('#qz').addEventListener('click',e=>{const b=e.target.closest('[data-card]');if(!b||!Q||Q.done||!Q.q||!Q.q.card)return;const q=Q.q,d=b.dataset.card;
 if(d==='show'){b.parentElement.remove();const f=$('#zf');f.className='zf';f.innerHTML=`<p>${q.why}</p><div class="zb"><button class="zgo" data-card="ok">${_t("Konnte ich ✓","E dija ✓")}</button><button class="zalt" data-card="no">${_t("Nochmal üben ↻","Ushtroje përsëri ↻")}</button></div>`;f.scrollIntoView({block:'nearest'});return}
 if(Q.answered)return;Q.answered=true;if(d==='ok'){Q.score++;if(Q.g)Q.g.s[turn()]++}else{Q.wrong.push(q);if(!SAGAIN.includes(q.show))SAGAIN.push(q.show)}nextQ()})}
+// Bedeutung je Vers (aus den Satz-Daten)
+const VMX={'1:7':['den Weg derer, denen Du Gnade erwiesen hast, nicht derer, die Deinen Zorn erregt haben, und nicht der Irregehenden','rrugën e atyre që i begatove, jo të atyre që merituan zemërimin, e as të të humburve'],'109:5':['Und ihr dient nicht dem, dem ich diene','Dhe as ju nuk adhuroni atë që adhuroj unë']};
+function vMean(r){if(VMX[r])return VMX[r];const z=SZ.find(x=>x[4]===r);return z?[z[2],z[3]]:null}
 window.claude?.hot?.snapshot?.(()=>S);
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
 }
