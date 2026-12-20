@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Arabisch lesen lernen</title>
-<meta name="iqra-v" content="202612162110">
+<meta name="iqra-v" content="202612201255">
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-180.png">
 <meta name="theme-color" content="#0b2f3f"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Arabisch"><meta name="robots" content="noindex">
 <script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))</script>
@@ -519,7 +519,7 @@ const L=[
 ['ط','Ṭā','طَاء','ṭ','Dunkles, schweres t.','طَائِر','ṭāʾir','Vogel',1],
 ['ظ','Ẓā','ظَاء','ẓ','Dunkles, schweres „th“ wie in „this“.','ظِلّ','ẓill','Schatten',1],
 ['ع','ʿAyn','عَيْن','ʿ','Gepresster Laut tief aus der Kehle. Gibt es im Deutschen nicht.','عَيْن','ʿayn','Auge',1],
-['غ','Ghayn','غَيْن','gh','Wie das Zäpfchen-r in „Rabe“.','غَيْم','ghaym','Wolken',1],
+['غ','Ghayn','غَيْن','gh','Wie das Zäpfchen-r in „Rabe“.','غَيْم','gajm','Wolken',1],
 ['ف','Fā','فَاء','f','Wie das deutsche f.','فِيل','fīl','Elefant',1],
 ['ق','Kāf','قَاف','k','Ein k ganz hinten im Rachen.','قَلَم','kalam','Stift',1],
 ['ك','Kāf','كَاف','k','Wie das deutsche k.','كِتَاب','kitāb','Buch',1],
@@ -529,11 +529,11 @@ const L=[
 ['ه','Hā','هَاء','h','Leichtes h wie in „Haus“.','هِلَال','hilāl','Mondsichel',1],
 ['و','Wāw','وَاو','w','Wie das englische w, oder als langes ū.','وَرْد','ward','Rosen',0],
 ['ي','Jā','يَاء','j','Wie das deutsche j, oder als langes ī.','يَد','yad','Hand',1]];
-['Elif','Be','Te','The','Xhe','Ha','Ḣa','De','Dhe','Ra','Ze','Se','She','Sa','Da','Ta','Dha','Ajn','Gha','Fe','Ka','Ke','Le','Me','Ne','He','We','Je'].forEach((n,i)=>L[i][1]=n);
-L[5][3]='h';L[6][3]='ḣ';L[16][3]='dh';L[20][3]='k';
+['Elif','Be','Te','The','Xhe','Ha','Ḣa','De','Dhe','Ra','Ze','Se','She','Sa','Da','Ta','Dha','Ajn','Ga','Fe','Ka','Ke','Le','Me','Ne','He','We','Je'].forEach((n,i)=>L[i][1]=n);
+L[5][3]='h';L[18][3]='g';L[6][3]='ḣ';L[16][3]='dh';L[20][3]='k';
 // Beispielwörter in derselben Umschrift (Fatha e, bei schweren Buchstaben a; xh, j, h, ḣ)
 // [Wort mit Sukun am Ende, Umschrift, Bedeutung] – Wörter ohne zwei Sukun hintereinander
-[['أَسَدْ','esed','Löwe'],['بَابْ','bab','Tür'],['تُفَّاحْ','tuffah','Äpfel'],['ثَعْلَبْ','theʿleb','Fuchs'],['جَمَلْ','xhemel','Kamel'],['حِصَانْ','hiṣan','Pferd'],['خَشَبْ','ḣasheb','Holz'],['دَارْ','dar','Haus'],['ذَهَبْ','dheheb','Gold'],['رُمَّانْ','rumman','Granatapfel'],['زَمَنْ','zemen','Zeit'],['سَمَكْ','semek','Fisch'],['شَجَرْ','shexher','Bäume'],['صَبَاحْ','ṣabah','Morgen'],['ضِفْدَعْ','ḍifdeʿ','Frosch'],['طَائِرْ','ṭaʾir','Vogel'],['ظُفُرْ','dhufur','Fingernagel'],['عَسَلْ','ʿasel','Honig'],['غَنَمْ','ghanem','Schafe'],['فِيلْ','fil','Elefant'],['قَلَمْ','kalem','Stift'],['كِتَابْ','kitab','Buch'],['لَبَنْ','leben','Milch'],['مَسْجِدْ','mesxhid','Moschee'],['نَمِرْ','nemir','Tiger'],['هِلَالْ','hilal','Mondsichel'],['وَلَدْ','weled','Junge'],['يَدْ','jed','Hand']].forEach((w,i)=>{L[i][5]=w[0];L[i][6]=w[1];L[i][7]=w[2]});
+[['أَسَدْ','esed','Löwe'],['بَابْ','bab','Tür'],['تُفَّاحْ','tuffah','Äpfel'],['ثَعْلَبْ','theʿleb','Fuchs'],['جَمَلْ','xhemel','Kamel'],['حِصَانْ','hiṣan','Pferd'],['خَشَبْ','ḣasheb','Holz'],['دَارْ','dar','Haus'],['ذَهَبْ','dheheb','Gold'],['رُمَّانْ','rumman','Granatapfel'],['زَمَنْ','zemen','Zeit'],['سَمَكْ','semek','Fisch'],['شَجَرْ','shexher','Bäume'],['صَبَاحْ','ṣabah','Morgen'],['ضِفْدَعْ','ḍifdeʿ','Frosch'],['طَائِرْ','ṭaʾir','Vogel'],['ظُفُرْ','dhufur','Fingernagel'],['عَسَلْ','ʿasel','Honig'],['غَنَمْ','ganem','Schafe'],['فِيلْ','fil','Elefant'],['قَلَمْ','kalem','Stift'],['كِتَابْ','kitab','Buch'],['لَبَنْ','leben','Milch'],['مَسْجِدْ','mesxhid','Moschee'],['نَمِرْ','nemir','Tiger'],['هِلَالْ','hilal','Mondsichel'],['وَلَدْ','weled','Junge'],['يَدْ','jed','Hand']].forEach((w,i)=>{L[i][5]=w[0];L[i][6]=w[1];L[i][7]=w[2]});
 // schwere Buchstaben: Fatha wird als a gelesen, sonst e
 const HV=new Set([5,6,9,13,14,15,16,17,18,20]);const fa=i=>HV.has(i)?'a':'e';
 const T='ـ';
@@ -542,7 +542,7 @@ let FN;
 const MARKS=[['َ','Fatha','Strich oben: kurzes e (bei schweren Buchstaben a)'],['ِ','Kasra','Strich unten: kurzes i'],['ُ','Damma','kleines We oben: kurzes u'],['ْ','Sukun','Kreis: kein Vokal'],['ّ','Teshdid','auch Shadda: Buchstabe wird doppelt gelesen'],['ً','Tenvin','doppeltes Zeichen: en, in, un']];
 const groups=[[1,2,3],[4,5,6],[7,8],[9,10],[11,12],[13,14],[15,16],[17,18],[19,20]];
 const SUR=[
-{n:'Al-Fātiḥa',a:'الفَاتِحَة',nr:1,v:[['بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ','Bismi llāhi r-raḥmāni r-raḥīm'],['الْحَمْدُ لِلَّهِ رَبِ͏ّ الْعَالَمِينَ','Al-ḥamdu li-llāhi rabbi l-ʿālamīn'],['الرَّحْمَٰنِ الرَّحِيمِ','Ar-raḥmāni r-raḥīm'],['مَالِكِ يَوْمِ الدِ͏ّينِ','Māliki yawmi d-dīn'],['إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ','Iyyāka naʿbudu wa-iyyāka nastaʿīn'],['اهْدِنَا الصِ͏ّرَاطَ الْمُسْتَقِيمَ','Ihdinā ṣ-ṣirāṭa l-mustakīm'],['صِرَاطَ الَّذِينَ أَنْعَمْتَ عَلَيْهِمْ غَيْرِ الْمَغْضُوبِ عَلَيْهِمْ وَلَا الضَّالِ͏ّينَ','Ṣirāṭa lladhīna anʿamta ʿalayhim ghayri l-maghḍūbi ʿalayhim wa-lā ḍ-ḍāllīn']]},
+{n:'Al-Fātiḥa',a:'الفَاتِحَة',nr:1,v:[['بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ','Bismi llāhi r-raḥmāni r-raḥīm'],['الْحَمْدُ لِلَّهِ رَبِ͏ّ الْعَالَمِينَ','Al-ḥamdu li-llāhi rabbi l-ʿālamīn'],['الرَّحْمَٰنِ الرَّحِيمِ','Ar-raḥmāni r-raḥīm'],['مَالِكِ يَوْمِ الدِ͏ّينِ','Māliki yawmi d-dīn'],['إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ','Iyyāka naʿbudu wa-iyyāka nastaʿīn'],['اهْدِنَا الصِ͏ّرَاطَ الْمُسْتَقِيمَ','Ihdinā ṣ-ṣirāṭa l-mustakīm'],['صِرَاطَ الَّذِينَ أَنْعَمْتَ عَلَيْهِمْ غَيْرِ الْمَغْضُوبِ عَلَيْهِمْ وَلَا الضَّالِ͏ّينَ','Ṣirāṭa lladhīna anʿamta ʿalayhim gayri l-magḍūbi ʿalayhim wa-lā ḍ-ḍāllīn']]},
 {n:"Al-Fīl",a:"الفِيل",nr:105,v:[["أَلَمْ تَرَ كَيْفَ فَعَلَ رَبُّكَ بِأَصْحَابِ الْفِيلِ", "A-lam tara kayfa faʿala rabbuka bi-aṣḥābi l-fīl"],["أَلَمْ يَجْعَلْ كَيْدَهُمْ فِي تَضْلِيلٍ", "A-lam yajʿal kaydahum fī taḍlīl"],["وَأَرْسَلَ عَلَيْهِمْ طَيْرًا أَبَابِيلَ", "Wa-arsala ʿalayhim ṭayran abābīl"],["تَرْمِيهِمْ بِحِجَارَةٍ مِنْ سِجِ͏ّيلٍ", "Tarmīhim bi-ḥijāratin min sijjīl"],["فَجَعَلَهُمْ كَعَصْفٍ مَأْكُولٍ", "Fa-jaʿalahum ka-ʿaṣfin maʾkūl"]]},
 {n:"Kuraysh",a:"قُرَيْش",nr:106,v:[["لِإِيلَافِ قُرَيْشٍ", "Li-īlāfi kuraysh"],["إِيلَافِهِمْ رِحْلَةَ الشِ͏ّتَاءِ وَالصَّيْفِ", "Īlāfihim riḥlata sh-shitāʾi wa-ṣ-ṣayf"],["فَلْيَعْبُدُوا رَبَّ هَٰذَا الْبَيْتِ", "Fa-l-yaʿbudū rabba hādhā l-bayt"],["الَّذِي أَطْعَمَهُمْ مِنْ جُوعٍ وَآمَنَهُمْ مِنْ خَوْفٍ", "Alladhī aṭʿamahum min jūʿin wa-āmanahum min khawf"]]},
 {n:"Al-Māʿūn",a:"المَاعُون",nr:107,v:[["أَرَأَيْتَ الَّذِي يُكَذِ͏ّبُ بِالدِ͏ّينِ", "A-raʾayta lladhī yukadhdhibu bi-d-dīn"],["فَذَٰلِكَ الَّذِي يَدُعُّ الْيَتِيمَ", "Fa-dhālika lladhī yaduʿʿu l-yatīm"],["وَلَا يَحُضُّ عَلَىٰ طَعَامِ الْمِسْكِينِ", "Wa-lā yaḥuḍḍu ʿalā ṭaʿāmi l-miskīn"],["فَوَيْلٌ لِلْمُصَلِ͏ّينَ", "Fa-waylun li-l-muṣallīn"],["الَّذِينَ هُمْ عَنْ صَلَاتِهِمْ سَاهُونَ", "Alladhīna hum ʿan ṣalātihim sāhūn"],["الَّذِينَ هُمْ يُرَاءُونَ", "Alladhīna hum yurāʾūn"],["وَيَمْنَعُونَ الْمَاعُونَ", "Wa-yamnaʿūna l-māʿūn"]]},
@@ -551,7 +551,7 @@ const SUR=[
 {n:"An-Naṣr",a:"النَّصْر",nr:110,v:[["إِذَا جَاءَ نَصْرُ اللَّهِ وَالْفَتْحُ", "Idhā jāʾa naṣru llāhi wa-l-fatḥ"],["وَرَأَيْتَ النَّاسَ يَدْخُلُونَ فِي دِينِ اللَّهِ أَفْوَاجًا", "Wa-raʾayta n-nāsa yadkhulūna fī dīni llāhi afwājā"],["فَسَبِ͏ّحْ بِحَمْدِ رَبِ͏ّكَ وَاسْتَغْفِرْهُ إِنَّهُ كَانَ تَوَّابًا", "Fa-sabbiḥ bi-ḥamdi rabbika wa-staghfirh, innahū kāna tawwābā"]]},
 {n:"Al-Masad",a:"المَسَد",nr:111,v:[["تَبَّتْ يَدَا أَبِي لَهَبٍ وَتَبَّ", "Tabbat yadā abī lahabin wa-tabb"],["مَا أَغْنَىٰ عَنْهُ مَالُهُ وَمَا كَسَبَ", "Mā aghnā ʿanhu māluhū wa-mā kasab"],["سَيَصْلَىٰ نَارًا ذَاتَ لَهَبٍ", "Sa-yaṣlā nāran dhāta lahab"],["وَامْرَأَتُهُ حَمَّالَةَ الْحَطَبِ", "Wa-mraʾatuhū ḥammālata l-ḥaṭab"],["فِي جِيدِهَا حَبْلٌ مِنْ مَسَدٍ", "Fī jīdihā ḥablun min masad"]]},
 {n:'Al-Ikhlāṣ',a:'الإِخْلَاص',nr:112,v:[['قُلْ هُوَ اللَّهُ أَحَدٌ','Kul huwa llāhu aḥad'],['اللَّهُ الصَّمَدُ','Allāhu ṣ-ṣamad'],['لَمْ يَلِدْ وَلَمْ يُولَدْ','Lam yalid wa-lam yūlad'],['وَلَمْ يَكُن لَّهُ كُفُوًا أَحَدٌ','Wa-lam yakun lahū kufuwan aḥad']]},
-{n:'Al-Falak',a:'الفَلَق',nr:113,v:[['قُلْ أَعُوذُ بِرَبِ͏ّ الْفَلَقِ','Kul aʿūdhu bi-rabbi l-falak'],['مِن شَرِ͏ّ مَا خَلَقَ','Min sharri mā khalak'],['وَمِن شَرِ͏ّ غَاسِقٍ إِذَا وَقَبَ','Wa-min sharri ghāsikin idhā wakab'],['وَمِن شَرِ͏ّ النَّفَّاثَاتِ فِي الْعُقَدِ','Wa-min sharri n-naffāthāti fi l-ʿukad'],['وَمِن شَرِ͏ّ حَاسِدٍ إِذَا حَسَدَ','Wa-min sharri ḥāsidin idhā ḥasad']]},
+{n:'Al-Falak',a:'الفَلَق',nr:113,v:[['قُلْ أَعُوذُ بِرَبِ͏ّ الْفَلَقِ','Kul aʿūdhu bi-rabbi l-falak'],['مِن شَرِ͏ّ مَا خَلَقَ','Min sharri mā khalak'],['وَمِن شَرِ͏ّ غَاسِقٍ إِذَا وَقَبَ','Wa-min sharri gāsikin idhā wakab'],['وَمِن شَرِ͏ّ النَّفَّاثَاتِ فِي الْعُقَدِ','Wa-min sharri n-naffāthāti fi l-ʿukad'],['وَمِن شَرِ͏ّ حَاسِدٍ إِذَا حَسَدَ','Wa-min sharri ḥāsidin idhā ḥasad']]},
 {n:'An-Nās',a:'النَّاس',nr:114,v:[['قُلْ أَعُوذُ بِرَبِ͏ّ النَّاسِ','Kul aʿūdhu bi-rabbi n-nās'],['مَلِكِ النَّاسِ','Maliki n-nās'],['إِلَٰهِ النَّاسِ','Ilāhi n-nās'],['مِن شَرِ͏ّ الْوَسْوَاسِ الْخَنَّاسِ','Min sharri l-waswāsi l-khannās'],['الَّذِي يُوَسْوِسُ فِي صُدُورِ النَّاسِ','Alladhī yuwaswisu fī ṣudūri n-nās'],['مِنَ الْجِنَّةِ وَالنَّاسِ','Mina l-jinnati wa-n-nās']]}];
 let MODES;
 const VW=[['َ','e'],['ِ','i'],['ُ','u'],['َا','ā'],['ِي','ī'],['ُو','ū']];
