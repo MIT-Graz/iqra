@@ -421,7 +421,7 @@ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/sv
 
 .qsrc{text-align:center;font-size:12px;color:var(--mute);margin:18px 0 8px}.qsrc a{color:inherit}.qonly{font-size:14px!important;font-style:normal!important;color:var(--mute)}.qbsm{text-align:center;font-size:26px;margin:4px 0 10px}
 
-.rau{display:grid;justify-items:center;gap:4px;margin-top:8px;padding:6px 0;position:sticky;bottom:0;background:var(--bg)}.rv .now{color:light-dark(#b25f00,#f0a531)}.rau a{color:inherit}.rab{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%}.rab .zalt{width:100%;margin:0}.rab .zalt:disabled{opacity:.45}.rau small{font-size:12px;color:var(--mute)}
+.rau{display:grid;justify-items:center;gap:4px;margin-top:8px;padding:6px 0;position:sticky;bottom:0;background:var(--bg)}.rv .now{color:light-dark(#b25f00,#f0a531)}.rau a{color:inherit}.rab{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%}.rab .zalt{width:100%;margin:0}.rab .zalt[data-au]{border-color:transparent;color:#fff;background:#1d7a46}.rab .zalt[data-au].pz{background:#ffd83d;color:#13212a}.rab .zalt[data-au="s"]{background:#c0322a}.rab .zalt:disabled{opacity:.45}.rau small{font-size:12px;color:var(--mute)}
 </style>
 </head>
 <body>
@@ -1627,7 +1627,7 @@ if(c===HN)return;HN=c;rv.querySelectorAll('.now').forEach(x=>x.classList.remove(
 if(w[0]&&AST==='play'){const b=w[0].getBoundingClientRect(),u=document.querySelector('#rd .rau').getBoundingClientRect();if(b.top<8||b.bottom>u.top)w[0].scrollIntoView({block:'center',behavior:'smooth'})}}
 function hTick(){if(AST!=='play')return;aHl();requestAnimationFrame(hTick)}
 function aStop(){if(AU){AU.onended=AU.onerror=AU.onplaying=null;AU.pause();AU=null}AK='';AST=''}
-function aBtn(){const b=document.querySelector('#rd [data-au="1"]'),p=document.querySelector('#rd [data-au="s"]');if(!b||!p)return;const st=AK&&AK===aKey()?AST:'';b.textContent=st==='load'?_t("Lädt …","Po ngarkohet …"):st==='play'?_t("⏸\uFE0E Pause","⏸\uFE0E Pauzë"):st==='pause'?_t("▶\uFE0E Weiter","▶\uFE0E Vazhdo"):_t("▶\uFE0E Anhören","▶\uFE0E Dëgjo");p.disabled=!st;HN=-2;aHl()}
+function aBtn(){const b=document.querySelector('#rd [data-au="1"]'),p=document.querySelector('#rd [data-au="s"]');if(!b||!p)return;const st=AK&&AK===aKey()?AST:'';b.textContent=st==='load'?_t("Lädt …","Po ngarkohet …"):st==='play'?_t("⏸\uFE0E Pause","⏸\uFE0E Pauzë"):st==='pause'?_t("▶\uFE0E Weiter","▶\uFE0E Vazhdo"):_t("▶\uFE0E Anhören","▶\uFE0E Dëgjo");b.classList.toggle('pz',st==='play');p.disabled=!st;HN=-2;aHl()}
 function aPlay(){const k=aKey();if(!k)return;if(AK===k&&AU){if(AST==='load')return;const p=AU;if(AST==='play'){AST='pause';p.pause();aBtn()}else{AST='load';aBtn();p.play().catch(()=>p.onerror&&p.onerror())}return}aStop();hLoad();AK=k;AST='load';const [s,v]=k.split(':').map(Number),a=new Audio('https://cdn.islamic.network/quran/audio/64/ar.husary/'+aNr(s,v)+'.mp3');AU=a;
 const bad=()=>{if(AU!==a)return;aStop();aBtn();toast(navigator.onLine===false?_t("Zum Anhören brauchst du Internet.","Për të dëgjuar duhet internet."):_t("Die Aufnahme lässt sich gerade nicht laden.","Regjistrimi nuk mund të ngarkohet tani."))};
 a.onplaying=()=>{if(AU===a){AST='play';aBtn();hTick()}};a.onended=()=>{if(AU===a){aStop();aBtn()}};a.onerror=bad;a.play().catch(bad);aBtn()}
