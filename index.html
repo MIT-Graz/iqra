@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Arabisch lesen lernen</title>
-<meta name="iqra-v" content="202612311804">
+<meta name="iqra-v" content="202612312013">
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-180.png">
 <meta name="theme-color" content="#0b2f3f"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Arabisch"><meta name="robots" content="noindex">
 <script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))</script>
@@ -1608,7 +1608,7 @@ const qfix=x=>x.replace(/\u0651([\u0650\u064D])/g,'$1\u034F\u0651').replace(/([\
 const qBsm=()=>QD&&QD['1']?QD['1'][0]:'';
 async function qOpen(nr){let i=SUR.findIndex(s=>s.nr===nr);if(i<0){$('#rd').innerHTML=`<p class="lead" style="text-align:center;margin-top:40px">${_t("Lade den Koran …","Po ngarkohet Kurani …")}</p>`;
 try{await qLoad()}catch(e){$('#rd').innerHTML=`<p class="lead" style="text-align:center;margin-top:40px">${_t("Keine Internetverbindung. Beim ersten Öffnen braucht der Koran einmal Internet, danach geht er auch ohne.","Nuk ka internet. Herën e parë Kurani ka nevojë për internet, pastaj punon edhe pa të.")}</p><div class="zb"><button class="zalt" data-a="home">${_t("Zurück","Mbrapa")}</button></div>`;return}
-const b=qBsm()+' ',v=(QD[nr]||[]).map((x,k)=>[qfix(k===0&&nr!==1&&x.startsWith(b)?x.slice(b.length):x),'']);SUR.push({n:QN[nr-1][0],a:QN[nr-1][1],nr,ar:1,v});i=SUR.length-1}
+const b=qBsm()+' ',v=(QD[nr]||[]).map((x,k)=>[qfix(k===0&&nr!==1&&x.split(' ',4).join(' ').replace(/\u0651/g,'')===b.trim().replace(/\u0651/g,'')?x.split(' ').slice(4).join(' '):x),'']);SUR.push({n:QN[nr-1][0],a:QN[nr-1][1],nr,ar:1,v});i=SUR.length-1}
 R={s:i,v:0};drawRead();scrollTo(0,0)}
 {const _dr=drawRead;drawRead=function(){_dr();const box=$('#rd');
 if(!R){box.querySelectorAll('.zl [data-s]').forEach(b=>{const x=SUR[+b.dataset.s];if(x&&x.ar)b.remove()});const l=box.querySelector('.zl');if(l)l.insertAdjacentHTML('beforebegin',`<h3 class="zh">${_t("Mit Umschrift und Übersetzung","Me shqiptim dhe përkthim")}</h3>`);
