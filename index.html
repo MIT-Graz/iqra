@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Arabisch lesen lernen</title>
-<meta name="iqra-v" content="202612312013">
+<meta name="iqra-v" content="202612312016">
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-180.png">
 <meta name="theme-color" content="#0b2f3f"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Arabisch"><meta name="robots" content="noindex">
 <script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))</script>
@@ -425,7 +425,7 @@ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/sv
 
 .qsrc{text-align:center;font-size:12px;color:var(--mute);margin:18px 0 8px}.qsrc a{color:inherit}.qonly{font-size:14px!important;font-style:normal!important;color:var(--mute)}.qbsm{text-align:center;font-size:26px;margin:4px 0 10px}
 
-.rau{display:grid;justify-items:center;gap:4px;margin-top:8px;padding:6px 0;position:sticky;bottom:0;background:var(--bg)}.rv .now{color:light-dark(#b25f00,#f0a531)}.rau a{color:inherit}.rab{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%}.rab .zalt{width:100%;margin:0}.rab .zalt[data-au]{border-color:transparent;color:#fff;background:#1d7a46}.rab .zalt[data-au].pz{background:#2266b8}.rab .zalt[data-au="s"]{background:#c0322a}.rab .zalt:disabled{opacity:.45}.rau small{font-size:12px;color:var(--mute)}
+.rau{display:grid;justify-items:center;gap:4px;margin-top:8px;padding:6px 0;position:sticky;bottom:0;background:var(--bg)}.rv .now{color:light-dark(#b25f00,#f0a531)}.rau a{color:inherit}.rab{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%}.rab .zalt{width:100%;margin:0}.rab .zalt[data-au]{border-color:transparent;color:#fff;background:#1d7a46}.rab .zalt[data-au].pz{background:#2266b8}.rab .zalt[data-au="s"]{background:#c0322a}.aic{width:.95em;height:.95em;fill:currentColor;vertical-align:-.1em;margin-right:7px}.rab .zalt:disabled{opacity:.45}.rau small{font-size:12px;color:var(--mute)}
 </style>
 </head>
 <body>
@@ -1631,11 +1631,12 @@ if(c===HN)return;HN=c;rv.querySelectorAll('.now').forEach(x=>x.classList.remove(
 if(w[0]&&AST==='play'){const b=w[0].getBoundingClientRect(),u=document.querySelector('#rd .rau').getBoundingClientRect();if(b.top<8||b.bottom>u.top)w[0].scrollIntoView({block:'center',behavior:'smooth'})}}
 function hTick(){if(AST!=='play')return;aHl();requestAnimationFrame(hTick)}
 function aStop(){if(AU){AU.onended=AU.onerror=AU.onplaying=null;AU.pause();AU=null}AK='';AST=''}
-function aBtn(){const b=document.querySelector('#rd [data-au="1"]'),p=document.querySelector('#rd [data-au="s"]');if(!b||!p)return;const st=AK&&AK===aKey()?AST:'';b.textContent=st==='load'?_t("Lädt …","Po ngarkohet …"):st==='play'?_t("⏸\uFE0E Pause","⏸\uFE0E Pauzë"):st==='pause'?_t("▶\uFE0E Weiter","▶\uFE0E Vazhdo"):_t("▶\uFE0E Anhören","▶\uFE0E Dëgjo");b.classList.toggle('pz',st==='play');p.disabled=!st;HN=-2;aHl()}
+const aIc=d=>`<svg class="aic" viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`,IPL=aIc('M6 3.5v17L21 12z'),IPA=aIc('M5 4h5v16H5zM14 4h5v16h-5z'),IST=aIc('M4.5 4.5h15v15h-15z');
+function aBtn(){const b=document.querySelector('#rd [data-au="1"]'),p=document.querySelector('#rd [data-au="s"]');if(!b||!p)return;const st=AK&&AK===aKey()?AST:'';b.innerHTML=st==='load'?_t("Lädt …","Po ngarkohet …"):st==='play'?IPA+_t("Pause","Pauzë"):st==='pause'?IPL+_t("Weiter","Vazhdo"):IPL+_t("Anhören","Dëgjo");b.classList.toggle('pz',st==='play');p.disabled=!st;HN=-2;aHl()}
 function aPlay(){const k=aKey();if(!k)return;if(AK===k&&AU){if(AST==='load')return;const p=AU;if(AST==='play'){AST='pause';p.pause();aBtn()}else{AST='load';aBtn();p.play().catch(()=>p.onerror&&p.onerror())}return}aStop();hLoad();AK=k;AST='load';const [s,v]=k.split(':').map(Number),a=new Audio('https://cdn.islamic.network/quran/audio/64/ar.husary/'+aNr(s,v)+'.mp3');AU=a;
 const bad=()=>{if(AU!==a)return;aStop();aBtn();toast(navigator.onLine===false?_t("Zum Anhören brauchst du Internet.","Për të dëgjuar duhet internet."):_t("Die Aufnahme lässt sich gerade nicht laden.","Regjistrimi nuk mund të ngarkohet tani."))};
 a.onplaying=()=>{if(AU===a){AST='play';aBtn();hTick()}};a.onended=()=>{if(AU===a){aStop();aBtn()}};a.onerror=bad;a.play().catch(bad);aBtn()}
-{const _da=drawRead;drawRead=function(){_da();if(AK&&AK!==aKey())aStop();const rv=$('#rd').querySelector('.rv');if(!rv||!aKey())return;if(!rv.querySelector('.ww'))rv.innerHTML='<span class="rw">'+rv.textContent.trim().split(/\s+/).map(w=>'<span>'+w+'</span>').join(' ')+'</span>';rv.insertAdjacentHTML('afterend',`<div class="rau"><div class="rab"><button class="zalt" data-au="1"></button><button class="zalt" data-au="s">■ ${_t("Stopp","Ndalo")}</button></div><small>${_t("Rezitation","Recitimi")}: Al-Husary · ${_t("Wort-Zeiten","Koha e fjalëve")}: <a href="https://github.com/cpfair/quran-align" target="_blank" rel="noopener">quran-align</a></small></div>`);aBtn()}}
+{const _da=drawRead;drawRead=function(){_da();if(AK&&AK!==aKey())aStop();const rv=$('#rd').querySelector('.rv');if(!rv||!aKey())return;if(!rv.querySelector('.ww'))rv.innerHTML='<span class="rw">'+rv.textContent.trim().split(/\s+/).map(w=>'<span>'+w+'</span>').join(' ')+'</span>';rv.insertAdjacentHTML('afterend',`<div class="rau"><div class="rab"><button class="zalt" data-au="1"></button><button class="zalt" data-au="s">${IST}${_t("Stopp","Ndalo")}</button></div><small>${_t("Rezitation","Recitimi")}: Al-Husary · ${_t("Wort-Zeiten","Koha e fjalëve")}: <a href="https://github.com/cpfair/quran-align" target="_blank" rel="noopener">quran-align</a></small></div>`);aBtn()}}
 $('#rd').addEventListener('click',e=>{const b=e.target.closest('[data-au]');if(!b)return;if(b.dataset.au==='s'){aStop();aBtn()}else aPlay()});
 addEventListener('hashchange',()=>{if(location.hash!=='#lesen'&&AK){aStop();aBtn()}});
 window.claude?.hot?.snapshot?.(()=>S);
