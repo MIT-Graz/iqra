@@ -421,7 +421,7 @@ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/sv
 
 .qsrc{text-align:center;font-size:12px;color:var(--mute);margin:18px 0 8px}.qsrc a{color:inherit}.qonly{font-size:14px!important;font-style:normal!important;color:var(--mute)}.qbsm{text-align:center;font-size:26px;margin:4px 0 10px}
 
-.rau{display:grid;justify-items:center;gap:4px;margin-top:14px}.rau .zalt{min-width:180px}.rau small{font-size:12px;color:var(--mute)}
+.rau{display:grid;justify-items:center;gap:4px;margin-top:14px}.rab{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%}.rab .zalt{width:100%;margin:0}.rab .zalt:disabled{opacity:.45}.rau small{font-size:12px;color:var(--mute)}
 </style>
 </head>
 <body>
@@ -1618,12 +1618,12 @@ const QC=[7,286,200,176,120,165,206,75,129,109,123,111,43,52,99,128,111,110,98,1
 const aNr=(s,v)=>QC.slice(0,s-1).reduce((a,b)=>a+b,0)+v;
 const aKey=()=>R&&!R.all&&!R.end&&SUR[R.s]?SUR[R.s].nr+':'+(R.v+1):'';
 function aStop(){if(AU){AU.onended=AU.onerror=AU.onplaying=null;AU.pause();AU=null}AK='';AST=''}
-function aBtn(){const b=document.querySelector('#rd [data-au]');if(!b)return;const on=AK&&AK===aKey();b.textContent=on&&AST==='load'?_t("Lädt …","Po ngarkohet …"):on&&AST==='play'?_t("■ Stopp","■ Ndalo"):_t("▶ Anhören","▶ Dëgjo")}
-function aPlay(){const k=aKey();if(!k)return;if(AK===k&&AST){aStop();aBtn();return}aStop();AK=k;AST='load';const [s,v]=k.split(':').map(Number),a=new Audio('https://cdn.islamic.network/quran/audio/64/ar.husary/'+aNr(s,v)+'.mp3');AU=a;
+function aBtn(){const b=document.querySelector('#rd [data-au="1"]'),p=document.querySelector('#rd [data-au="s"]');if(!b||!p)return;const st=AK&&AK===aKey()?AST:'';b.textContent=st==='load'?_t("Lädt …","Po ngarkohet …"):st==='play'?_t("⏸\uFE0E Pause","⏸\uFE0E Pauzë"):st==='pause'?_t("▶\uFE0E Weiter","▶\uFE0E Vazhdo"):_t("▶\uFE0E Anhören","▶\uFE0E Dëgjo");p.disabled=!st}
+function aPlay(){const k=aKey();if(!k)return;if(AK===k&&AU){if(AST==='load')return;const p=AU;if(AST==='play'){AST='pause';p.pause();aBtn()}else{AST='load';aBtn();p.play().catch(()=>p.onerror&&p.onerror())}return}aStop();AK=k;AST='load';const [s,v]=k.split(':').map(Number),a=new Audio('https://cdn.islamic.network/quran/audio/64/ar.husary/'+aNr(s,v)+'.mp3');AU=a;
 const bad=()=>{if(AU!==a)return;aStop();aBtn();toast(navigator.onLine===false?_t("Zum Anhören brauchst du Internet.","Për të dëgjuar duhet internet."):_t("Die Aufnahme lässt sich gerade nicht laden.","Regjistrimi nuk mund të ngarkohet tani."))};
 a.onplaying=()=>{if(AU===a){AST='play';aBtn()}};a.onended=()=>{if(AU===a){aStop();aBtn()}};a.onerror=bad;a.play().catch(bad);aBtn()}
-{const _da=drawRead;drawRead=function(){_da();if(AK&&AK!==aKey())aStop();const rv=$('#rd').querySelector('.rv');if(!rv||!aKey())return;rv.insertAdjacentHTML('afterend',`<div class="rau"><button class="zalt" data-au="1"></button><small>${_t("Rezitation","Recitimi")}: Al-Husary</small></div>`);aBtn()}}
-$('#rd').addEventListener('click',e=>{if(e.target.closest('[data-au]'))aPlay()});
+{const _da=drawRead;drawRead=function(){_da();if(AK&&AK!==aKey())aStop();const rv=$('#rd').querySelector('.rv');if(!rv||!aKey())return;rv.insertAdjacentHTML('afterend',`<div class="rau"><div class="rab"><button class="zalt" data-au="1"></button><button class="zalt" data-au="s">■ ${_t("Stopp","Ndalo")}</button></div><small>${_t("Rezitation","Recitimi")}: Al-Husary</small></div>`);aBtn()}}
+$('#rd').addEventListener('click',e=>{const b=e.target.closest('[data-au]');if(!b)return;if(b.dataset.au==='s'){aStop();aBtn()}else aPlay()});
 addEventListener('hashchange',()=>{if(location.hash!=='#lesen'&&AK){aStop();aBtn()}});
 window.claude?.hot?.snapshot?.(()=>S);
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
