@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Arabisch lesen lernen</title>
-<meta name="iqra-v" content="202612201408">
+<meta name="iqra-v" content="202612311804">
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-180.png">
 <meta name="theme-color" content="#0b2f3f"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Arabisch"><meta name="robots" content="noindex">
 <script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))</script>
@@ -424,6 +424,8 @@ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/sv
 .rmean{text-align:center;font-size:15px;line-height:1.45;color:var(--ink);margin:2px 12px 12px;font-weight:600}
 
 .qsrc{text-align:center;font-size:12px;color:var(--mute);margin:18px 0 8px}.qsrc a{color:inherit}.qonly{font-size:14px!important;font-style:normal!important;color:var(--mute)}.qbsm{text-align:center;font-size:26px;margin:4px 0 10px}
+
+.rau{display:grid;justify-items:center;gap:4px;margin-top:8px;padding:6px 0;position:sticky;bottom:0;background:var(--bg)}.rv .now{color:light-dark(#b25f00,#f0a531)}.rau a{color:inherit}.rab{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%}.rab .zalt{width:100%;margin:0}.rab .zalt[data-au]{border-color:transparent;color:#fff;background:#1d7a46}.rab .zalt[data-au].pz{background:#2266b8}.rab .zalt[data-au="s"]{background:#c0322a}.rab .zalt:disabled{opacity:.45}.rau small{font-size:12px;color:var(--mute)}
 </style>
 </head>
 <body>
@@ -1615,6 +1617,27 @@ const s=SUR[R.s];if(!s||!s.ar||R.end)return;
 box.querySelectorAll('#mnChk,#allTr').forEach(x=>x.closest('label').remove());const rt=box.querySelector('.rtr');if(rt)rt.innerHTML=`<p class="qonly">${_t("Nur arabisch","Vetëm arabisht")}</p>`;
 const bs=s.nr!==1&&s.nr!==9?qBsm():'';if(bs){if(R.all){const su=box.querySelector('.sura');if(su)su.insertAdjacentHTML('afterbegin',`<p class="ar qbsm">${qfix(bs)}</p>`)}else if(R.v===0){const rv=box.querySelector('.rv');if(rv)rv.insertAdjacentHTML('beforebegin',`<p class="ar qbsm">${qfix(bs)}</p>`)}}}}
 $('#rd').addEventListener('click',e=>{const b=e.target.closest('[data-q]');if(b)qOpen(+b.dataset.q)});
+// Vers anhören: Mahmud Khalil al-Husary, Aufnahmen gestreamt von Islamic Network (alquran.cloud)
+const QC=[7,286,200,176,120,165,206,75,129,109,123,111,43,52,99,128,111,110,98,135,112,78,118,64,77,227,93,88,69,60,34,30,73,54,45,83,182,88,75,85,54,53,89,59,37,35,38,29,18,45,60,49,62,55,78,96,29,22,24,13,14,11,11,18,12,12,30,52,52,44,28,28,20,56,40,31,50,40,46,42,29,19,36,25,22,17,19,26,30,20,15,21,11,8,8,19,5,8,8,11,11,8,3,9,5,4,7,3,6,3,5,4,5,6];let AU=null,AK='',AST='';
+const aNr=(s,v)=>QC.slice(0,s-1).reduce((a,b)=>a+b,0)+v;
+const aKey=()=>R&&!R.all&&!R.end&&SUR[R.s]?SUR[R.s].nr+':'+(R.v+1):'';
+// Farbiges Mitlesen: Wort-Zeiten von quran-align (cpfair, CC BY 4.0)
+let HT=null,HP=null,HN=-1;
+function hLoad(){if(HT||HP)return;HP=(async()=>{for(const u of['husary.txt','https://mit-graz.github.io/iqra/husary.txt']){try{const r=await fetch(u);if(!r.ok)continue;const x=await r.text();if(x.indexOf('\n114|6|')<0)continue;const m={};for(const l of x.split('\n')){const p=l.split('|');if(p.length===3)m[p[0]+':'+p[1]]=p[2]}HT=m;break}catch(e){}}HP=null;aHl()})()}
+const hC={};function hSeg(k){if(hC[k])return hC[k];if(!HT||!HT[k])return null;let i=0,t=0;return hC[k]=HT[k].split(' ').map(x=>{const m=x.match(/^(?:(\d+):)?([0-9a-z]+)(?:\+(\d+))?$/);if(m[1])i=+m[1];t+=parseInt(m[2],36);const n=1+(+m[3]||0),r=[t*10,i,n];i+=n;return r})}
+const hW=rv=>[...rv.querySelectorAll(rv.querySelector('.ww')?'.ww .ar':'.rw>span')].filter(x=>/\p{L}/u.test(x.textContent));
+function aHl(){const rv=document.querySelector('#rd .rv');if(!rv)return;const k=aKey(),s=AU&&AK===k&&(AST==='play'||AST==='pause')?hSeg(k):null;let c=-1;if(s){const t=AU.currentTime*1000;for(let j=0;j<s.length&&s[j][0]<=t;j++)c=j}
+if(c===HN)return;HN=c;rv.querySelectorAll('.now').forEach(x=>x.classList.remove('now'));if(c<0)return;const w=hW(rv).slice(s[c][1],s[c][1]+s[c][2]);w.forEach(x=>x.classList.add('now'));
+if(w[0]&&AST==='play'){const b=w[0].getBoundingClientRect(),u=document.querySelector('#rd .rau').getBoundingClientRect();if(b.top<8||b.bottom>u.top)w[0].scrollIntoView({block:'center',behavior:'smooth'})}}
+function hTick(){if(AST!=='play')return;aHl();requestAnimationFrame(hTick)}
+function aStop(){if(AU){AU.onended=AU.onerror=AU.onplaying=null;AU.pause();AU=null}AK='';AST=''}
+function aBtn(){const b=document.querySelector('#rd [data-au="1"]'),p=document.querySelector('#rd [data-au="s"]');if(!b||!p)return;const st=AK&&AK===aKey()?AST:'';b.textContent=st==='load'?_t("Lädt …","Po ngarkohet …"):st==='play'?_t("⏸\uFE0E Pause","⏸\uFE0E Pauzë"):st==='pause'?_t("▶\uFE0E Weiter","▶\uFE0E Vazhdo"):_t("▶\uFE0E Anhören","▶\uFE0E Dëgjo");b.classList.toggle('pz',st==='play');p.disabled=!st;HN=-2;aHl()}
+function aPlay(){const k=aKey();if(!k)return;if(AK===k&&AU){if(AST==='load')return;const p=AU;if(AST==='play'){AST='pause';p.pause();aBtn()}else{AST='load';aBtn();p.play().catch(()=>p.onerror&&p.onerror())}return}aStop();hLoad();AK=k;AST='load';const [s,v]=k.split(':').map(Number),a=new Audio('https://cdn.islamic.network/quran/audio/64/ar.husary/'+aNr(s,v)+'.mp3');AU=a;
+const bad=()=>{if(AU!==a)return;aStop();aBtn();toast(navigator.onLine===false?_t("Zum Anhören brauchst du Internet.","Për të dëgjuar duhet internet."):_t("Die Aufnahme lässt sich gerade nicht laden.","Regjistrimi nuk mund të ngarkohet tani."))};
+a.onplaying=()=>{if(AU===a){AST='play';aBtn();hTick()}};a.onended=()=>{if(AU===a){aStop();aBtn()}};a.onerror=bad;a.play().catch(bad);aBtn()}
+{const _da=drawRead;drawRead=function(){_da();if(AK&&AK!==aKey())aStop();const rv=$('#rd').querySelector('.rv');if(!rv||!aKey())return;if(!rv.querySelector('.ww'))rv.innerHTML='<span class="rw">'+rv.textContent.trim().split(/\s+/).map(w=>'<span>'+w+'</span>').join(' ')+'</span>';rv.insertAdjacentHTML('afterend',`<div class="rau"><div class="rab"><button class="zalt" data-au="1"></button><button class="zalt" data-au="s">■ ${_t("Stopp","Ndalo")}</button></div><small>${_t("Rezitation","Recitimi")}: Al-Husary · ${_t("Wort-Zeiten","Koha e fjalëve")}: <a href="https://github.com/cpfair/quran-align" target="_blank" rel="noopener">quran-align</a></small></div>`);aBtn()}}
+$('#rd').addEventListener('click',e=>{const b=e.target.closest('[data-au]');if(!b)return;if(b.dataset.au==='s'){aStop();aBtn()}else aPlay()});
+addEventListener('hashchange',()=>{if(location.hash!=='#lesen'&&AK){aStop();aBtn()}});
 window.claude?.hot?.snapshot?.(()=>S);
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
 }
